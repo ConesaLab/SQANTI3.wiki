@@ -60,7 +60,7 @@ conda update conda
 
 ```
 ## For general users
-wget //github.com/ConesaLab/SQANTI3/archive/refs/tags/v4.0.tar.gz
+wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v4.0.tar.gz
 tar -xvf v4.0.tar.gz
 ```
 
