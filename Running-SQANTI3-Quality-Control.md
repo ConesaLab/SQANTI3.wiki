@@ -15,6 +15,7 @@ Before starting any SQANTI3 run, remember that you need to activate the SQANTI3 
 ```
 $ source activate SQANTI3.env
 (SQANTI3.env)-bash-4.1$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
+(SQANTI3.env)-bash-4.1$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
 ```
 
 #### Minimum Input to SQANTI3 QC
