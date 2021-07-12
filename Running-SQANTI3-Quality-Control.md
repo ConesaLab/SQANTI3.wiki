@@ -116,10 +116,11 @@ A more detailed explanation of `_classification.txt` and `_junctions.txt` files 
 ### Incorporating CAGE peak data
 
 CAGE peak data must be provided in BED file format where:
-- column 1 is chromosome (chr1, chr2...)
-- column 2 is 0-based start coordinate
-- column 3 is 1-based end coordinate
-- column 5 is strand information 
+- Column 1 is chromosome (chr1, chr2...)
+- Column 2 is 0-based start coordinate
+- Column 3 is 1-based end coordinate
+- Column 6 is strand information 
+- Column 7 is the middle point between the start and end coordinate. It must be an integer and it will serve to calculate the distance to the closest CAGE peak
 
 For human and mouse, you can download [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page) BED files.
 
