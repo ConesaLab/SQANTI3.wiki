@@ -64,7 +64,7 @@ The output `_classification.txt` has the following fields:
 24. `iso_exp`: short read expression for this isoform if `--expression` is provided, otherwise NA.
 25. `gene_exp`: short read expression for the gene associated with this isoform (summing over all isoforms) if `--expression` is provided, otherwise NA.
 26. `ratio_exp`: ratio of `iso_exp` to `gene_exp` if `--expression` is provided, otherwise NA.
-27. `FSM_class`: ignore this field for now.
+27. `FSM_class`: This feature classifies the transcript according to the expression of other isoforms in the gene to which the transcript belongs. Transcripts belonging to genes that only express one isoform are classified as A. Transcripts belonging to genes that express more than one isoform but none is a FSM are classified as B. Transcripts belonging to genes which express more than one isoform and other isoforms and at least one is a FSM are classified as C.
 28. `ORF_length`: predicted ORF length.
 29. `CDS_length`: predicted CDS length. 
 30. `CDS_start`: CDS start.
