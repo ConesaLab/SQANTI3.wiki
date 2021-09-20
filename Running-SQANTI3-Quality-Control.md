@@ -139,7 +139,7 @@ PolyA site data must be provided in BED file format where:
 - column 1 is chromosome (chr1, chr2...)
 - column 2 is 0-based start coordinate
 - column 3 is 1-based end coordinate
-- column 5 is strand information 
+- column 6 is strand information 
 
 For human, mouse, and worm, you can download the [Atlas BED files](https://polyasite.unibas.ch/atlas#2).
 
