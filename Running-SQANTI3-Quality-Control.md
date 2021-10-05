@@ -23,7 +23,7 @@ $ source activate SQANTI3.env
 This are the minimal files that you will need to run SQANTI3:
 
 
-*   **Long read-defined transcriptome**. It can be obtained from any of the available Third Generation Sequencing techonologies like Iso-Seq (PacBio) or Oxford Nanopore (ONT). SQANTI3 accepts it in several formats such as FASTA, FASTQ and GTF. **By default, SQANTI3 expects a GTF file and we recommend to use one if your transcriptome reconstruction pipeline provides one.** However, if you provide the sequences of your transcripts in FASTA or FASTQ format(activating the `--fasta` option), a mapping step will be performed initially with **minimap2** (default) or **GMAP**. It is strongly recommended also to collapse sequences into unique transcripts *BEFORE* running SQANTI3 using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki).
+*   **Long read-defined transcriptome**. It can be obtained from any of the available Third Generation Sequencing techonologies like Iso-Seq (PacBio) or Oxford Nanopore (ONT). SQANTI3 accepts it in several formats such as FASTA, FASTQ and GTF. **By default, SQANTI3 expects a GTF file and we recommend to use one if your transcriptome reconstruction pipeline provides one.** However, if you provide the sequences of your transcripts in FASTA or FASTQ format(activating the `--fasta` option), a mapping step will be performed initially with **minimap2** (default), **uLTRA** or **GMAP**. It is strongly recommended also to collapse sequences into unique transcripts *BEFORE* running SQANTI3 using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki).
 
 *   **Reference annotation** in GTF format. This file will be taken as reference to describe the degree of novelty of each transcript. Some examples of reference transcriptomes can be, for example, [GENCODE](https://www.gencodegenes.org/) or [CHESS](http://ccb.jhu.edu/chess/).
 
@@ -63,7 +63,7 @@ The script usage is:
 
 ```
 python sqanti3_qc.py [-h] [-v] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] [--fasta]
-                     [--aligner_choice {minimap2,deSALT,gmap}] [--cage_peak CAGE_PEAK]
+                     [--aligner_choice {minimap2,deSALT,gmap, uLTRA}] [--cage_peak CAGE_PEAK]
                      [--polyA_motif_list POLYA_MOTIF_LIST] [--polyA_peak POLYA_PEAK]
                      [--phyloP_bed PHYLOP_BED] [--skipORF] [--is_fusion] 
                      [--orf_input ORF_INPUT] [-e EXPRESSION] [-x GMAP_INDEX]
