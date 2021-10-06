@@ -56,12 +56,12 @@ conda -V
 conda update conda
 ```
 
-(1)  Download the latest stable SQANTI3 [release](https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v4.1.tar.gz). As of July 5th 2021, the **current version is v.4.1**.
+(1)  Download the latest stable SQANTI3 [release](https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v4.2.tar.gz). As of October 6th 2021, the **current version is v.4.2**.
 
 ```
 ## For general users
-wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v4.1.tar.gz
-tar -xvf v4.1.tar.gz
+wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v4.2.tar.gz
+tar -xvf v4.2.tar.gz
 ```
 
 If you have intentions of contributing to the development of SQANTI3, please clone the developer version.
