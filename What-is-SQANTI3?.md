@@ -15,11 +15,9 @@ SQANTI3 constitutes the first module of the [Functional IsoTranscriptomics (FIT)
 pipeline, which also includes IsoAnnot and tappAS. SQANTI3 is currently designed to perform two 
 different tasks, both of them equally important:
 
-1. **Isoform classification and quality control** of long read-defined transcriptomes. The SQ3 categories and subcategories, 
+1. [**Isoform classification and quality control**](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) for long read-defined transcriptomes. The SQ3 [categories and subcategories](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories), 
 together with a long list of transcript-level attributes and descriptors, allow users to carefully inspect the properties of their isoform models, as well as identify potential problems generated during library preparation and raw data processing.
-2. **Filtering** of long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3,
-users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This
-is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
+2. [**Artifact filtering**](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rules-filter) for long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3, users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
 
 To gain insight into these two steps, we encourage reading the original [SQANTI publication](https://genome.cshlp.org/content/early/2018/02/09/gr.222976.117). 
 
@@ -33,9 +31,9 @@ transcriptomes.
 that leverages both expression and domain/motif annotation information to gain insight into the functional implications 
 of alternative isoform expression.
 
-### Before SQANTI3: recommended long read processing workflow
+### Before running SQANTI3: recommended long read processing workflow
 
-Here is our recommended workflow to generate the SQANTI3 inputs:
+Here is our recommended workflow, including the best way to generate the SQANTI3 inputs and how to proceed after QC and filtering:
 
 1. **Sample pooling**: while we are aware that some users may have long read data from several replicates and/or samples,
 we recommend pooling all long read samples to build a single transcriptome per experiment.
