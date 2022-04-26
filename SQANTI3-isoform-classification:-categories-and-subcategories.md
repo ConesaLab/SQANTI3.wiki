@@ -1,4 +1,4 @@
-## SQANTI isoform classification: categories and subcategories
+## Isoform categories
 
 SQANTI3 classifies each isoform by finding the best matching reference transcript, in the following order:
 
@@ -18,10 +18,12 @@ SQANTI3 classifies each isoform by finding the best matching reference transcrip
 
 * **Intergenic**: the query isoform is in the intergenic region.
 
-Some of these categories are further divided into subcategories (specified in the `subcategory` field in SQANTI3 
-classification output). These will be explained in the sections below.
-
 ![sqanti_explain](https://github.com/FJPardoPalacios/public_figures/blob/master/figuras_class_SQ3.png)
+
+## Isoform subcategories
+
+Some of the SQ3 categories are further divided into subcategories (specified in the `subcategory` field in SQANTI3 
+classification output). These will be explained in the sections below.
 
 ### FSM subcategories
 
