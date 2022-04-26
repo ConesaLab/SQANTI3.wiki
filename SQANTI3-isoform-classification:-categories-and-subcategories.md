@@ -6,9 +6,9 @@ SQANTI3 classifies each isoform by finding the best matching reference transcrip
 
 * **ISM (Incomplete Splice Match)**: the query isoform has fewer 5' exons than the reference, but each internal junction agree. The exact 5' start and 3' end can differ by any amount.
 
-* **NIC (*Novel In Catalog)**: the query isoform does not have a FSM or ISM match, but is using a combination of known donor/acceptor sites.
+* **NIC (Novel In Catalog)**: the query isoform does not have a FSM or ISM match, but is using a combination of known donor/acceptor sites.
 
-* **NNC (*Novel Not in Catalog)**: the query isoform does not have a FSM or ISM match, and has at least one donor or acceptor site that is not annotated.
+* **NNC (Novel Not in Catalog)**: the query isoform does not have a FSM or ISM match, and has at least one donor or acceptor site that is not annotated.
 
 * **Antisense**: the query isoform does not have overlap a same-strand reference gene but is anti-sense to an annotated gene. 
 
