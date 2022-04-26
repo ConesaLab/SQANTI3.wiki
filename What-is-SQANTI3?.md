@@ -17,7 +17,7 @@ different tasks, both of them equally important:
 
 1. [**Isoform classification and quality control**](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) for long read-defined transcriptomes. The SQ3 [categories and subcategories](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories), 
 together with a long list of transcript-level attributes and descriptors, allow users to carefully inspect the properties of their isoform models, as well as identify potential problems generated during library preparation and raw data processing.
-2. [**Artifact filtering**](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rules-filter) for long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3, users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
+2. [**Artifact filtering**](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) for long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3, users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
 
 To gain insight into these two steps, we encourage reading the original [SQANTI publication](https://genome.cshlp.org/content/early/2018/02/09/gr.222976.117). 
 
