@@ -86,37 +86,51 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+
   --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
   --gtf GTF             GTF file to be filtered
   --sam SAM             SAM alignment of the input fasta/fastq
   --faa FAA             ORF prediction faa file to be filtered by SQANTI3
-  -o OUTPUT, --output OUTPUT
+
+  -o, --output OUTPUT
                         Prefix for output files.
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+  -d, --dir DIR     Directory for output files. Default: Directory where the script was run.
+
   -v, --version         Display program version number.
-  --report              Create a report about the filtering
-  -t PERCENT_TRAINING, --percent_training PERCENT_TRAINING
+
+  --report              Create filter report
+
+  -t, --percent_training PERCENT_TRAINING
                         Proportion of the data that goes to training (parameter p of the function
                         createDataPartition). Default: 0.8
-  -p TP, --TP TP        Path to file containing the list of the TP transcripts, one ID by line, no header
+
+  -p, --TP TP        Path to file containing the list of the TP transcripts, one ID by line, no header
                         (optional). If not supplied, it will be generated from input data.
-  -n TN, --TN TN        Path to file containing the list of the TN transcripts, one ID by line, no header
+
+  -n, --TN TN        Path to file containing the list of the TN transcripts, one ID by line, no header
                         (optional). If not supplied, it will be generated from input data.
-  -j THRESHOLD, --threshold THRESHOLD
+
+  -j, --threshold THRESHOLD
                         Machine Learning probability threshold to classify transcripts as positive isoforms.
-  -f FORCE_FSM_IN, --force_fsm_in FORCE_FSM_IN
+
+  -f, --force_fsm_in FORCE_FSM_IN
                         If activated, forces retaining only multi-exon transcripts, all mono-exon isoforms will be
                         automatically removed.
+
   --intermediate_files INTERMEDIATE_FILES
                         If activated, outputs ML filter intermediate files.
-  -r REMOVE_COLUMNS, --remove_columns REMOVE_COLUMNS
+
+  -r, --remove_columns REMOVE_COLUMNS
                         Path to single-column file (no header) containing the names of the columns in SQ3's
                         classification.txt file that are to be excluded during random forest training (optional).
-  -z MAX_CLASS_SIZE, --max_class_size MAX_CLASS_SIZE
+
+  -z, --max_class_size MAX_CLASS_SIZE
                         Maximum number of isoforms to include in True Positive and True Negative sets. TP and TN
                         sets will be downsized to this value if they are larger.
-  -i INTRAPRIMING, --intrapriming INTRAPRIMING
-                        Adenine percentage at genomic 3' end to flag an isoform as intra-priming (default: 60 )
+
+  -i, --intrapriming INTRAPRIMING
+                        Adenine percentage at genomic 3' end to flag an isoform as intra-priming (default: 60)
+
   -e, --filter_mono_exonic
                         Filter out all mono-exonic transcripts (default: OFF)
 
@@ -361,6 +375,6 @@ the `-f` option is provided.
 
 Finally, `inclusion-list.txt` is single-column file including the IDs of the transcripts 
 classified as true isoforms (i.e. flagged as `Isoform` in the `filter_result` column).
-This list will be used to provide filtered versions of all available SQANTI QC output files 
-(GTF, GFF3, fasta, faa, etc.).
-
+This list will be used to provide filtered versions of supplied SQANTI QC output files. 
+Use the `--isoforms`, `--gtf`, `--faa` and `--sam` arguments to provide each of the files
+you wish to obtain filtered.
