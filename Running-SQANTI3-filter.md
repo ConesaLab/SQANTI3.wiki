@@ -1,3 +1,32 @@
+**Table of contents:**
+- <a href="#rules">Rules filter: removing artifacts using the SQANTI3 output and user-defined rules</a>
+
+
+- <a href="#rulesout">Rules filter output</a>
+
+- <a href="#ml">Machine learning filter: removing artifacts using a random forest classifier</a>
+    * <a href="#runml">Running the machine learning filter</a>
+    * <a href="#sets">True Positive (TP) and True Negative (TN) sets</a>
+    * <a href="#partition">Partitioning of the training data (model training/testing)</a>
+    * <a href="#prob">Probability threshold to define Isoforms/Artifacts</a>
+    * <a href="#cols">Classification file columns excluded from the ML filter</a>
+    * <a href="#colrem">Excluding additional data columns from the filter</a>
+    * <a href="#intraprim">Intra-priming filter</a>
+    * <a href="#retain">Forcing the removal/retention of specific isoform groups</a>
+    * <a href="#except">Exceptions to running the SQANTI3 ML filter</a>
+
+- <a href="#mlout">Machine learning filter output</a>
+    * <a href="#input">Input-related files</a>
+    * <a href="#model">Model-related files</a>
+    * <a href="#test">Test set files</a>
+    * <a href="#classifml">Classification file</a>
+    * <a href="#inclusionml">Inclusion list and filtering of SQANTI QC output files</a>
+
+
+__________________________________________
+
+<a name="rules"/>
+
 ## Rules filter: removing artifacts using the SQANTI3 output and user-defined rules
 
 I've made a lightweight filtering script based on SQANTI3 output that filters for two things: (a) intra-priming and (b) short read junction support.  
@@ -42,6 +71,8 @@ The current filtering rules are as follow:
     * (3) all junctions are either canonical or has short read coverage above `-c` threshold.
 
 
+<a name="ml"/>
+
 ## Machine learning filter: removing artifacts using a random forest classifier
 
 SQANTI3 incorporates an automated filter based on a **random forest classifier**, 
@@ -60,6 +91,8 @@ description of its parameters. While we have included recommendations on how to 
 them to obtain optimal results, users are encouraged to try several configurations of 
 the filter to find the best way to run it for their particular dataset.
 
+
+<a name="runml"/>
 
 ### Running the machine learning filter
 
@@ -142,6 +175,9 @@ optional arguments:
 We next provide a detailed description of each of the ML filter parameters in order
 to help users understand how to best apply it to their own data.
 
+
+<a name="sets"/>
+
 ### True Positive (TP) and True Negative (TN) sets
 
 As stated above, the random forest classifier model needs to be trained on a subset
@@ -181,6 +217,8 @@ will be **downsized to 3000 transcripts** if they are larger that this,
 no matter if they were user-defined or generated internally.
 
 
+<a name="partition"/>
+
 ### Partitioning of the training data (model training/testing)
 
 TP and TN isoform sets need to be split into *training* and *test* data to correctly
@@ -209,6 +247,9 @@ This is useful on occassions where a user wants to apply an already-generated
 model to a different transcriptome; however, if you wish to train a new model, you will need to *delete/move/rename the previous model object*.
 
 
+
+<a name="prob"/>
+
 ### Probability threshold to define Isoforms/Artifacts
 
 Ultimately, flagging transcripts as Isoforms or Artifacts is based on the 
@@ -232,6 +273,9 @@ transcripts than when using the usual `POS_MLprob > NEG_MLprob` approach.
 However, users may reproduce this leninent filter by lowering the threshold to 0.5.
 
 
+
+<a name="cols"/>
+
 ### Classification file columns excluded from the ML filter
 
 Due to their lack of importance for artifact definition (or to prevent them from
@@ -247,6 +291,8 @@ from the classification table prior to running the SQANTI ML filter:
 - Sequence information (`seq_A_downstream_TTS`, `ORF_seq`).
 - SQANTI category (`structural_category`, `subcategory`).
 
+
+<a name="colrem"/>
 
 ### Excluding additional data columns from the filter
 
@@ -266,6 +312,8 @@ importance during Isoform/Artifact classification.
 before making a final decision on which are the artifacts in your transcriptome.*
 
 
+<a name="intraprim"/>
+
 ### Intra-priming filter
 
 The ML filter script in SQANTI3 includes a simple **threshold-based filter** to prevent
@@ -282,6 +330,8 @@ intra-priming artifacts. By default, transcripts containing more than 60% A's at
 3' end will be flagged.
 
 
+<a name="retain"/>
+
 ### Forcing the removal/retention of specific isoform groups
 
 1. **Full-splice match (FSM) transcripts** can be excluded from the ML filter and
@@ -293,6 +343,8 @@ structural categories.
 `--filter_mono_exonic` or `-e` parameter. Note that mono-exon transcripts will not
 be evaluated by the ML filter (only by the intra-priming filter).
 
+
+<a name="except"/>
 
 ### Exceptions to running the SQANTI3 ML filter
 
@@ -309,6 +361,8 @@ However, even in scenarios where no ML-based filtering can be applied, the
 **intra-primming filter** will still be applied to all input transcripts.
 
 
+<a name="mlout"/>
+
 ## SQANTI ML filter output
 
 The SQANTI ML filter output files are written to the path specified using the
@@ -321,6 +375,8 @@ the main SQANTI3 directory (see our [example dataset tutorial](https://github.co
 The following output files are generated after running the filter:
 
 
+<a name="input"/>
+
 ### Input-related files
 
 - `params.txt`: two-column file including the name of the argument and the
@@ -331,6 +387,8 @@ were provided).
 
 The supplied prefix will be appended to the filenames above.
 
+
+<a name="model"/>
 
 ### Model-related files
 
@@ -345,6 +403,8 @@ formatting, column removal, etc. This file will only be output if the `--interme
 argument is supplied. Note that this file is **NOT intented for downstream anaylsis**.
 
 
+<a name="test"/>
+
 ### Test set files
 
 All include the `testSet_` prefix:
@@ -356,6 +416,8 @@ on the test set.
 - `summary.txt`: summary statistics of the model testing, namely sensitivity,
 specificity and AUROC.
 
+
+<a name="classifml"/>
 
 ### Classification file
 
@@ -377,7 +439,10 @@ will be enough to be considered an isoform, as long as they are not removed usin
 the `-e` argument. Similarly, all FSM transcripts will be flagged as true isoforms if
 the `-f` option is provided.
 
-### Filter inclusion list 
+
+<a name="inclusionml"/>
+
+### Inclusion list and filtering of SQANTI QC output files
 
 Finally, `inclusion-list.txt` is single-column file including the IDs of the transcripts 
 classified as true isoforms (i.e. flagged as `Isoform` in the `filter_result` column).
