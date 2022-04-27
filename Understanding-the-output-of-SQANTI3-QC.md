@@ -1,4 +1,28 @@
-#### Classification Output Explanation
+## Table of contents:
+
+* <a href="#output">SQANTI3 QC output</a>
+
+* <a href="#classifcols">Glossary of classification file columns </a>
+
+* <a href="#junctioncols">Glossary of junction file columns </a>
+
+
+__________________________________
+
+<a name="output"/>
+
+## SQANTI3 QC output
+
+You can look at the [example/SQANTI3_output](https://github.com/ConesaLab/SQANTI3/tree/master/example/SQANTI3_output) subfolder for a sample output. The PDF file shows all the figures drawn using R script [SQANTI3_report.R](https://github.com/ConesaLab/SQANTI3/blob/tree/master/utilities/SQANTI3_report.R), taking the `UHR_chr22_classification.txt` and `UHR_chr22_junctions.txt` of the same folder as input. Around 150 plots are generated in the PDF report. We know that this number might seems huge, so we implemented the `--report` argument with four options: `pdf`, `html`, `both` and `skip`. This means that the report can be created also as an interactive HTML document 
+
+If you know R well, fell free to modify the R script to add new figures! We will be constantly adding new figures as well, so check out <a href="#Updates">the updates section</a> 
+
+A more detailed explanation of the different files output by SQANTI3 QC is included below.
+
+
+<a name="classifcols"/>
+
+## Glossary of classification file columns (`classification.txt`)
 
 The output `_classification.txt` has the following fields:
 
@@ -47,10 +71,9 @@ The output `_classification.txt` has the following fields:
 41. `ratio_TSS`: Using Short-Read data, we measure the mean coverage of the 100bp upstream and downstream a reported TSS. Then we calculate the ratio *coverage inside isoform + 0.01/ coverage outside isoform + 0.01*. If several SR samples are provided, `ratio_TSS` will represent the maximum value of the ratios across the samples. This means that if an isoform have a `ratio_TSS` greater than 1 it is more likely that its TSS is true. Meanwhile, if the `ratio_TSS` is close or lower than 1, the SR coverage is similar inside and outside the isoform, something that we wouldn't expect if the TSS was true.
 
 
-<a name="junction"/>
+<a name="junctioncols"/>
 
-### Junction Output Explanation
-
+## Glossary of junction file columns (`junctions.txt`)
 
 THe `.junctions.txt` file shows every junction for every PB isoform. NOTE because of this the *same* junction might appear multiple times if they are shared by multiple PB isoforms. 
 
