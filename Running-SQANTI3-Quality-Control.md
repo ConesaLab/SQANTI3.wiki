@@ -1,3 +1,4 @@
+**Table of contents:**
 * <a href="#Running">Running SQANTI3 Quality Control</a>
     * <a href="#cage">Incorporating CAGE peak data</a>
     * <a href="#polya">Incorporating polyA site data or polyA motif list</a>
