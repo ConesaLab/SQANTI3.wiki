@@ -72,6 +72,9 @@ python sqanti3_filter.py ML path/to/classification.txt
 
 ```
 
+A brief **tutorial** on how to run the SQANTI3 ML filter for an example dataset can 
+be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQANTI3-on-an-example-dataset).
+
 The ML filter also accepts the following parameters:
 
 ```
@@ -311,6 +314,9 @@ However, even in scenarios where no ML-based filtering can be applied, the
 The SQANTI ML filter output files are written to the path specified using the
 `--dir` or `-d` argument, also appending the prefix provided via the `--output` 
 or `-o` argument.
+
+An example of the ML filter output can be found under the `example/MLfilter_output` folder, which is included in
+the main SQANTI3 directory (see our [example dataset tutorial](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQANTI3-on-an-example-dataset) for details).
 
 The following output files are generated after running the filter:
 
