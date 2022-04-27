@@ -461,7 +461,7 @@ the `-f` option is provided.
 Finally, `inclusion-list.txt` is single-column file including the IDs of the transcripts 
 classified as true isoforms (i.e. flagged as `Isoform` in the `filter_result` column).
 This list will be used to provide filtered versions of supplied SQANTI QC output files. 
-Use the `--isoforms`, `--gtf`, `--faa` and `--sam` arguments to provide each of the files
-you wish to obtain filtered.
+Use the `--isoAnnotGFF3`, `--isoforms`, `--gtf`, `--faa` and `--sam` arguments to provide 
+each of the files you wish to obtain filtered.
 
 
