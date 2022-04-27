@@ -1,4 +1,5 @@
-**Table of contents:**
+### Table of contents:
+
 - <a href="#rules">Rules filter: removing artifacts using the SQANTI3 output and user-defined rules</a>
 
 
