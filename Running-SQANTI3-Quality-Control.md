@@ -21,7 +21,7 @@ ______________________________________________________________________
 
 ## Getting ready
 
-Before running SQANTI3, remember to: 
+Before running SQANTI3, you will need to:
 
 **1. Activate the SQANTI3 conda environment:**
 
