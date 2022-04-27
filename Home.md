@@ -1,7 +1,7 @@
 Welcome to the SQANTI3 wiki!
 
 **Wiki contents:**
-* [What is SQANTI3?](https://github.com/ConesaLab/SQANTI3/wiki/What-is-SQANTI3%3F)
+* [Introduction to SQANTI3](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3)
 * [Dependencies and installation](https://github.com/ConesaLab/SQANTI3/wiki/Dependencies-and-installation)
 * [Isoform classification: categories and subcategories](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories)
 * [Running SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control)
