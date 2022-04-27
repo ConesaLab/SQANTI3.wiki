@@ -5,5 +5,5 @@ Welcome to the SQANTI3 wiki!
 * [Dependencies and installation](https://github.com/ConesaLab/SQANTI3/wiki/Dependencies-and-installation)
 * [Isoform classification: categories and subcategories](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories)
 * [Running SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control)
+* [SQANTI3 QC output](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output)
 * [Running SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter)
-* [SQANTI3 output](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output)
