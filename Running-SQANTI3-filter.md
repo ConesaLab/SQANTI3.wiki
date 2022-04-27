@@ -113,9 +113,9 @@ The ML filter also accepts the following parameters:
 
 ```
 usage sqanti3_filter.py ML [-h] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] [-o OUTPUT] [-d DIR]
-                  [-v] [--report] [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN]
+                  [-v] [--skip_report] [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN]
                   [--intermediate_files INTERMEDIATE_FILES] [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE]
-                  [-i INTRAPRIMING] [-e]
+                  [-i INTRAPRIMING] [-e] 
                   sqanti_class
 
 positional arguments:
@@ -135,7 +135,8 @@ optional arguments:
 
   -v, --version         Display program version number.
 
-  --report              Create filter report
+  --skip_report SKIP_REPORT
+                        When supplied, the filter will not generate a report.
 
   -t, --percent_training PERCENT_TRAINING
                         Proportion of the data that goes to training (parameter p of the function
@@ -170,7 +171,7 @@ optional arguments:
 
   -e, --filter_mono_exonic
                         Filter out all mono-exonic transcripts (default: OFF)
-
+ 
 ```
 
 We next provide a detailed description of each of the ML filter parameters in order
@@ -418,6 +419,18 @@ on the test set.
 specificity and AUROC.
 
 
+<a name="reportml"/>
+
+### Filter report
+
+The ML filter automatically returns a PDF report. This includes filter summary tables and plots as well as 
+one diagnostic plot per variable used by the random forest classifier. This allows an evaluation of the behaviour of 
+transcripts flagged as isoforms and artifacts in the light of each of the variables that were considered 
+relevant to discriminate both.
+
+Supplying the `--skip_report` flag will deactivate the report.
+
+
 <a name="classifml"/>
 
 ### Classification file
@@ -450,3 +463,5 @@ classified as true isoforms (i.e. flagged as `Isoform` in the `filter_result` co
 This list will be used to provide filtered versions of supplied SQANTI QC output files. 
 Use the `--isoforms`, `--gtf`, `--faa` and `--sam` arguments to provide each of the files
 you wish to obtain filtered.
+
+
