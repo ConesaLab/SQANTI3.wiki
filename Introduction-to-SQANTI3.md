@@ -1,3 +1,12 @@
+**Table of contents:**
+- <a href="#intro">Introduction</a>
+    * <a href="#fit">SQANTI3 and the Functional IsoTranscriptomics (FIT) pipeline</a>
+    * <a href="#workflow">Before running SQANTI3: recommended long read processing workflow</a>
+- <a href="#sqanti">How does SQANTI3 work?</a>
+
+
+<a name="intro"/>
+
 ## Introduction
 
 SQANTI3 is the newest version of the [SQANTI tool](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5848618/). 
@@ -8,6 +17,9 @@ transcript features.
 **Disclaimer:** please note that, although still available, both SQANTI and SQANTI2 are deprecated and will no longer be 
 maintained/updated. All development efforts will continue in SQANTI3, aiming to providing the most
 comprehensive characterization of long read-defined transcriptomes for the community.
+
+
+<a name="fit"/>
 
 ### SQANTI3 and the Functional IsoTranscriptomics (FIT) pipeline
 
@@ -31,6 +43,9 @@ transcriptomes.
 that leverages both expression and domain/motif annotation information to gain insight into the functional implications 
 of alternative isoform expression.
 
+
+<a name="workflow"/>
+
 ### Before running SQANTI3: recommended long read processing workflow
 
 Here is our recommended workflow, including the best way to generate the SQANTI3 inputs and how to proceed after QC and filtering:
@@ -48,6 +63,9 @@ in long read-generated transcriptomes.
 5. **Quantification** of the filtered transcriptome using short/long reads and your preferred tool. We do not recommend using the
 expression estimates input into SQANTI3 for downstream analysis: these are used for quality control purposes only. Once all artifacts
 are removed from the transcriptome, the reads can be used to obtain a more accurate quantification.
+
+
+<a name="sqanti"/>
 
 ## How does SQANTI3 work?
 
