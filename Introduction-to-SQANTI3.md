@@ -1,9 +1,13 @@
-**Table of contents:**
+### Table of contents:
+
 - <a href="#intro">Introduction</a>
+
     * <a href="#fit">SQANTI3 and the Functional IsoTranscriptomics (FIT) pipeline</a>
     * <a href="#workflow">Before running SQANTI3: recommended long read processing workflow</a>
+
 - <a href="#sqanti">How does SQANTI3 work?</a>
 
+__________________________________
 
 <a name="intro"/>
 
