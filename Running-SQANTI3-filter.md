@@ -2,7 +2,6 @@
 
 - <a href="#rules">Rules filter: removing artifacts using the SQANTI3 output and user-defined rules</a>
 
-
 - <a href="#rulesout">Rules filter output</a>
 
 - <a href="#ml">Machine learning filter: removing artifacts using a random forest classifier</a>
@@ -20,6 +19,7 @@
     * <a href="#input">Input-related files</a>
     * <a href="#model">Model-related files</a>
     * <a href="#test">Test set files</a>
+    * <a href="#reportml">Filter report</a>
     * <a href="#classifml">Classification file</a>
     * <a href="#inclusionml">Inclusion list and filtering of SQANTI QC output files</a>
 
