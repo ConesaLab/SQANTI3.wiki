@@ -45,7 +45,7 @@ The SQANTI3 quality control script accepts the following arguments:
 
 ```
 python sqanti3_qc.py [-h] [-v] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] [--fasta]
-                     [--aligner_choice {minimap2,deSALT,gmap, uLTRA}] [--cage_peak CAGE_PEAK]
+                     [--aligner_choice {minimap2,deSALT,gmap, uLTRA}] [--CAGE_peak CAGE_PEAK]
                      [--polyA_motif_list POLYA_MOTIF_LIST] [--polyA_peak POLYA_PEAK]
                      [--phyloP_bed PHYLOP_BED] [--skipORF] [--is_fusion] 
                      [--orf_input ORF_INPUT] [-e EXPRESSION] [-x GMAP_INDEX]
@@ -77,8 +77,8 @@ optional arguments:
                         Minimum reference transcript length (default: 200 bp)
   --force_id_ignore     Allow the usage of transcript IDs non related with PacBio's nomenclature (PB.X.Y)
   --aligner_choice {minimap2,deSALT,gmap,uLTRA}
-  --cage_peak CAGE_PEAK
-                        FANTOM5 Cage Peak (BED format, optional)
+  --CAGE_peak CAGE_PEAK
+                        FANTOM5 CAGE Peak (BED format, optional)
   --polyA_motif_list POLYA_MOTIF_LIST
                         Ranked list of polyA motifs (text, optional)
   --polyA_peak POLYA_PEAK
@@ -183,7 +183,7 @@ By way of example, the following command was used to run SQANTI3 with the `examp
 
 ```
 python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf example/GRCh38.p13_chr22.fasta    \
-                     --cage_peak data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed    \
+                     --CAGE_peak data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed    \
                      --polyA_motif_list data/polyA_motifs/mouse_and_human.polyA_motif.txt    \
                      -o UHR_chr22 -d example/SQANTI3_output -fl example/UHR_abundance.tsv    \
                      --short_reads example/UHR_chr22_short_reads.fofn --cpus 4 --report both                     
@@ -209,14 +209,13 @@ CAGE peak data must be provided in BED file format where:
 - Column 1 is chromosome (chr1, chr2...)
 - Column 2 is 0-based start coordinate
 - Column 3 is 1-based end coordinate
-- Column 6 is strand information 
-- Column 7 is the middle point between the start and end coordinate. It must be an integer and it will serve to calculate the distance to the closest CAGE peak
+- Column 6 is strand information
 
 For human and mouse, you can download [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page) BED files.
 
-Provide the CAGE peak BED file with the `--cage_peak` parameter in `sqanti3_qc.py`.
+Provide the CAGE peak BED file with the `--CAGE_peak` parameter in `sqanti3_qc.py`.
 
-Distance to the closest CAGE peak signal is the `dist_peak` and `within_peak` columns in the output `*_classification.txt` file. 
+Distance to the closest CAGE peak signal is the `dist_to_CAGE_peak` and `within_CAGE_peak` columns in the output `*_classification.txt` file. 
 See [here](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output-explanation) for more info.
 
 
@@ -242,16 +241,16 @@ sed -i 's/^/chr/' atlas.clusters.2.0.GRCh38.96.bed
  
 Provide the PolyA site BED file with the `--polyA_peak` parameter in `sqanti3_qc.py`.
 
-Distance to the closest PolyA site is the `dist_to_polya_site` and `within_polya_site` columns in the output `*_classification.txt` file. 
+Distance to the closest PolyA site is the `dist_to_polyA_site` and `within_polyA_site` columns in the output `*_classification.txt` file. 
 See [here](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output-explanation) for more info.
 
 
 In addition, you can also provide a polyA motif list in the form of a text file. 
 For example, the common polyA motifs for human are shown [here](https://github.com/ConesaLab/SQANTI3/blob/master/data/polyA_motifs/mouse_and_human.polyA_motif.txt)
 
-Provide the PolyA site BED file with the `--polyA_motif_list` parameter in `sqanti3_qc.py`.
+Provide the list of possible PolyA motifs with the `--polyA_motif_list` parameter in `sqanti3_qc.py`.
 
-Distance to the closest PolyA site is the `polyA_motif` and `polyA_dist` columns in the output `*_classification.txt` file. 
+If a polyA motif is identified at the 3' end of the transcript, `polyA_motif_found` column will be `TRUE`. Besides, SQANTI3 returns the sequence and the distance to the closest polyA motif through `polyA_motif` and `polyA_dist` columns in the output `*_classification.txt` file. 
 See [here](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output-explanation) for more info.
 
 
