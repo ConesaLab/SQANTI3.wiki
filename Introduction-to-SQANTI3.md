@@ -5,6 +5,12 @@
     * <a href="#fit">SQANTI3 and the Functional IsoTranscriptomics (FIT) pipeline</a>
     * <a href="#workflow">Before running SQANTI3: recommended long read processing workflow</a>
 
+- <a href="#structure">SQANTI3 structure</a>
+
+    * <a href="#utilities">Utilities folder</a>
+    * <a href="#data">Data folder</a>
+    * <a href="#example">Example folder</a>
+
 - <a href="#sqanti">How does SQANTI3 work?</a>
 
 __________________________________
@@ -67,6 +73,66 @@ in long read-generated transcriptomes.
 5. **Quantification** of the filtered transcriptome using short/long reads and your preferred tool. We do not recommend using the
 expression estimates input into SQANTI3 for downstream analysis: these are used for quality control purposes only. Once all artifacts
 are removed from the transcriptome, the reads can be used to obtain a more accurate quantification.
+
+
+<a name="structure"/>
+
+## SQANTI3 structure
+
+At the moment, the SQANTI3 tool is based on **two executable python scripts** situated in the main SQANTI3 folder:
+
+- `sqanti3_qc.py` for quality control.
+- `sqanti3_filter.py` for transcriptome filtering/curation.
+
+These scripts use data from other folders under the SQANTI3 directory structure. We hereby describe the 
+files in each of the subfolders.
+
+<a name="utilities"/>
+
+### Utilities folder
+
+The `utilities` folder contains all the auxiliary scripts and functions required to run `sqanti3_qc.py` and `sqanti3_filter.py`.
+Under the main directory, you will find:
+
+- `IsoAnnotLite_SQ3.py`: [IsoAnnotLite](https://isoannot.tappas.org/isoannot-lite/) script. Used to generate functional annotations and tappAS-compatible outputs.
+- gtfToGenePred: UCSC conversion tool, obtained (see details [here](https://bioconda.github.io/recipes/ucsc-gtftogenepred/README.html)).
+Used during QC.
+- `indels_annot.py`: when a fasta file is provided as input, corrects indels in transcripts (note that SQANTI3 QC requires a GTF by default, so this function is rarely used).
+- `rt_switching.py`: function to check splice junctions for potential RT switching.
+- `short_reads.py`: used to process raw short-read data when supplied to `sqanti3_qc.py`.
+
+#### Filter
+
+The `filter` subfolder contains two R scripts, each for one of the [filters available in SQANTI3](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) (i.e. rules and machine learning-based). 
+In addition, a JSON file containing the default set of rules for the rules filter (which are equivalent to running the old RulesFilter in SQANTI2 and SQANTI3 for versions < 5.0).
+
+#### Reports
+
+- The `report_qc` folder contains the main R script and auxiliary plotting functions/scripts used to generate the **SQANTI3 QC report**.
+- The `report_filter` folder contains the main R script and auxiliary plotting functions used to generate the **SQANTI3 filter report**.
+
+#### GMST
+
+GeneMarkST tool. Used internally during QC for ORF prediction.
+
+<a name="data"/>
+
+### Data folder
+
+The `data` folder contains pre-computed TSS/TTS orthogonal data that is ready to be used to run SQANTI3 QC (see [additional inputs](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control#minimal) section), avoiding the need for users to download them from reference databases.
+
+- `ref_TSS_annotation` subfolder: human and mouse CAGE data from the [refTSS database](http://reftss.clst.riken.jp/reftss/Main_Page).
+- `polyA_motif` subfolder: contains a list of human and mouse canonical polyadenylation motifs. 
+
+<a name="example"/>
+
+### Example folder
+
+This folder contains all the necessary inputs to run SQANTI3 on an example dataset. This data was obtained from **public PacBio data**, in particular, it consists in a set of transcripts generated using long reads from the **Universal Human Reference RNA (UHR)** (see dataset details [here](https://github.com/Magdoll/cDNA_Cupcake/wiki/Iso-Seq-Public-Datasets#4-universal-human-reference-rna-uhrr-2021-release)). For convenience, we have only selected those in chromosome 22. 
+This small dataset can be used to test SQANTI3 and/or to follow the 
+[SQANTI3 example tutorial](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQANTI3-on-an-example-dataset) in the Wiki. 
+
+In addition, we provide the outputs generated after running QC and filters (both machine learning and rules) on the example dataset under the corresponding `*_output` subfolders.
 
 
 <a name="sqanti"/>
