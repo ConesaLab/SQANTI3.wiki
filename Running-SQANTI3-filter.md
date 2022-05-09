@@ -1,9 +1,9 @@
 ### Table of contents:
 
 - <a href="#rules">Rules filter: removing artifacts using the SQANTI3 output and user-defined rules</a>
-    * <a href="running_rules">Running the rules filter</a>
-    * <a href="default_filter">Default filter</a>
-    * <a href="build_json">Make your own filter</a>
+    * <a href="#running_rules">Running the rules filter</a>
+    * <a href="#default_filter">Default filter</a>
+    * <a href="#build_json">Make your own filter</a>
 
 - <a href="#rulesout">Rules filter output</a>
 
@@ -72,7 +72,7 @@ optional arguments:
                         Default: utilities/filter/filter_default.json
 ```
 
-<a name="deafult_filter"/>
+<a name="default_filter"/>
 
 ### Default filter
 
@@ -109,7 +109,9 @@ This filter is set by the `utilities/filter/filter_default.json` file:
 }
 ```
 
+
 <a name="build_json"/> 
+
 
 ### Make your own filter
 
@@ -180,8 +182,6 @@ The JSON file for that precise filter will look like this:
         }
      ]
 }
-
-
 
 ```
 
