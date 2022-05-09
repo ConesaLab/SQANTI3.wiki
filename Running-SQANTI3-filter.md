@@ -1,6 +1,9 @@
 ### Table of contents:
 
 - <a href="#rules">Rules filter: removing artifacts using the SQANTI3 output and user-defined rules</a>
+    * <a href="running_rules">Running the rules filter</a>
+    * <a href="default_filter">Default filter</a>
+    * <a href="build_json">Make your own filter</a>
 
 - <a href="#rulesout">Rules filter output</a>
 
@@ -30,47 +33,172 @@ __________________________________________
 
 ## Rules filter: removing artifacts using the SQANTI3 output and user-defined rules
 
-I've made a lightweight filtering script based on SQANTI3 output that filters for two things: (a) intra-priming and (b) short read junction support.  
+SQANTI3 filter has been reshaped to allow any type of rules to accept or discard an isoform based on the attributes obtained through `sqanti3_qc.py`. To define those rules, the user has to provide a JSON file that will contain the characteristics that should be kept in the final transcriptome. 
 
-The script usage is:
+<a name="running_rules"/>
 
-```
-usage: sqanti3_RulesFilter.py [-h] [--sam SAM] [--faa FAA] [-a INTRAPRIMING]
-                              [-r RUNALENGTH] [-m MAX_DIST_TO_KNOWN_END]
-                              [-c MIN_COV] [--filter_mono_exonic] [--skipGTF]
-                              [--skipFaFq] [--skipJunction] [-v]
-                              sqanti_class isoforms gtf_file
+### Running the rules filter
 
-sqanti3_RulesFilter.py: error: the following arguments are required: sqanti_class, isoforms, gtf_file
-
-python sqanti3_RulesFilter.py [classification] [fasta] [sam] [gtf]
-         [-a INTRAPRIMING] [-c MIN_COV] [-m MAX_DIST_TO_KNOWN_END]
-```
-
-where `-a` determines the fraction of genomic 'A's above which the isoform will be filtered. The default is `-a 0.6`. 
-`-r` is another option for looking at genomic 'A's that looks at the immediate run-A length. The default is `-r 6`. 
-
-`-m` sets the maximum distance to an annotated 3' end (the `diff_to_gene_TTS` field in classification output) to offset the intrapriming rule.
-
-`-c` is the filter for the minimum short read junction support (looking at the `min_cov` field in `_classification.txt`), and can only be used if you have short read data.
-
-
-For example:
+The rules filter only needs a SQANTI3 classification file to work. To do so, `sqanti3_filter.py` script can be run with the `rules` argument and the path to the SQANTI3 `*_classification.txt` file.
 
 ```
-python sqanti3_RulesFilter.py test_classification.txt \
-                         test.renamed_corrected.fasta \
-                         test.gtf
+python sqanti3_filter.py rules path/to/classification.txt 
+``` 
+
+However, using its optional arguments, it can also filter out several file formats, such as **FASTA**, **GTF** and **BAM**, following the same rules. These are the arguments accepted by `sqanti3_filter.py rules`:
+
+```
+usage: sqanti3_filter.py rules [-h] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] [-o OUTPUT] [-d DIR]
+                               [-v] [--skip_report] [-j JSON_FILTER]
+                               sqanti_class
+
+positional arguments:
+  sqanti_class          SQANTI3 QC classification file.
+optional arguments:
+  -h, --help            show this help message and exit
+  --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
+  --gtf GTF             GTF file to be filtered
+  --sam SAM             SAM alignment of the input fasta/fastq
+  --faa FAA             ORF prediction faa file to be filtered by SQANTI3
+  -o OUTPUT, --output OUTPUT
+                        Prefix for output files.
+  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+  -v, --version         Display program version number.
+  --skip_report SKIP_REPORT
+                        When supplied, the filter will not generate a report.
+  -j JSON_FILTER, --json_filter JSON_FILTER
+                        JSON file where filtering rules are expressed. Rules must be set taking into account that
+                        attributes described in the filter will be present in those isoforms that should be kept.
+                        Default: utilities/filter/filter_default.json
 ```
 
-The current filtering rules are as follow:
+<a name="deafult_filter"/>
 
-* If a transcript is FSM, then it is kept unless the 3' end is unreliable (intrapriming).
+### Default filter
+
+Following the same criteria that in previous versions of SQANTI, we do provide a pre-set rules filter, but we strongly recommend to define your own filter based on the results obtained. The default filtering rules are as follow:
+
+* If a transcript is FSM, then it is kept unless the 3' end is unreliable because of a possible intrapriming event. 
+    * We consider that an isoform is likely to be an artifact of intrapriming if in the 20bp downstream the annotated Transcription Terminating Site (TTS) there are 12 or more adenines at the genomic level. That means that following the TTS there is a stretch of nucleotides with at least a 60% A's. 
 * If a transcript is not FSM, then it is kept only if all of below are true: 
-    * (1) 3' end is reliable.
-    * (2) does not have a junction that is labeled as RTSwitching.
+    * (1) 3' end is not an intrapriming artifact.
+    * (2) does not have a junction that is labeled as RT-Switching.
     * (3) all junctions are either canonical or has short read coverage above `-c` threshold.
 
+This filter is set by the `utilities/filter/filter_default.json` file:
+
+```json
+{
+    "full-splice_match": [
+        {
+            "perc_A_downstream_TTS":[0,59]
+        }
+    ],
+    "rest": [
+        {
+            "perc_A_downstream_TTS":[0,59],
+            "RTS_stage":"FALSE",
+            "all_canonical":"canonical"
+        },
+        {   
+            "perc_A_downstream_TTS":[0,59],
+            "RTS_stage":"FALSE",
+            "min_cov":3
+        }
+     ]
+}
+```
+
+<a name="build_json"/> 
+
+### Make your own filter
+
+Now it is possible to make your own filter with as many rules as the user wants. In order to do it, the user must build a JSON file defining which characteristics make an isoform reliable. For each structural category, the user must build an array of objects (or rules). A rule is made of one or more requisites and all of them must be fulfilled to consider an entry a true *Isoform*. If several rules are defined for the same structural category, they will be treated as independent rules. To pass the filter, it is needed to pass at least one independent rule. It is also possible to set rules for the `rest` of the structural categories, so those rules will be applied to any structural category for which there isn't a rule stablished. 
+
+Rules can be set for columns with numeric or character values. In the case of numeric values, it is possible to define an interval (`[X,Y]`) or set just the lower limit (`X`). Please, take into account that the limits will be included. For other columns such as `subcategory`, `RTS_stage` or `all_canonical` that contain specific words or TRUE/FALSE values, we can simply set which terms are accepted. We can define several words for the same column as an array and the filter will keep entries with any of those terms.
+
+As an example, let's say that we want to define a custom filter that will keep only isoforms that pass these rules:
+
+* **FSM**: Keep if the isoform is:
+    * NOT an intrapriming possible product (less than 60% in the `perc_A_downstream_TTS` column).
+* **ISM**: Keep if:
+    * It is larger than 2kb and shorter than 15kb AND
+    * It is catalogued with the subcategories "3prime_fragment", "5prime_fragment" or "internal_fragment".
+* **NIC**: Keep if:
+    * All the splice junctions are canonical OR covered at least by 10 short reads.
+* **NNC**: Keep if:
+    * All the splice junctions are canonical OR covered at least by 10 short reads AND
+    * The distance to the closest annotated TSS and TTS is 50bp or less.
+* **Rest of the categories**: Keep if :
+    * All the splice junctions are canonical and they are not suspicious of being an RT-Switching artifact.
+    * It is coding.
+    * It is not an intrapriming product.
+    * It is not a mono-exon.
+
+The JSON file for that precise filter will look like this:
+
+```json
+{
+    "full-splice_match": [
+        {
+            "perc_A_downstream_TTS":[0,59]
+        }
+    ],
+    "incomplete-splice_match":[
+        {
+            "length":[2001,14999],
+            "subcategory": ["3prime_fragment", "5prime_fragment", "internal_fragment"]
+        }
+    ],
+    "novel_in_catalog":[
+        {
+            "all_canonical": "canonical"
+        },
+        {
+            "min_cov": 10
+        }
+    ],
+    "novel_not_in_catalog":[
+        {
+            "all_canonical": "canonical",
+            "diff_to_gene_TSS":[-50,50],
+            "diff_to_gene_TTS": [-50,50]            
+        },
+        {
+            "min_cov": 10,
+            "diff_to_gene_TSS":[-50,50],
+            "diff_to_gene_TTS": [-50,50] 
+        }
+    ],
+    "rest": [
+        {
+            "RTS_stage":"FALSE",
+            "all_canonical":"canonical",
+            "coding": "coding",
+            "perc_A_downstream_TTS":[0,59],
+            "exons": 2
+        }
+     ]
+}
+
+
+
+```
+
+
+<a name="rulesout"/>
+
+## Rules filter output
+
+The main SQANTI rules filter output files are:
+
+* `*_RulesFilter_result_classification.txt`: New classification file with an extra column called "filter_result" that will catalogue all the entries as *Isoform* or *Artifact*.
+* `*_inclusion-list.txt`: Text file with the IDs of the isoforms that passed the filter.
+* `*_filtering_reasons.txt`: TSV file with 3 columns:
+    * Isoform ID of the isoform that was. filtered out
+    * Structural Category
+    * Reason why the isoform was discarded as an artifact
+* `*_SQANTI3_filter_report.pdf`: A PDF report with some plots describing the performance of the filtering.
 
 <a name="ml"/>
 
