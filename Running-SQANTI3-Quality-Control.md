@@ -147,6 +147,7 @@ This are the minimal files that you will need to run SQANTI3:
 *   **Reference genome**, in FASTA format. For example hg38. *Make sure your annotation GTF is based on the correct reference genome version!* Please check that the chromosome/scaffolds names are the same in the reference annotation and the reference genome.
 
 <a name="optional"/>
+
 ### Additional inputs (optional)
 
 * CAGE Peak data. In SQANTI2, it was provided a version of [CAGE Peak for hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) which was originally from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). Files can be found in their webpage. However, we have uploaded some versions of it at the `data/ref_TSS_annotation` folder and we will try to keep them updated for new genome releases.
