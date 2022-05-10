@@ -76,11 +76,11 @@ optional arguments:
 
 ### Default filter
 
-Following the same criteria that in previous versions of SQANTI, we do provide a pre-set rules filter, but we strongly recommend to define your own filter based on the results obtained. The default filtering rules are as follow:
+Following the same criteria that in previous versions of SQANTI, we do provide a pre-set rules filter, but we strongly recommend to define your own filter based on the results obtained during QC. The default filtering rules are as follow:
 
-* If a transcript is FSM, then it is kept unless the 3' end is unreliable because of a possible intrapriming event. 
+* If a transcript is FSM, it is kept unless the 3' end is unreliable because of a possible intrapriming event. 
     * We consider that an isoform is likely to be an artifact of intrapriming if in the 20bp downstream the annotated Transcription Terminating Site (TTS) there are 12 or more adenines at the genomic level. That means that following the TTS there is a stretch of nucleotides with at least a 60% A's. 
-* If a transcript is not FSM, then it is kept only if all of below are true: 
+* If a transcript is not FSM, it is kept only if all of below are true: 
     * (1) 3' end is not an intrapriming artifact.
     * (2) does not have a junction that is labeled as RT-Switching.
     * (3) all junctions are either canonical or has short read coverage above `-c` threshold.
@@ -115,9 +115,9 @@ This filter is set by the `utilities/filter/filter_default.json` file:
 
 ### Make your own filter
 
-Now it is possible to make your own filter with as many rules as the user wants. In order to do it, the user must build a JSON file defining which characteristics make an isoform reliable. For each structural category, the user must build an array of objects (or rules). A rule is made of one or more requisites and all of them must be fulfilled to consider an entry a true *Isoform*. If several rules are defined for the same structural category, they will be treated as independent rules. To pass the filter, it is needed to pass at least one independent rule. It is also possible to set rules for the `rest` of the structural categories, so those rules will be applied to any structural category for which there isn't a rule stablished. 
+Now it is possible to make your own filter with as many rules as the user wants. In order to do it, the user has to build a JSON file defining which characteristics make an isoform reliable. For each structural category, the user must build an array of objects (or rules). A rule is made of one or more requisites and all of them must be fulfilled to consider an entry a true *Isoform*. If several rules are defined for the same structural category, they will be treated as independent rules. To pass the filter, it is needed to pass at least one independent rule. It is also possible to set rules for the `rest` of the structural categories, so those rules will be applied to any structural category for which there isn't a rule established. 
 
-Rules can be set for columns with numeric or character values. In the case of numeric values, it is possible to define an interval (`[X,Y]`) or set just the lower limit (`X`). Please, take into account that the limits will be included. For other columns such as `subcategory`, `RTS_stage` or `all_canonical` that contain specific words or TRUE/FALSE values, we can simply set which terms are accepted. We can define several words for the same column as an array and the filter will keep entries with any of those terms.
+Rules can be set for columns with numeric or character values. In the case of numeric values, it is possible to define an interval (`[X,Y]`) or set just the lower limit (`X`). Please, take into account that the **limits will be included**. For other columns such as `subcategory`, `RTS_stage` or `all_canonical` that contain specific words or TRUE/FALSE values, we can simply set which terms will be accepted. We can define several words for the same column as an array and the filter will keep entries with any of those terms.
 
 As an example, let's say that we want to define a custom filter that will keep only isoforms that pass these rules:
 
@@ -130,7 +130,7 @@ As an example, let's say that we want to define a custom filter that will keep o
     * All the splice junctions are canonical OR covered at least by 10 short reads.
 * **NNC**: Keep if:
     * All the splice junctions are canonical OR covered at least by 10 short reads AND
-    * The distance to the closest annotated TSS and TTS is 50bp or less.
+    * The absolute distance to the closest annotated TSS and TTS is 50bp or less.
 * **Rest of the categories**: Keep if :
     * All the splice junctions are canonical and they are not suspicious of being an RT-Switching artifact.
     * It is coding.
@@ -192,12 +192,12 @@ The JSON file for that precise filter will look like this:
 
 The main SQANTI rules filter output files are:
 
-* `*_RulesFilter_result_classification.txt`: New classification file with an extra column called "filter_result" that will catalogue all the entries as *Isoform* or *Artifact*.
+* `*_RulesFilter_result_classification.txt`: New classification file with an extra column called "filter_result" that will classify all the entries as *Isoform* or *Artifact*.
 * `*_inclusion-list.txt`: Text file with the IDs of the isoforms that passed the filter.
 * `*_filtering_reasons.txt`: TSV file with 3 columns:
-    * Isoform ID of the isoform that was. filtered out
-    * Structural Category
-    * Reason why the isoform was discarded as an artifact
+    * (1) Isoform ID of the isoform that was. filtered out
+    * (2) Structural Category
+    * (3) Reason why the isoform was discarded as an artifact. If an isoform is catalogued as *Artifact* because it doesn't fulfill several rules, there will be multiple lines in this file regarding that isoform.
 * `*_SQANTI3_filter_report.pdf`: A PDF report with some plots describing the performance of the filtering.
 
 <a name="ml"/>
