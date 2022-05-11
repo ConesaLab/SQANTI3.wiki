@@ -3,7 +3,7 @@
 - <a href="#rules">Rules filter: removing artifacts using the SQANTI3 output and user-defined rules</a>
     * <a href="#running_rules">Running the rules filter</a>
     * <a href="#default_filter">Default filter</a>
-    * <a href="#build_json">Make your own filter</a>
+    * <a href="#build_json">Making your own filter</a>
 
 - <a href="#rulesout">Rules filter output</a>
 
@@ -33,39 +33,51 @@ __________________________________________
 
 ## Rules filter: removing artifacts using the SQANTI3 output and user-defined rules
 
-SQANTI3 filter has been reshaped to allow any type of rules to accept or discard an isoform based on the attributes obtained through `sqanti3_qc.py`. To define those rules, the user has to provide a JSON file that will contain the characteristics that should be kept in the final transcriptome. 
+SQANTI3 filter has been reshaped to allow users to supply their own set of rules. These will be used to accept or discard an isoform based on the attributes obtained through [SQANTI3 QC](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control). To define those rules, the user will need to create a **JSON file** specifying which SQ3 attributes and thresholds are to be used for filtering and, therefore, the properties of the transcripts that are to be included in the final transcriptome. 
 
 <a name="running_rules"/>
 
 ### Running the rules filter
 
-The rules filter only needs a SQANTI3 classification file to work. To do so, `sqanti3_filter.py` script can be run with the `rules` argument and the path to the SQANTI3 `*_classification.txt` file.
+The rules filter only needs a SQANTI3 classification file to work. To run it, just execute `sqanti3_filter.py` providing the `rules` argument followed by the path to the SQANTI3 `*_classification.txt` file:
 
 ```
 python sqanti3_filter.py rules path/to/classification.txt 
 ``` 
 
-However, using its optional arguments, it can also filter out several file formats, such as **FASTA**, **GTF** and **BAM**, following the same rules. These are the arguments accepted by `sqanti3_filter.py rules`:
+Using the optional arguments, the script can be set up to filter several file formats (such as **FASTA**, **GTF** and **BAM**) and remove the isoforms that were catalogued as artifacts based on these user-defined rules. This option is designed to make it easy for users filter the files from the [SQANTI3 QC output](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC), enabling quick transcriptome curation.
+
+These are the arguments accepted by `sqanti3_filter.py rules`:
 
 ```
-usage: sqanti3_filter.py rules [-h] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] [-o OUTPUT] [-d DIR]
+usage: sqanti3_filter.py rules [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] 
+                               [-o OUTPUT] [-d DIR]
                                [-v] [--skip_report] [-j JSON_FILTER]
                                sqanti_class
 
 positional arguments:
   sqanti_class          SQANTI3 QC classification file.
+
 optional arguments:
   -h, --help            show this help message and exit
+
+  --isoAnnotGFF3 ISOANNOTGFF3
+                        isoAnnotLite GFF3 file to be filtered
   --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
   --gtf GTF             GTF file to be filtered
   --sam SAM             SAM alignment of the input fasta/fastq
   --faa FAA             ORF prediction faa file to be filtered by SQANTI3
+
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
+
   -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+
   -v, --version         Display program version number.
+
   --skip_report SKIP_REPORT
                         When supplied, the filter will not generate a report.
+
   -j JSON_FILTER, --json_filter JSON_FILTER
                         JSON file where filtering rules are expressed. Rules must be set taking into account that
                         attributes described in the filter will be present in those isoforms that should be kept.
@@ -76,16 +88,18 @@ optional arguments:
 
 ### Default filter
 
-Following the same criteria that in previous versions of SQANTI, we do provide a pre-set rules filter, but we strongly recommend to define your own filter based on the results obtained during QC. The default filtering rules are as follow:
+Following the same criteria as in previous versions of SQANTI3, we hereby provide a default set of rules for the filter. These are equivalent to running the old `sqanti3_RulesFilter.py` script. However, we strongly advise users to closely inspect the properties of their transcriptome and define their own filter based on the results obtained during QC. 
 
-* If a transcript is FSM, it is kept unless the 3' end is unreliable because of a possible intrapriming event. 
+When no JSON file is provided to the rules filter, this is the set of filtering rules used by default:
+
+* If a transcript is a **FSM**, it is kept unless the 3' end is unreliable because of a possible intrapriming event. 
     * We consider that an isoform is likely to be an artifact of intrapriming if in the 20bp downstream the annotated Transcription Terminating Site (TTS) there are 12 or more adenines at the genomic level. That means that following the TTS there is a stretch of nucleotides with at least a 60% A's. 
-* If a transcript is not FSM, it is kept only if all of below are true: 
+* If a transcript is **not a FSM**, it is kept only if all of the criteria below are met: 
     * (1) 3' end is not an intrapriming artifact.
     * (2) does not have a junction that is labeled as RT-Switching.
     * (3) all junctions are either canonical or has short read coverage above `-c` threshold.
 
-This filter is set by the `utilities/filter/filter_default.json` file:
+This filter is supplied in the `utilities/filter/filter_default.json` file:
 
 ```json
 {
@@ -112,30 +126,52 @@ This filter is set by the `utilities/filter/filter_default.json` file:
 
 <a name="build_json"/> 
 
+### Making your own filter
 
-### Make your own filter
+As of SQANTI3 version 5.0, it is possible to supply a user-defined filter including as many rules as desired. To do it, the user needs to create a JSON file defining which characteristics make an isoform reliable. 
 
-Now it is possible to make your own filter with as many rules as the user wants. In order to do it, the user has to build a JSON file defining which characteristics make an isoform reliable. For each structural category, the user must build an array of objects (or rules). A rule is made of one or more requisites and all of them must be fulfilled to consider an entry a true *Isoform*. If several rules are defined for the same structural category, they will be treated as independent rules. To pass the filter, it is needed to pass at least one independent rule. It is also possible to set rules for the `rest` of the structural categories, so those rules will be applied to any structural category for which there isn't a rule established. 
+#### Defining rules and requisites
 
-Rules can be set for columns with numeric or character values. In the case of numeric values, it is possible to define an interval (`[X,Y]`) or set just the lower limit (`X`). Please, take into account that the **limits will be included**. For other columns such as `subcategory`, `RTS_stage` or `all_canonical` that contain specific words or TRUE/FALSE values, we can simply set which terms will be accepted. We can define several words for the same column as an array and the filter will keep entries with any of those terms.
+Specifically, for each structural category, the user should build an array of objects (or rules). A **rule** is made of one or more **requisites**, all of which must be fulfilled for an entry to be considered a true **Isoform** (they will be evaluated as AND in terms of logical operators). If different rules (i.e. sets of requisites) are defined for the same structural category, they will be treated independently for one another. In that case, to pass the filter, transcripts will need to pass at least one of these independent rules (they will be evaluated as OR in terms of logical operators). 
+
+Of note, it is also possible to set rules for the rest of structural categories, i.e. those rules will be applied to any structural category for which there isn't a rule established. In that case, users will need to define the rule using the category name `rest`.
+
+Here is a basic scheme of how to define rules and the list of requisites that make up a rule in a JSON file:
+
+```json
+{
+    "structural_category": [
+        {
+            "numeric_column_name":[0,100]
+            "character_column_name": ["accepted_value1", "accepted_value2"]
+        }
+     ]
+}
+```
+
+Rules can be set for any numeric or character column in the classification file:
+- **Numeric values**: in this case, it is possible to define an interval (`[X,Y]`) or set just the lower limit (`X`). Please, take into account that the **limit values will be included**. 
+- **Character and logical columns**: such as `subcategory`, `RTS_stage` or `all_canonical`. In this case, users can simply establish which terms will be accepted. Of note, users may want to accept several of the values in the column (for instance, several subcategories). If so, the requisite can be defined as an array, and the filter will keep the entries if any of those values are present in the specified column.
+
+#### User-defined rules (JSON file) example
 
 As an example, let's say that we want to define a custom filter that will keep only isoforms that pass these rules:
 
 * **FSM**: Keep if the isoform is:
-    * NOT an intrapriming possible product (less than 60% in the `perc_A_downstream_TTS` column).
+    * NOT a potential intrapriming product (less than 60% in the `perc_A_downstream_TTS` column).
 * **ISM**: Keep if:
-    * It is larger than 2kb and shorter than 15kb AND
-    * It is catalogued with the subcategories "3prime_fragment", "5prime_fragment" or "internal_fragment".
+    * It is larger than 2kb and shorter than 15kb **AND**
+    * It is catalogued within the "3prime_fragment", "5prime_fragment" or "internal_fragment" subcategories.
 * **NIC**: Keep if:
     * All the splice junctions are canonical OR covered at least by 10 short reads.
 * **NNC**: Keep if:
-    * All the splice junctions are canonical OR covered at least by 10 short reads AND
+    * All the splice junctions are canonical OR covered at least by 10 short reads **AND**
     * The absolute distance to the closest annotated TSS and TTS is 50bp or less.
 * **Rest of the categories**: Keep if :
-    * All the splice junctions are canonical and they are not suspicious of being an RT-Switching artifact.
-    * It is coding.
+    * All the splice junctions are canonical and they are not suspicious of being an RT-Switching (RTS) artifact.
+    * It is a coding transcript.
     * It is not an intrapriming product.
-    * It is not a mono-exon.
+    * It is not a mono-exon transcript.
 
 The JSON file for that precise filter will look like this:
 
@@ -226,7 +262,7 @@ the filter to find the best way to run it for their particular dataset.
 ### Running the machine learning filter
 
 Similarly to the rules filter, the machine learning filter (ML filter) can be 
-run using the `sqanti3_filter.py` script by providing the `ML` argument and 
+run using the `sqanti3_filter.py` script by providing the `ML` argument followed by
 the path to the SQANTI `*_classification.txt` file (output by `sqanti3_qc.py`):
 
 ```
@@ -237,11 +273,12 @@ python sqanti3_filter.py ML path/to/classification.txt
 A brief **tutorial** on how to run the SQANTI3 ML filter for an example dataset can 
 be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQANTI3-on-an-example-dataset).
 
-The ML filter also accepts the following parameters:
+These are the parameters and arguments accpeted by `sqanti3_filter.py ML`:
 
 ```
-usage sqanti3_filter.py ML [-h] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] [-o OUTPUT] [-d DIR]
-                  [-v] [--skip_report] [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN]
+usage sqanti3_filter.py ML [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] 
+                  [-o OUTPUT] [-d DIR] [-v] [--skip_report] 
+                  [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN]
                   [--intermediate_files INTERMEDIATE_FILES] [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE]
                   [-i INTRAPRIMING] [-e] 
                   sqanti_class
@@ -252,6 +289,8 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
 
+  --isoAnnotGFF3 ISOANNOTGFF3
+                        isoAnnotLite GFF3 file to be filtered
   --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
   --gtf GTF             GTF file to be filtered
   --sam SAM             SAM alignment of the input fasta/fastq
