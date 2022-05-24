@@ -27,11 +27,11 @@ classification output). These will be explained in the sections below.
 
 ### FSM subcategories
 
+![FSM_subtype](https://github.com/FJPardoPalacios/public_figures/blob/master/figure_fsm_subcat_SQ3.png)
 
 ### ISM subcategories
 
 ![ISM_subtype](https://github.com/FJPardoPalacios/public_figures/blob/master/figure_ism_subcat_SQ3.png)
-
 
 ### Novel isoform subcategories (NIC and NNC)
 
