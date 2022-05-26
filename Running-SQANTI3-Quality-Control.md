@@ -10,10 +10,17 @@
 
     * <a href="#optional">Additional inputs (optional)</a>
 
-        * <a href="#cage">Incorporating CAGE peak data</a>
-        * <a href="#polya">Incorporating polyA site data or polyA motif list</a>
-        * <a href="#flcount">Single or Multi-Sample FL Count Plotting</a>
-        * <a href="#exp">Short Read Expression</a>
+* <a href="#exp">Providing short reads</a>
+
+* <a href="#cage">Incorporating CAGE peak data</a>
+        
+* <a href="#polya">Incorporating polyA information</a>
+
+    * <a href="#polyamotif">PolyA motif data</a>
+    * <a href="#polyasite">PolyA site data</a>
+        
+* <a href="#flcount">Supplying single or multi-sample full-length (FL) counts</a>
+        
 
 * <a href="#parallelization">Parallelization</a>
 
@@ -204,68 +211,114 @@ python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf e
 It is *highly recommended* to run SQANTI3 using a GTF file with the Long-Read defined isoforms instead of input FASTA/FASTQ file with their sequences. If you ran [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse), the obtained `*collapsed.gff` file is actually in GFF2 format (equivalent to GTF), so you can use it as is. If you provide the sequences, a mapping step will be needed and the decisions took by the mapping algorithm will affect the final results. 
 
 
+<a name="exp"/>
+
+## Short Read Expression
+
+Use `--expression` to optionally provide short read expression data. Two formats are supported if you input one file per sample. In any case, you can provide several expression data files as a chain of comma-separated paths or by providing a directory were **ONLY** expression data is present. If more than one file is provided, `iso_exp` column will represent the average expression value across all the files.
+
+There is also the possibility of using as input an expression matrix, as a tab-separated file, in which each transcript will be a row and each sample/replicate a column. Transcript idientifiers must be the same than the ones described in the **Long read-defined transcriptome** used as input and the name for that column must be `ID`. The rest of the column names in the header should be the sample/replicate identifier.
+
+### Kallisto Expression Input
+
+Kallisto expression files have the format:
+
+```
+target_id   length  eff_length  est_counts  tpm
+PB.1.1  1730    1447.8  0   0
+PB.1.3  1958    1675.8  0   0
+PB.2.1  213 54.454  0   0
+PB.2.2  352 126.515 0   0
+PB.3.1  153 40.3918 0   0
+PB.4.1  1660    1377.8  0   0
+PB.5.1  2767    2484.8  0   0
+```
+
+### RSEM Expression Input
+
+RSEM expression files have the format:
+
+```
+transcript_id   gene_id length  effective_length        expected_count  TPM     FPKM    IsoPct  posterior_mean_count    posterior_standard
+_deviation_of_count     pme_TPM pme_FPKM        IsoPct_from_pme_TPM     TPM_ci_lower_bound      TPM_ci_upper_bound      FPKM_ci_lower_boun
+d       FPKM_ci_upper_bound
+PB.1.1  PB.1    1516    1369.11 8.00    0.05    0.22    100.00  8.00    0.00    0.06    0.25    100.00  0.0233365       0.0984532       0.
+0981584 0.413561
+PB.10.1 PB.10   1101    954.11  0.00    0.00    0.00    0.00    0.00    0.00    0.01    0.04    100.00  4.80946e-08     0.0283585       2.
+01809e-07       0.11905
+PB.100.1        PB.100  979     832.11  0.00    0.00    0.00    0.00    6.62    6.60    0.08    0.35    4.00    3.51054e-06     0.241555 1.47313e-05      1.01397
+PB.100.2        PB.100  226     81.11   20.18   2.26    9.47    100.00  16.84   5.20    1.99    8.36    96.00   0.559201        3.45703 2.
+34572   14.5141
+```
+
 
 <a name="cage"/>
 
-### Incorporating CAGE peak data
+## Incorporating CAGE peak data (`--CAGE_peak`)
 
-CAGE peak data must be provided in BED file format where:
-- Column 1 is chromosome (chr1, chr2...)
-- Column 2 is 0-based start coordinate
-- Column 3 is 1-based end coordinate
-- Column 6 is strand information
+To perform quality control of the **Transcription Start Site (TSS)**, users may provide CAGE peak data. This is particularly relevant given that 5' RNA degradation can generate variability in the TSS that can be mistaken for a novel TSS.
 
-For human and mouse, you can download [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page) BED files.
+CAGE peak data must be provided as a BED file, where:
 
-Provide the CAGE peak BED file with the `--CAGE_peak` parameter in `sqanti3_qc.py`.
+- Column 1 contains the **chromosome** (chr1, chr2...).
+- Column 2 contains the zero-based index **start** coordinate.
+- Column 3 contains one-based index **end** coordinate.
+- Column 6 contains **strand** information.
 
-Distance to the closest CAGE peak signal is the `dist_to_CAGE_peak` and `within_CAGE_peak` columns in the output `*_classification.txt` file. 
-See [here](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output-explanation) for more info.
+The BED file needs to be supplied to `sqanti3_qc.py` via the `--CAGE_peak` argument.
+
+Please, note that CAGE peak data for **human and mouse** from the [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page) database is supplied in SQANTI3's `data` folder.
+
+SQANTI3 QC will use this data to validate the transcript's TSS. First, it will evaluate whether the TSS of the different long read-defined transcripts fall inside a CAGE peak (`within_CAGE_peak` column). Then, it will calculate the distance to the nearest detected CAGE peak (`dist_to_CAGE_peak` column in the output `*_classification.txt` file). A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
 
 
 <a name="polya"/>
 
-### Incorporating polyA site data or polyA motif list
+## Incorporating polyA information
+
+To perform quality control of the **Transcription Termination Site (TTS)**, users may provide polyA motif or polyA site/peak information. SQANTI3 QC will use this data to create several descriptors regarding the presence of the TTS within polyA sites/motifs, as well as the distance to them, if detected.
 
 
-PolyA site data must be provided in BED file format where:
-- column 1 is chromosome (chr1, chr2...)
-- column 2 is 0-based start coordinate
-- column 3 is 1-based end coordinate
-- column 6 is strand information 
+<a name="polyamotif"/>
 
-For human, mouse, and worm, you can download the [Atlas BED files](https://polyasite.unibas.ch/atlas#2).
+### PolyA motif data (`--polyA_motif_list`)
 
-Note however that the chromosomes in the BED files are missing the "chr" prefix!  
-You can modify the downloaded bed file as shown below:
+The polyA motif list should be supplied in the form of a text file. The most common polyA motifs for human and mouse are supplied in the SQANTI3 `data` folder (see [here](https://github.com/ConesaLab/SQANTI3/blob/master/data/polyA_motifs/mouse_and_human.polyA_motif.txt)).
+
+The list of polyA motifs with the `--polyA_motif_list` parameter in `sqanti3_qc.py`.
+
+If a polyA motif is identified at the 3' end of the transcript, the `polyA_motif_found` column in the classification file will be `TRUE`. In addition, SQANTI3 returns the sequence (`polyA_motif`) and the distance (`polyA_dist`) to the closest polyA motif detected. A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
+
+
+<a name="polyasite"/>
+
+### PolyA site data (`--polyA_peak`)
+
+Complementary to polyA motif information, polyA site data can be supplied. It must be supplied as a BED file, where:
+
+- Column 1 contains the **chromosome** (chr1, chr2...).
+- Column 2 contains the zero-based index **start** coordinate.
+- Column 3 contains one-based index **end** coordinate.
+- Column 6 contains **strand** information.
+
+For human, mouse, and worm, you can download public polyA site data [here](https://polyasite.unibas.ch/atlas#2). Note, however, that the chromosomes in the BED files are missing the "chr" prefix. You will need to modify the downloaded BED file as follows:
 
 ```
 sed -i 's/^/chr/' atlas.clusters.2.0.GRCh38.96.bed
 ```
  
-Provide the PolyA site BED file with the `--polyA_peak` parameter in `sqanti3_qc.py`.
+The polyA site BED file must be supplied to `sqanti3_qc.py` via the `--polyA_peak` argument.
 
-Distance to the closest PolyA site is the `dist_to_polyA_site` and `within_polyA_site` columns in the output `*_classification.txt` file. 
-See [here](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output-explanation) for more info.
-
-
-In addition, you can also provide a polyA motif list in the form of a text file. 
-For example, the common polyA motifs for human are shown [here](https://github.com/ConesaLab/SQANTI3/blob/master/data/polyA_motifs/mouse_and_human.polyA_motif.txt)
-
-Provide the list of possible PolyA motifs with the `--polyA_motif_list` parameter in `sqanti3_qc.py`.
-
-If a polyA motif is identified at the 3' end of the transcript, `polyA_motif_found` column will be `TRUE`. Besides, SQANTI3 returns the sequence and the distance to the closest polyA motif through `polyA_motif` and `polyA_dist` columns in the output `*_classification.txt` file. 
-See [here](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-output-explanation) for more info.
-
+Using this information, SQANTI3 will write out the distance to the closest polyA site/peak (`dist_to_polyA_site` column) and whether the transcript's TTS was found inside a polyA site/peak (`within_polyA_site` column) to the output `*_classification.txt` file. A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
 
 
 <a name="flcount"/>
 
-### Single or Multi-Sample FL Count Plotting
+## Supplying single or multi-sample full-length (FL) counts (`--fl_count`)
 
 `sqanti3_qc.py` supports single or multi-sample FL counts from PacBio Iso-Seq pipeline. There are three acceptable formats.
 
-#### Single Sample FL Count
+### Single Sample FL Count
 
 A single sample FL Count file is automatically produced by the Iso-Seq With Mapping pipeline in [SMRTLink/SMRTAnalysis](https://www.pacb.com/products-and-services/analytical-software/) with the following format:
 
@@ -289,7 +342,7 @@ PB.4.1  8       7.5117e-03
 ```
 
 
-#### Multi Sample Chained FL Count
+### Multi Sample Chained FL Count
 
 A multi-sample FL Count file produced by the [chain_samples.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#chain) script in Cupcake will have the following format:
 
@@ -304,7 +357,7 @@ A multi-sample FL Count file produced by the [chain_samples.py](https://github.c
 This is a tab-delimited file.
 
 
-#### Multi Sample Demux FL Count
+### Multi Sample Demux FL Count
 
 A multi-sample Demux FL Count file produced by the [demux_isoseq_with_genome.py](https://github.com/Magdoll/cDNA_Cupcake/wiki/Tutorial:-Demultiplexing-SMRT-Link-Iso-Seq-Jobs) script in Cupcake will have the following format:
 
@@ -318,7 +371,7 @@ PB.1.3,4,4
 This is a comma-delimited file.
 
 
-#### SQANTI3 output of FL Count information
+#### SQANTI3 output of FL count information
 
 For each sample provided through the `--fl_count` option, `sqanti3_qc.py` will create a column in the `*_classification.txt` output file that is `FL.<sample>`. Note that this is the raw FL count provided. The sum of all the FL reads accross the samples associated to one transcript will be recorded in th `FL` column of the `*_classification.txt` output file.
 
@@ -330,52 +383,13 @@ FL_TPM(PB.X.Y,sample1) = ------------------------------------- x 10^6
                                total FL count in sample1
 ```
 
-Two additional columns, `FL_TPM.<sample>` and `FL_TPM.<sample>_log10` will be added and output to a new classification file with the suffix `*_classification_TPM.txt`. Please, do not mix up `*_classification_TPM.txt`  and `*_classification.txt` files. The one used in subsequent scripts (filtering, future isoAnnot, etc.) will be the `_classification.txt` one. 
+Two additional columns, `FL_TPM.<sample>` and `FL_TPM.<sample>_log10` will be added and output to a new classification file with the suffix `*_classification_TPM.txt`. Please, do not mix up `*_classification_TPM.txt`  and `*_classification.txt` files. The one used in subsequent scripts (filtering, future isoAnnot, etc.) will be the `_classification.txt` one. A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
 
 
-<a name="exp"/>
-
-### Short Read Expression
-
-Use `--expression` to optionally provide short read expression data. Two formats are supported if you input one file per sample. In any case, you can provide several expression data files as a chain of comma-separated paths or by providing a directory were **ONLY** expression data is present. If more than one file is provided, `iso_exp` column will represent the average expression value across all the files.
-
-There is also the possibility of using as input an expression matrix, as a tab-separated file, in which each transcript will be a row and each sample/replicate a column. Transcript idientifiers must be the same than the ones described in the **Long read-defined transcriptome** used as input and the name for that column must be `ID`. The rest of the column names in the header should be the sample/replicate identifier.
-
-#### Kallisto Expression Input
-
-Kallisto expression files have the format:
-
-```
-target_id   length  eff_length  est_counts  tpm
-PB.1.1  1730    1447.8  0   0
-PB.1.3  1958    1675.8  0   0
-PB.2.1  213 54.454  0   0
-PB.2.2  352 126.515 0   0
-PB.3.1  153 40.3918 0   0
-PB.4.1  1660    1377.8  0   0
-PB.5.1  2767    2484.8  0   0
-```
-
-#### RSEM Expression Input
-
-RSEM expression files have the format:
-
-```
-transcript_id   gene_id length  effective_length        expected_count  TPM     FPKM    IsoPct  posterior_mean_count    posterior_standard
-_deviation_of_count     pme_TPM pme_FPKM        IsoPct_from_pme_TPM     TPM_ci_lower_bound      TPM_ci_upper_bound      FPKM_ci_lower_boun
-d       FPKM_ci_upper_bound
-PB.1.1  PB.1    1516    1369.11 8.00    0.05    0.22    100.00  8.00    0.00    0.06    0.25    100.00  0.0233365       0.0984532       0.
-0981584 0.413561
-PB.10.1 PB.10   1101    954.11  0.00    0.00    0.00    0.00    0.00    0.00    0.01    0.04    100.00  4.80946e-08     0.0283585       2.
-01809e-07       0.11905
-PB.100.1        PB.100  979     832.11  0.00    0.00    0.00    0.00    6.62    6.60    0.08    0.35    4.00    3.51054e-06     0.241555 1.47313e-05      1.01397
-PB.100.2        PB.100  226     81.11   20.18   2.26    9.47    100.00  16.84   5.20    1.99    8.36    96.00   0.559201        3.45703 2.
-34572   14.5141
-```
 
 <a name="parallelization"/>
 
-#### Parallelization
+## Parallelization
 
 There are two options related to parallelization. The first is `-t` (`--cpus`) that designates the number of CPUs used by the aligners for long and short reads. 
 If your input is a GTF and you don't provide Short-Reads FASTA/FASTQ files, the `-t` option has no effect.
