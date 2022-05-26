@@ -371,7 +371,7 @@ PB.1.3,4,4
 This is a comma-delimited file.
 
 
-#### SQANTI3 output of FL count information
+### FL count information in the SQANTI3 QC output
 
 For each sample provided through the `--fl_count` option, `sqanti3_qc.py` will create a column in the `*_classification.txt` output file that is `FL.<sample>`. Note that this is the raw FL count provided. The sum of all the FL reads accross the samples associated to one transcript will be recorded in th `FL` column of the `*_classification.txt` output file.
 
@@ -391,8 +391,10 @@ Two additional columns, `FL_TPM.<sample>` and `FL_TPM.<sample>_log10` will be ad
 
 ## Parallelization
 
-There are two options related to parallelization. The first is `-t` (`--cpus`) that designates the number of CPUs used by the aligners for long and short reads. 
-If your input is a GTF and you don't provide Short-Reads FASTA/FASTQ files, the `-t` option has no effect.
-The second is `-n` (`--chunks`) that chunks the input (GTF or FASTA/FASTQ) into chunks and run SQANTI3 in parallel before combining them. 
-Note that if you have `-t 30 -n 10`, then each chunk gets (30/10=3) CPUs.
+There are two options related to parallelization:
+
+- The `-t` (`--cpus`) parameter designates the number of CPUs used by the aligners for long and short reads. If your have supplied your transcriptome a GTF file and you do not provide short-read FASTA/FASTQ files, the `-t` option has no effect.
+- The `-n` (`--chunks`) parameter divides the input transcriptome (GTF or FASTA/FASTQ) into chunks and runs SQANTI3 in parallel for each fragment, then combining the results into one classification and junctions file. 
+
+Note that both of this parameters can be combined, for instance, if you have set `-t 30 -n 10`, then each chunk will get (30/10=3) CPUs.
 
