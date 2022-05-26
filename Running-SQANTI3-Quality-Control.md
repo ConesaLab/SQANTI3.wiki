@@ -15,6 +15,9 @@
         * <a href="#flcount">Single or Multi-Sample FL Count Plotting</a>
         * <a href="#exp">Short Read Expression</a>
 
+* <a href="#parallelization">Parallelization</a>
+
+
 ______________________________________________________________________
 
 <a name="ready"/>
@@ -137,30 +140,35 @@ optional arguments:
 
 ### Minimal input (mandatory)
 
-This are the minimal files that you will need to run SQANTI3:
+This are the minimal files that you will need to run SQANTI3 QC:
 
+*   **Long read-defined transcriptome**. It can be obtained after processing data from any of the available Third Generation Sequencing techonologies like Iso-Seq (PacBio) or Oxford Nanopore (ONT). SQANTI3 is compatible with the output of any long read-based transcriptome building pipeline, such as IsoSeq3, TALON, or FLAIR. SQANTI3 accepts it in several formats such as FASTA, FASTQ and GTF:
 
-*   **Long read-defined transcriptome**. It can be obtained from any of the available Third Generation Sequencing techonologies like Iso-Seq (PacBio) or Oxford Nanopore (ONT). SQANTI3 accepts it in several formats such as FASTA, FASTQ and GTF. **By default, SQANTI3 expects a GTF file and we recommend to use one if your transcriptome reconstruction pipeline provides one.** However, if you provide the sequences of your transcripts in FASTA or FASTQ format(activating the `--fasta` option), a mapping step will be performed initially with **minimap2** (default), **uLTRA** or **GMAP**. It is strongly recommended also to collapse sequences into unique transcripts *BEFORE* running SQANTI3 using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki).
+    - **GTF (default)**: by default, SQANTI3 expects the transcriptome to be provided as a GTF file, and we recommend to stick to this format if your transcriptome construction pipeline allows it.
+    - **FASTA/FASTQ**: if you provide your transcript sequences in FASTA or FASTQ format, you will also need to supply the `--fasta` option. In this case, a mapping step will be initially performed. SQANTI3 currently supports minimap2 (default), uLTRA, deSALT and GMAP for mapping. To select a mapper, just supply the name to the `--aligner_choice` argument.
 
-*   **Reference annotation** in GTF format. This file will be taken as reference to describe the degree of novelty of each transcript. Some examples of reference transcriptomes can be, for example, [GENCODE](https://www.gencodegenes.org/) or [CHESS](http://ccb.jhu.edu/chess/).
+*   **Reference transcriptome annotation** in GTF format. This file will be used as reference to describe the amount of novelty across long read transcripts. Some examples of reference transcriptomes for different species can be found in [GENCODE](https://www.gencodegenes.org/) or [CHESS](http://ccb.jhu.edu/chess/).
 
-*   **Reference genome**, in FASTA format. For example hg38. *Make sure your annotation GTF is based on the correct reference genome version!* Please check that the chromosome/scaffolds names are the same in the reference annotation and the reference genome.
+*   **Reference genome** in FASTA format, for example, hg38. Before running SQANTI3, make sure of the following:
+    - The transcriptome annotation GTF must match the provided reference genome. 
+    - The chromosome/scaffolds names must be same in the reference annotation and the reference genome.
+
+**WARNING:** before running SQANTI3, it is strongly recommended to collapse redundant transcript sequences using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki). To learn more about this, we suggest taking a look at our [recommended long read processing workflow](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3#workflow).
+
 
 <a name="optional"/>
 
 ### Additional inputs (optional)
 
-* CAGE Peak data. In SQANTI2, it was provided a version of [CAGE Peak for hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) which was originally from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). Files can be found in their webpage. However, we have uploaded some versions of it at the `data/ref_TSS_annotation` folder and we will try to keep them updated for new genome releases.
+* **CAGE Peak data:** In SQANTI2, it was provided a version of [CAGE Peak for hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) which was originally from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). Files can be found in their webpage. However, we have uploaded some versions of it at the `data/ref_TSS_annotation` folder and we will try to keep them updated for new genome releases.
 
-* [Intropolis](https://github.com/nellore/intropolis/blob/master/README.md) Junction BED file. In previous versions of SQANTI, it was provided a version of [Intropolis for hg38 genome, modified into STAR junction format](https://github.com/Magdoll/images_public/tree/master/SQANTI2_support_data) which is still valid.
+* **polyA motif list:** A ranked  list of polyA motifs to find upstream of the 3' end site. See [human polyA list](https://raw.githubusercontent.com/Magdoll/images_public/master/SQANTI2_support_data/human.polyA.list.txt) for an example. We have included a list of motifs that can be used for mouse and human data at the `data/polyA_motifs/` folder. Please, if you know which are the most likely polyA motifs for other type of organism/clade, we would highly appreciate if you let us know.
 
-* polyA motif list. A ranked  list of polyA motifs to find upstream of the 3' end site. See [human polyA list](https://raw.githubusercontent.com/Magdoll/images_public/master/SQANTI2_support_data/human.polyA.list.txt) for an example. We have included a list of motifs that can be used for mouse and human data at the `data/polyA_motifs/` folder. Please, if you know which are the most likely polyA motifs for other type of organism/clade, we would highly appreciate if you let us know.
+* **FL count information:** See <a href="#flcount">FL count section</a> to include Iso-Seq FL count information for each isoform.
 
-* FL count information. See <a href="#flcount">FL count section</a> to include Iso-Seq FL count information for each isoform.
+* **Short read-based transcript expression:** See <a href="#exp">Short Read Expression section</a> to include short read expression (RSEM or Kallisto output files or a user-defined expression matrix).
 
-* Short read expression. See <a href="#exp">Short Read Expression section</a> to include short read expression (RSEM or Kallisto output files or a user-defined expression matrix).
-
-* Short read files. It is possible to feed SQANTI3 with your matching RNA-Seq data (FASTA/FASTQ files) through the `--short_reads` argument. The expected file format is a File Of File Names (.fofn), which is a text file that contains the paths of the Short-Read RNA-Seq data with one line per replicate and separated by one space in the case of paired-end data. It should look like this:
+* **Short-read FASTQ files:** It is possible to feed SQANTI3 with your matching RNA-Seq data (FASTA/FASTQ files) through the `--short_reads` argument. The expected file format is a File Of File Names (.fofn), which is a text file that contains the paths of the Short-Read RNA-Seq data with one line per replicate and separated by one space in the case of paired-end data. It should look like this:
 ```
 /path/to/replicate1.R1.fastq /path/to/replicate1.R2.fastq
 /path/to/replicate2.R1.fastq /path/to/replicate2.R2.fastq
@@ -169,11 +177,13 @@ STAR and Kallisto will be run to calculate automatically the coverage of the SJ,
 
 **IMPORTANT:** If you are going to use the `--short_reads` option, please be aware that it will need enough memory and processing resources for mapping and quantifying.
 
-* Splice-Junctions Coverage by Short-Reads: If you have short read data, you can run STAR to get the junction file (usually called `SJ.out.tab`, see STAR manual) and supply it to SQANTI3 as is through `-c` option. In the case that you want to use a different mapper, it will work as long as the `SJ.out.tab` format is kept. If you have several samples, it is recommended to provide them as separated `*SJ.out.tab` files and NOT in one single file. To provide several files, you can give the path of the directory where all the `SJ.out.tab` are contained or their individual paths in a comma-separated manner or simply using wildcards (`/path/to/*my_suffix.tsv`).
+* **Splice junction coverage by short-reads:** If you have short read data, you can run STAR to get the junction file (usually called `SJ.out.tab`, see STAR manual) and supply it to SQANTI3 as is through `-c` option. In the case that you want to use a different mapper, it will work as long as the `SJ.out.tab` format is kept. If you have several samples, it is recommended to provide them as separated `*SJ.out.tab` files and NOT in one single file. To provide several files, you can give the path of the directory where all the `SJ.out.tab` are contained or their individual paths in a comma-separated manner or simply using wildcards (`/path/to/*my_suffix.tsv`).
 
-* Short read BAMs. If you used the `-c` argument to provide coverage information, but you still want to calculate `ratio_TSS` values for each isoform, it is needed some information about how your Short-Reads mapped against the genome. It will be possible to calculate it if you input your BAM files through the `--SR_bam` option.
+* **Short read BAMs:** If you used the `-c` argument to provide coverage information, but you still want to calculate `ratio_TSS` values for each isoform, it is needed some information about how your Short-Reads mapped against the genome. It will be possible to calculate it if you input your BAM files through the `--SR_bam` option.
 
-* tappAS-annotation file. A GFF3 file which contains functional annotations of a reference transcriptome (e.g. Ensembl) at the isoform level. When `--isoAnnotLite` option is activated and a gff3 tappAS-like is provided, SQANTI3 will run internally [isoAnnot Lite](https://isoannot.tappas.org/isoannot-lite/). You can find some of them in this [repository](http://app.tappas.org/resources/downloads/gffs/). For more information about tappAS functionalities visit its [webpage](https://app.tappas.org/).
+* **tappAS-annotation file:** A GFF3 file which contains functional annotations of a reference transcriptome (e.g. Ensembl) at the isoform level. When `--isoAnnotLite` option is activated and a gff3 tappAS-like is provided, SQANTI3 will run internally [isoAnnot Lite](https://isoannot.tappas.org/isoannot-lite/). You can find some of them in this [repository](http://app.tappas.org/resources/downloads/gffs/). For more information about tappAS functionalities visit its [webpage](https://app.tappas.org/).
+
+* **[Intropolis](https://github.com/nellore/intropolis/blob/master/README.md) junction BED file:** In previous versions of SQANTI, it was provided a version of [Intropolis for hg38 genome, modified into STAR junction format](https://github.com/Magdoll/images_public/tree/master/SQANTI2_support_data) which is still valid.
 
 
 If you don't feel like running the ORF prediction part, use `--skipORF`. Just know that all your transcripts will be annotated as non-coding.
@@ -192,13 +202,6 @@ python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf e
 
 
 It is *highly recommended* to run SQANTI3 using a GTF file with the Long-Read defined isoforms instead of input FASTA/FASTQ file with their sequences. If you ran [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse), the obtained `*collapsed.gff` file is actually in GFF2 format (equivalent to GTF), so you can use it as is. If you provide the sequences, a mapping step will be needed and the decisions took by the mapping algorithm will affect the final results. 
-
-##### Parallelization
-
-There are two options related to parallelization. The first is `-t` (`--cpus`) that designates the number of CPUs used by the aligners for long and short reads. 
-If your input is a GTF and you don't provide Short-Reads FASTA/FASTQ files, the `-t` option has no effect.
-The second is `-n` (`--chunks`) that chunks the input (GTF or FASTA/FASTQ) into chunks and run SQANTI3 in parallel before combining them. 
-Note that if you have `-t 30 -n 10`, then each chunk gets (30/10=3) CPUs.
 
 
 
@@ -369,3 +372,13 @@ PB.100.1        PB.100  979     832.11  0.00    0.00    0.00    0.00    6.62    
 PB.100.2        PB.100  226     81.11   20.18   2.26    9.47    100.00  16.84   5.20    1.99    8.36    96.00   0.559201        3.45703 2.
 34572   14.5141
 ```
+
+<a name="parallelization"/>
+
+#### Parallelization
+
+There are two options related to parallelization. The first is `-t` (`--cpus`) that designates the number of CPUs used by the aligners for long and short reads. 
+If your input is a GTF and you don't provide Short-Reads FASTA/FASTQ files, the `-t` option has no effect.
+The second is `-n` (`--chunks`) that chunks the input (GTF or FASTA/FASTQ) into chunks and run SQANTI3 in parallel before combining them. 
+Note that if you have `-t 30 -n 10`, then each chunk gets (30/10=3) CPUs.
+
