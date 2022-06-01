@@ -176,12 +176,13 @@ This are the minimal files that you will need to run SQANTI3 QC:
 
 ### Additional inputs (optional)
 
+* **Short read data**: SQANTI3 QC uses short-read data to validate several aspects of long read defined transcripts, i.e. to compute gene/isoform expression, junction coverage and TSS ratio. To learn more about the different ways in which short reads can be supplied to SQANTI3 QC, see <a href="#SR">Provding short reads</a> section.
+
 * **CAGE Peak data:** In SQANTI2, it was provided a version of [CAGE Peak for hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) which was originally from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). Files can be found in their webpage. However, we have uploaded some versions of it at the `data/ref_TSS_annotation` folder and we will try to keep them updated for new genome releases.
 
 * **polyA motif list:** A ranked  list of polyA motifs to find upstream of the 3' end site. See [human polyA list](https://raw.githubusercontent.com/Magdoll/images_public/master/SQANTI2_support_data/human.polyA.list.txt) for an example. We have included a list of motifs that can be used for mouse and human data at the `data/polyA_motifs/` folder. Please, if you know which are the most likely polyA motifs for other type of organism/clade, we would highly appreciate if you let us know.
 
 * **FL count information:** See <a href="#flcount">FL count section</a> to include Iso-Seq FL count information for each isoform.
-
 
 * **tappAS-annotation file:** A GFF3 file which contains functional annotations of a reference transcriptome (e.g. Ensembl) at the isoform level. When `--isoAnnotLite` option is activated and a gff3 tappAS-like is provided, SQANTI3 will run internally [isoAnnot Lite](https://isoannot.tappas.org/isoannot-lite/). You can find some of them in this [repository](http://app.tappas.org/resources/downloads/gffs/). For more information about tappAS functionalities visit its [webpage](https://app.tappas.org/).
 
@@ -212,38 +213,45 @@ It is *highly recommended* to run SQANTI3 using a GTF file with the Long-Read de
 
 Short read data can be supplied to SQANTI3 in several ways:
 
-* **Short read-based transcript expression:** See <a href="#exp">Short Read Expression section</a> to include short read expression (RSEM or Kallisto output files or a user-defined expression matrix).
+* **Raw short-read data:** for users who may want SQANTI3 to compute all short read-based attributes internally without the need to perform any additional pre-processing, short read FASTA/FASTQ files can be provided using the dedicated argument (see <a href="#fasta">Raw short read data</a> section below).
 
-* **Short-read FASTQ files:** It is possible to feed SQANTI3 with your matching RNA-Seq data (FASTA/FASTQ files) through the `--short_reads` argument. The expected file format is a File Of File Names (.fofn), which is a text file that contains the paths of the Short-Read RNA-Seq data with one line per replicate and separated by one space in the case of paired-end data. It should look like this:
-```
-/path/to/replicate1.R1.fastq /path/to/replicate1.R2.fastq
-/path/to/replicate2.R1.fastq /path/to/replicate2.R2.fastq
-```
-STAR and Kallisto will be run to calculate automatically the coverage of the SJ, the isoform expression and also the `ratio_TSS`, a metric that quantifies the differences of mean coverage 100bp upstream and downstream the reported TSS. **Kallisto will only work if paired-end data is provided**.
+Alternatively, users may supply pre-processed short read data in one or more of these formats:
 
-**IMPORTANT:** If you are going to use the `--short_reads` option, please be aware that it will need enough memory and processing resources for mapping and quantifying.
+* **Short read-based transcript expression:** see <a href="#exp">Short read isoform expression</a> section below for details on how to include pre-computed, short read-based expression files into SQANTI3 QC (RSEM or Kallisto output files or a user-defined expression matrix).
 
-* **Splice junction coverage by short-reads:** If you have short read data, you can run STAR to get the junction file (usually called `SJ.out.tab`, see STAR manual) and supply it to SQANTI3 as is through `-c` option. In the case that you want to use a different mapper, it will work as long as the `SJ.out.tab` format is kept. If you have several samples, it is recommended to provide them as separated `*SJ.out.tab` files and NOT in one single file. To provide several files, you can give the path of the directory where all the `SJ.out.tab` are contained or their individual paths in a comma-separated manner or simply using wildcards (`/path/to/*my_suffix.tsv`).
+* **Splice junction coverage by short-reads:** short reads can be mapped to the genome using STAR to obtain junction coverage information, included in the the `SJ.out.tab` file (see <a href="#cov">Splice junction coverage section</a> for details).
 
-* **Short read BAMs:** If you used the `-c` argument to provide coverage information, but you still want to calculate `ratio_TSS` values for each isoform, it is needed some information about how your Short-Reads mapped against the genome. It will be possible to calculate it if you input your BAM files through the `--SR_bam` option.
+* **Short read BAMs:** should be obtained by mapping short reads against the reference genome using a splice-aware mapper, such as STAR. SQANTI3 QC will use this information to compute the TSS ratio.
 
 
 <a name="fasta"/>
 
 ### Raw short read data (FASTA/FASTQ files)
 
+Matching RNA-Seq data (i.e. obtained from the same samples as your long-read data) can be supplied to SQANTI3 in the form of FASTA/FASTQ files via the `--short_reads` argument. The expected file format is a **File Of File Names** (.fofn), which is a text file that contains the paths of the Short-Read RNA-Seq data with one line per replicate and separated by one space in the case of paired-end data. It should look like this:
+```
+/path/to/replicate1.R1.fastq /path/to/replicate1.R2.fastq
+/path/to/replicate2.R1.fastq /path/to/replicate2.R2.fastq
+```
+STAR and Kallisto will be run to automatically calculate splice-junction coverage, isoform expression and the `ratio_TSS` attribute, a metric that quantifies the differences of mean coverage 100bp upstream and downstream the reported TSS. 
+
+Please note that, if you are going to use the `--short_reads` option, you should provide enough memory and computational resources for mapping and quantifying.
+
+**Warning**: Kallisto will only be run if paired-end data is provided. If you wish to run Kallisto on single-end data, you may do it before running SQANTI3 and supply the isoform expression matrix as indicated below.
+
+
 
 <a name="exp"/>
 
 ### Short read isoform expression
 
-Use `--expression` to provide short read expression data. Two formats are supported if you input one file per sample. In any case, you can provide several expression data files as a chain of comma-separated paths or by providing a directory were **ONLY** expression data is present. If more than one file is provided, `iso_exp` column will represent the average expression value across all the files.
+Users can supply their pre-computed isoform expression via the `--expression` argument. Depending on whether this information is provided as one or multiple files, two formats are supported: 
+- If you input **one expression file per sample**, you can provide several expression data files as a chain of comma-separated paths or by providing a directory were ONLY expression data is present. Accepted formats include the output of Kallisto and RSEM (see below).
+- Alternatively, it is possible to provide a **pre-computed expression matrix**. The matrix should be a tab-separated file with transcripts as rows and samples/replicates as columns. Transcript idientifiers must match the ones included in the input long read-defined transcriptome, and the name for that column must be `ID`. The rest of the columns in the header can be named as desired, and should correspond to the sample/replicate identifier.
 
-There is also the possibility of using as input an expression matrix, as a tab-separated file, in which each transcript will be a row and each sample/replicate a column. Transcript idientifiers must be the same than the ones described in the **Long read-defined transcriptome** used as input and the name for that column must be `ID`. The rest of the column names in the header should be the sample/replicate identifier.
+#### Kallisto expression files
 
-#### Kallisto Expression Input
-
-Kallisto expression files have the format:
+Kallisto expression files have the following format:
 
 ```
 target_id   length  eff_length  est_counts  tpm
@@ -256,9 +264,9 @@ PB.4.1  1660    1377.8  0   0
 PB.5.1  2767    2484.8  0   0
 ```
 
-#### RSEM Expression Input
+#### RSEM expression files
 
-RSEM expression files have the format:
+RSEM expression files have the following format:
 
 ```
 transcript_id   gene_id length  effective_length        expected_count  TPM     FPKM    IsoPct  posterior_mean_count    posterior_standard
@@ -277,11 +285,35 @@ PB.100.2        PB.100  226     81.11   20.18   2.26    9.47    100.00  16.84   
 
 ### Splice junction coverage by short reads
 
+If you have short read data, you can run STAR to get the **junction file** (usually called `SJ.out.tab`) and supply it to SQANTI3 via the `-c` argument. It is possible to use a different mapper, however, SQANTI3 requires that the format of the junction is similar to that of STAR's `SJ.out.tab` file (see below). 
+
+As described in the [STAR manual](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf):
+
+> SJ.out.tab contains high confidence collapsed splice junctions in tab-delimited format. Note that
+STAR defines the junction start/end as intronic bases, while many other software define them as
+exonic bases. 
+> The columns in `SJ.out.tab` have the following meaning:
+> - column 1: chromosome
+> - column 2: first base of the intron (1-based)
+> - column 3: last base of the intron (1-based)
+> - column 4: strand (0: undefined, 1: +, 2: -)
+> - column 5: intron motif: 0: non-canonical; 1: GT/AG, 2: CT/AC, 3: GC/AG, 4: CT/GC, 5:AT/AC, 6: GT/AT
+> - column 6: 0: unannotated, 1: annotated in the splice junctions database. Note that in 2-pass mode, junctions detected in the 1st pass are reported as annotated, in addition to annotated junctions from GTF.
+> - column 7: number of uniquely mapping reads crossing the junction
+> - column 8: number of multi-mapping reads crossing the junction
+> - column 9: maximum spliced alignment overhang
+> The filtering for this output file is controlled by the `--outSJfilter` parameters.
+
+If you have several samples, we recommend providing them as separated `*SJ.out.tab` files instead of combined into a single file. To provide several files, you can follow different strategies: 
+- Supply the path of the directory where all the `SJ.out.tab` are situated.
+- Provide each of their individual paths separated by a comma.
+- Use a wildcard to provide all paths at the same time, e.g. `/path/to/*my_suffix.tsv`.
 
 <a name="bam"/>
 
 ### Short read mapping results (BAM files)
 
+If you used the `-c` argument to provide coverage information, but you want to calculate `ratio_TSS` values for each isoform, SQANTI3 QC will still require you to supply short read mapping information. Therefore, we recommend users to supply the BAM files obtained as a result of mapping short reads to the genome via the `--SR_bam` option. Otherwise, you may supply short reads as raw data to SQANTI3 and have all pre-processing steps done internally, however, keep in mind that this will take longer as well as require more memory/computational resources.
 
 
 <a name="cage"/>
