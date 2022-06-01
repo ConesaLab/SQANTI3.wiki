@@ -267,7 +267,7 @@ CAGE peak data must be provided as a BED file, where:
 
 The BED file needs to be supplied to `sqanti3_qc.py` via the `--CAGE_peak` argument.
 
-Please, note that CAGE peak data for **human and mouse** from the [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page) database is supplied in SQANTI3's `data` folder.
+Please, note that **public CAGE peak data** for human and mouse from the [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page) database is supplied in SQANTI3's `data` folder.
 
 SQANTI3 QC will use this data to validate the transcript's TSS. First, it will evaluate whether the TSS of the different long read-defined transcripts fall inside a CAGE peak (`within_CAGE_peak` column). Then, it will calculate the distance to the nearest detected CAGE peak (`dist_to_CAGE_peak` column in the output `*_classification.txt` file). A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
 
@@ -301,7 +301,7 @@ Complementary to polyA motif information, polyA site data can be supplied. It mu
 - Column 3 contains one-based index **end** coordinate.
 - Column 6 contains **strand** information.
 
-For human, mouse, and worm, you can download public polyA site data [here](https://polyasite.unibas.ch/atlas#2). Note, however, that the chromosomes in the BED files are missing the "chr" prefix. You will need to modify the downloaded BED file as follows:
+For human, mouse, and worm, you can download **public polyA site data** from the [PolyASite atlas](https://polyasite.unibas.ch/atlas#2). Note, however, that the chromosomes in the BED files are missing the "chr" prefix. You will need to modify the downloaded BED file as follows:
 
 ```
 sed -i 's/^/chr/' atlas.clusters.2.0.GRCh38.96.bed
