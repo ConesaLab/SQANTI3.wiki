@@ -14,9 +14,9 @@
 
     * <a href="#fasta">Raw short read data (FASTA/FASTQ files)</a>
 
-    * <a href="#exp">Short read isoform expression</a>
+    * <a href="#exp">Short read isoform expression (Kallisto/RSEM expression files)</a>
 
-    * <a href="#cov">Splice junction coverage by short reads</a>
+    * <a href="#cov">Splice junction coverage by short reads (SJ.out.tab files)</a>
 
     * <a href="#bam">Short read mapping results (BAM files)</a>
 
