@@ -30,6 +30,7 @@
         
 * <a href="#flcount">Supplying single or multi-sample full-length (FL) counts</a>
         
+* <a href="#gff3">IsoAnnotLite and SQANTI3: using an existing tappAS GFF3 annotation file</a>
 
 * <a href="#parallelization">Parallelization</a>
 
@@ -184,7 +185,7 @@ This are the minimal files that you will need to run SQANTI3 QC:
 
 * **FL count information:** See <a href="#flcount">FL count section</a> to include Iso-Seq FL count information for each isoform.
 
-* **tappAS-annotation file:** A GFF3 file which contains functional annotations of a reference transcriptome (e.g. Ensembl) at the isoform level. When `--isoAnnotLite` option is activated and a gff3 tappAS-like is provided, SQANTI3 will run internally [isoAnnot Lite](https://isoannot.tappas.org/isoannot-lite/). You can find some of them in this [repository](http://app.tappas.org/resources/downloads/gffs/). For more information about tappAS functionalities visit its [webpage](https://app.tappas.org/).
+* **tappAS-annotation file:** when the `--isoAnnotLite` flag is activated, a GFF3 file containing isoform-level functional annotations for a reference transcriptome (e.g. Ensembl) can also be supplied via the `--gff3` flag.
 
 * **[Intropolis](https://github.com/nellore/intropolis/blob/master/README.md) junction BED file:** In previous versions of SQANTI, it was provided a version of [Intropolis for hg38 genome, modified into STAR junction format](https://github.com/Magdoll/images_public/tree/master/SQANTI2_support_data) which is still valid.
 
@@ -449,6 +450,18 @@ FL_TPM(PB.X.Y,sample1) = ------------------------------------- x 10^6
 
 Two additional columns, `FL_TPM.<sample>` and `FL_TPM.<sample>_log10` will be added and output to a new classification file with the suffix `*_classification_TPM.txt`. Please, do not mix up `*_classification_TPM.txt`  and `*_classification.txt` files. The one used in subsequent scripts (filtering, future isoAnnot, etc.) will be the `_classification.txt` one. A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
 
+
+<a name="gff3"/>
+
+## IsoAnnotLite and SQANTI3: using an existing tappAS annotation file (`--gff3`)
+
+When the `--isoAnnotLite` flag is supplied to SQANTI3 QC, the tool will run [IsoAnnotLite](https://isoannot.tappas.org/isoannot-lite/) internally. IsoAnnotLite is a Python script designed to use the SQANTI3 QC output to generate the input for [tappAS](https://app.tappas.org/), i.e. tappAS-compatible  GFF3 file (see "Annotation features file format" section in the [tappAS overview](https://app.tappas.org/overview/)).
+
+If you want IsoAnnotLite to perform **positional transfer of functional features**, you will also need to provide a pre-annotated tappAS GFF3 file via the `--gff3` argument. By doing this, functional feature information will be added to your long read-defined transcriptome, unlocking tappAS functional and feature-level analyses. You can find all functional annotation files available for tappAS [here](http://app.tappas.org/resources/downloads/gffs/). 
+
+Note that, if **no pre-annotated tappAS GFF3 file is provided** (e.g. because there is no file available for your species), IsoAnnotLite will only perform structural information transfer, but a tappAS-like GFF3 file containing this structural information will still be generated. Therefore, in this case, users will still be able to load their data into tappAS for isoform-level expression analyses.
+
+**Warning:** we are aware that some of the tappAS GFF3 files correspond to old transcriptome releases of reference databases (ENSEMBL, RefSeq, etc.). We are currently working on updating these annotations to later transcriptome versions. 
 
 
 <a name="parallelization"/>
