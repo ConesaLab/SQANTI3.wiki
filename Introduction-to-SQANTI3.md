@@ -41,7 +41,9 @@ different tasks, both of them equally important:
 together with a long list of transcript-level attributes and descriptors, allow users to carefully inspect the properties of their isoform models, as well as identify potential problems generated during library preparation and raw data processing.
 2. **Artifact filtering** ([SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter)) for long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3, users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
 
-To gain insight into these two steps, we encourage reading the original [SQANTI publication](https://genome.cshlp.org/content/early/2018/02/09/gr.222976.117). 
+To gain insight into these two steps, we encourage reading the original [SQANTI publication](https://genome.cshlp.org/content/early/2018/02/09/gr.222976.117). Recently, however, we have implemented a final step in the SQANTI3 workflow:
+
+3. **Reference transcript rescue** ([SQANTI3 rescue](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue)) to find matching reference transcript for discarded artifacts. This module intends to keep the diversity in the transcriptome, i.e. preventing loss of transcripts with (mostly) valid junction chains for which a long-read defined isoform could not be validated or even the removal of genes for which all isoforms were catalogued as artifacts by the filter, in spite of having long read-based evidence of expression. By running the rescue, SQANTI3 will select a set of reference transcripts that the discarded artifacts can be confidently assigned to, and add them to expand the filtered transcriptome.
 
 A good curation of the transcriptome is indispensable to proceed with FIT analysis. Downstream steps include:
 
@@ -83,6 +85,7 @@ At the moment, the SQANTI3 tool is based on **two executable python scripts** si
 
 - `sqanti3_qc.py` for quality control.
 - `sqanti3_filter.py` for transcriptome filtering/curation.
+- `sqanti3_rescue.py` to replace artifacts by their closest matching reference transcript.
 
 These scripts use data from other folders under the SQANTI3 directory structure. We hereby describe the 
 files in each of the subfolders.
@@ -105,6 +108,10 @@ Used during QC.
 
 The `filter` subfolder contains two R scripts, each for one of the [filters available in SQANTI3](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) (i.e. rules and machine learning-based). 
 In addition, a JSON file containing the default set of rules for the rules filter (which are equivalent to running the old RulesFilter in SQANTI2 and SQANTI3 for versions < 5.0).
+
+#### Rescue 
+
+The `rescue` subfolder contains a series of R scripts implementing the different [rescue steps](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue). These are run internally by the rescue wrapper (`sqanti3_rescue.py`) to perform the rescue.
 
 #### Reports
 
