@@ -5,13 +5,13 @@
     * <a href="#fit">SQANTI3 and the Functional IsoTranscriptomics (FIT) pipeline</a>
     * <a href="#workflow">Before running SQANTI3: recommended long read processing workflow</a>
 
+- <a href="#sqanti">How does SQANTI3 work?</a>
+
 - <a href="#structure">SQANTI3 structure</a>
 
     * <a href="#utilities">Utilities folder</a>
     * <a href="#data">Data folder</a>
     * <a href="#example">Example folder</a>
-
-- <a href="#sqanti">How does SQANTI3 work?</a>
 
 __________________________________
 
@@ -34,22 +34,14 @@ comprehensive characterization of long read-defined transcriptomes for the commu
 ### SQANTI3 and the Functional IsoTranscriptomics (FIT) pipeline
 
 SQANTI3 constitutes the first module of the [Functional IsoTranscriptomics (FIT)](https://tappas.org/) 
-pipeline, which also includes IsoAnnot and tappAS. SQANTI3 is currently designed to perform two 
-different tasks, both of them equally important:
+pipeline, which is an end-to-end strategy to perform isoform-level bioinformatics analyses. 
+The SQANTI3 tool is designed to enable **quality control and filtering** of long read-defined transcriptomes, which are often rich in artifacts and false-positive isoforms. Therefore, a good curation of the transcriptome is indispensable to proceed with FIT analysis and produce valid, biologically sound conclusions/hypothesis. 
 
-1. **Isoform classification and quality control** ([SQANTI3 QC](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control)) for long read-defined transcriptomes. The SQ3 [categories and subcategories](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories), 
-together with a long list of transcript-level attributes and descriptors, allow users to carefully inspect the properties of their isoform models, as well as identify potential problems generated during library preparation and raw data processing.
-2. **Artifact filtering** ([SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter)) for long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3, users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
-
-To gain insight into these two steps, we encourage reading the original [SQANTI publication](https://genome.cshlp.org/content/early/2018/02/09/gr.222976.117). Recently, however, we have implemented a final step in the SQANTI3 workflow:
-
-3. **Reference transcript rescue** ([SQANTI3 rescue](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue)) to find matching reference transcript for discarded artifacts. This module intends to keep the diversity in the transcriptome, i.e. preventing loss of transcripts with (mostly) valid junction chains for which a long-read defined isoform could not be validated or even the removal of genes for which all isoforms were catalogued as artifacts by the filter, in spite of having long read-based evidence of expression. By running the rescue, SQANTI3 will select a set of reference transcripts that the discarded artifacts can be confidently assigned to, and add them to expand the filtered transcriptome.
-
-A good curation of the transcriptome is indispensable to proceed with FIT analysis. Downstream steps include:
+After generating a high-quality transcriptome with SQANTI3, downstream steps include:
 
 - **Functional annotation** of isoform models, including positionally-defined functional features such as motifs,
 domains, etc. IsoAnnot, a tool for *de novo* annotation of isoforms, is currently under development, however,
-users can run [IsoAnnotLite](https://isoannot.tappas.org/) to impute functional features from other already-annotated
+users can run [IsoAnnotLite](https://github.com/ConesaLab/SQANTI3/wiki/IsoAnnotLite) within or outside of SQANTI3 to impute functional features from other already-annotated
 transcriptomes.
 - **Expression-based functional analysis** using [tappAS](https://app.tappas.org/). tappAS is a Java GUI application 
 that leverages both expression and domain/motif annotation information to gain insight into the functional implications 
@@ -75,6 +67,29 @@ in long read-generated transcriptomes.
 5. **Quantification** of the filtered transcriptome using short/long reads and your preferred tool. We do not recommend using the
 expression estimates input into SQANTI3 for downstream analysis: these are used for quality control purposes only. Once all artifacts
 are removed from the transcriptome, the reads can be used to obtain a more accurate quantification.
+
+
+
+<a name="sqanti"/>
+
+## How does SQANTI3 work?
+
+SQANTI3 is a tool for in-depth characterization of isoforms obtained by full-length transcript sequencing, 
+which are commonly returned in a fasta or GTF file format. SQANTI3 combines the long read-defined transcripts with the **reference annotation** as well as with other **orthogonal data** to provide a wide range of descriptors of transcript quality. SQ3 generates a comprehensive report to facilitate quality control and filtering of the isoform models.
+
+SQANTI3 is mainly designed to perform two 
+different tasks, both of them equally important:
+
+1. **Isoform classification and quality control** ([SQANTI3 QC](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control)) for long read-defined transcriptomes. The SQ3 [categories and subcategories](https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories), 
+together with a long list of transcript-level attributes and descriptors, allow users to carefully inspect the properties of their isoform models, as well as identify potential problems generated during library preparation and raw data processing.
+2. **Artifact filtering** ([SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter)) for long read-defined transcriptomes. Using the large number of descriptors calculated by SQANTI3, users can make informed decisions to remove potential false positive isoforms from their transcriptomes. This is particularly relevant considering the biases and pitfalls of current long read sequencing protocols.
+
+To gain insight into these two steps, we encourage reading the original [SQANTI publication](https://genome.cshlp.org/content/early/2018/02/09/gr.222976.117). Recently, however, we have implemented a final step in the SQANTI3 workflow:
+
+3. **Reference transcript rescue** ([SQANTI3 rescue](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue)) to find matching reference transcript for discarded artifacts. This module intends to keep the diversity in the transcriptome, i.e. preventing loss of transcripts with (mostly) valid junction chains for which a long-read defined isoform could not be validated or even the removal of genes for which all isoforms were catalogued as artifacts by the filter, in spite of having long read-based evidence of expression. By running the rescue, SQANTI3 will select a set of reference transcripts that the discarded artifacts can be confidently assigned to, and add them to expand the filtered transcriptome.
+
+![Sqanti3 workflow](https://github.com/FJPardoPalacios/public_figures/blob/master/SQ3_qc.png)
+
 
 
 <a name="structure"/>
@@ -141,12 +156,3 @@ This small dataset can be used to test SQANTI3 and/or to follow the
 
 In addition, we provide the outputs generated after running QC and filters (both machine learning and rules) on the example dataset under the corresponding `*_output` subfolders.
 
-
-<a name="sqanti"/>
-
-## How does SQANTI3 work?
-
-SQANTI3 is a tool for in-depth characterization of isoforms obtained by full-length transcript sequencing, 
-which are commonly returned in a fasta or GTF file format. SQANTI3 combines the long read-defined transcripts with the **reference annotation** as well as with other **orthogonal data** to provide a wide range of descriptors of transcript quality. SQ3 generates a comprehensive report to facilitate quality control and filtering of the isoform models.
-
-![Sqanti3 workflow](https://github.com/FJPardoPalacios/public_figures/blob/master/SQ3_qc.png)
