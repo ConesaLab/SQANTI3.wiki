@@ -76,7 +76,7 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --isoforms ISOFORMS   FASTA file output by SQANTI3 filter (*.filtered.fasta).
+  --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), i.e. the full long read transcriptome.
   --gtf GTF             GTF file output by SQANTI3 filter (*.filtered.gtf).
   -g REFGTF, --refGTF REFGTF
                         Full path to reference transcriptome GTF used when running SQANTI3 QC.
@@ -114,8 +114,8 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --isoforms ISOFORMS   FASTA file output by SQANTI3 filter
-                        (*.filtered.fasta).
+  --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), 
+                        i.e. the full long read transcriptome.
   --gtf GTF             GTF file output by SQANTI3 filter (*.filtered.gtf).
   -g REFGTF, --refGTF REFGTF
                         Full path to reference transcriptome GTF used when
