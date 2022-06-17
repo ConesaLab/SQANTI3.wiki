@@ -21,8 +21,13 @@
 
 ## Introduction
 
-As of version 5.1, a third module has been added to the SQANTI3 workflow for transcriptome characterization and quality control. The **SQANTI3 rescue** algorithm is designed to be run after transcriptome filtering and intends to use the long read transcript evidence 
-provided by discarded isoforms (i.e. artifacts) to avoid losing transcripts/genes that are detected as expressed, but whose start/end/junctions could not be confidently validated using orthogonal data. In particular, during the rescue, SQANTI3 will try to confidently assign each discarded artifact to the best matching reference transcript. As a result, SQANTI3 rescue will generate an **expanded transcriptome GTF** including a set of reference transcripts as well as the long read-defined isoforms that passed the filter.
+As of SQANTI3 v5.1, a new module has been added to the SQANTI3 workflow for transcriptome characterization and quality control: **SQANTI3 rescue**. 
+
+The SQANTI3 rescue algorithm is designed to be run **after transcriptome filtering** and uses the long read-based evidence 
+provided by discarded isoforms (i.e. artifacts) to recover transcripts in the associated reference transcriptome. 
+The idea behind this strategy is to avoid losing transcripts/genes that are detected as expressed by long read sequencing, but whose start/end/junctions could not be confidently validated using orthogonal data, resulting in the removal of those genes/transcripts from the transriptome. More details about this can be found in the [Motivation](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#motivation) section below.
+
+In particular, during the rescue, SQANTI3 will try to confidently assign each discarded artifact to the best matching reference transcript. As a result, SQANTI3 rescue will generate an **expanded transcriptome GTF** including a set of reference transcripts as well as the long read-defined isoforms that passed the filter.
 
 Similarly to the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter), the SQANTI3 rescue is designed as a 
 dual implementation, depending on whether the rules or the machine learning filter was previously run. Therefore, the `sqanti3_rescue.py`
