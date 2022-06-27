@@ -83,24 +83,29 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), i.e. the full long read transcriptome.
+  --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), 
+                        i.e. the full long read transcriptome.
   --gtf GTF             GTF file output by SQANTI3 filter (*.filtered.gtf).
   -g REFGTF, --refGTF REFGTF
-                        Full path to reference transcriptome GTF used when running SQANTI3 QC.
+                        Full path to reference transcriptome GTF used when 
+                        running SQANTI3 QC.
   -f REFGENOME, --refGenome REFGENOME
-                        Full path to reference genome FASTA used when running SQANTI3 QC.
+                        Full path to reference genome FASTA used when 
+                        running SQANTI3 QC.
   -k REFCLASSIF, --refClassif REFCLASSIF
-                        Full path to the classification file obtained when running SQANTI3 QC on the reference
-                        transcriptome.
+                        Full path to the classification file obtained when 
+                        running SQANTI3 QC on the reference transcriptome.
   -e {all,fsm,none}, --rescue_mono_exonic {all,fsm,none}
-                        Whether or not to include mono-exonic artifacts in the rescue. Options include: none, fsm and all
-                        (default).
+                        Whether or not to include mono-exonic artifacts in 
+                        the rescue. Options include: none, fsm and all (default).
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+  -d DIR, --dir DIR     Directory for output files. Default: Directory where 
+                        the script was run.
   --skip_report         Skip creation of a report about the filtering
   -v, --version         Display program version number.
-  -j JSON, --json JSON  Full path to the JSON file including the rules used when running the SQANTI3 rules filter.
+  -j JSON, --json JSON  Full path to the JSON file including the rules used when 
+                        running the SQANTI3 rules filter.
 
 ```
 
@@ -125,28 +130,33 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), i.e. the full long read transcriptome.
+  --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), 
+                        i.e. the full long read transcriptome.
   --gtf GTF             GTF file output by SQANTI3 filter (*.filtered.gtf).
   -g REFGTF, --refGTF REFGTF
-                        Full path to reference transcriptome GTF used when running SQANTI3 QC.
+                        Full path to reference transcriptome GTF used when 
+                        running SQANTI3 QC.
   -f REFGENOME, --refGenome REFGENOME
-                        Full path to reference genome FASTA used when running SQANTI3 QC.
+                        Full path to reference genome FASTA used when 
+                        running SQANTI3 QC.
   -k REFCLASSIF, --refClassif REFCLASSIF
-                        Full path to the classification file obtained when running SQANTI3 QC on the reference
-                        transcriptome.
+                        Full path to the classification file obtained when 
+                        running SQANTI3 QC on the reference transcriptome.
   -e {all,fsm,none}, --rescue_mono_exonic {all,fsm,none}
-                        Whether or not to include mono-exonic artifacts in the rescue. Options include: none, fsm and all
-                        (default).
+                        Whether or not to include mono-exonic artifacts in 
+                        the rescue. Options include: none, fsm and all (default).
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+  -d DIR, --dir DIR     Directory for output files. Default: Directory where 
+                        the script was run.
   --skip_report         Skip creation of a report about the filtering
   -v, --version         Display program version number.
   -r RANDOMFOREST, --randomforest RANDOMFOREST
-                        Full path to the randomforest.RData object obtained when running the SQANTI3 ML filter.
+                        Full path to the randomforest.RData object obtained when 
+                        running the SQANTI3 ML filter.
   -j THRESHOLD, --threshold THRESHOLD
-                        Default: 0.7. Machine learning probability threshold to filter elegible rescue targets (mapping
-                        hits).
+                        Default: 0.7. Machine learning probability threshold to 
+                        filter elegible rescue targets (mapping hits).
 
 ```
 
