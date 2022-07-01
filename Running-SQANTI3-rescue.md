@@ -52,14 +52,34 @@ optional arguments:
 
 ### Motivation
 
-*To be completed: further justify why transcript rescue is required after filtering.*
+*To be completed: explain why transcript rescue is required after filtering.*
 
 
 <a name="strategy"/>
 
 ### Rescue strategy in SQANTI3
 
-*TBC: step-by-step descrption of the rescue strategy implemented in SQANTI3. Decision tree for rescue.*
+The SQANTI3 rescue algorithm consists in the following general steps:
+
+#### 1. Automatic rescue
+
+
+
+#### 2. Selection of rescue candidate and target transcripts
+
+
+
+#### 3. Mapping of candidates to targets
+
+
+
+#### 4. Application of SQ3 filter to reference transcriptome
+
+
+
+#### 5. Rescue-by-mapping
+
+
 
 
 <a name="rules"/>
