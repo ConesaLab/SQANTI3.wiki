@@ -106,8 +106,11 @@ This requires users to [run SQANTI3 quality control](https://github.com/ConesaLa
 
 ⚠️ **Disclaimer**: note that this is a temporary solution -we are currently working on implementing an option to run this step internally as a part of the rescue-, however, we are aware that the same reference may be used for multiple transcriptomes, therefore, this option will remain active to save runtime and resources. ⚠️
 
+Using the supplied reference classification file, SQ3 rescue will next **apply SQ3 filter to the reference transcriptome**. The filter to be applied will be specified by the `rules` or `ml` flags used when running the rescue. This means that, if you run SQ3 machine learning-based filter, you should also run the rescue using the `ml` option (and the same is true for the rules filter).
+
 
 #### 5. Rescue-by-mapping
+
 
 
 
