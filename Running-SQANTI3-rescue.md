@@ -98,8 +98,13 @@ minimap2 --secondary=yes -ax map-hifi rescue_targets.fasta rescue_candidates.fas
 Finally, all candidate-target pairs obtained during mapping -referred to as **mapping hits**- are obtained from the output SAM file regardless of whether they are primary or secondary alignments.
 
 
-#### 4. Application of SQ3 filter to reference transcriptome
+#### 4. Application of SQ3 filter to the reference transcriptome
 
+Validation of transcripts using [orthogonal sources of data](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control#optional) is an important part of the SQANTI3 philosophy. In consequence, the rescue strategy in SQ3 includes a **validation step for all reference rescue targets** before considering them for inclusion in the transcriptome, since no QC information is available for them (in contrast to long read-defined targets).
+
+This requires users to [run SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) on the reference transcriptome and supply the output `*_classification.txt` file to SQANTI3 rescue using the `--refClassif` (`-k`) flag. This must be done using the same orthogonal data files that were used when running SQANTI3 QC for the long read-transcriptome, since the rescue is based on the assumption that the same evidence is required to validate all rescue targets.
+
+⚠️ **Disclaimer**: note that this is a temporary solution -we are currently working on implementing an option to run this step internally as a part of the rescue-, however, we are aware that the same reference may be used for multiple transcriptomes, therefore, this option will remain active to save runtime and resources. ⚠️
 
 
 #### 5. Rescue-by-mapping
