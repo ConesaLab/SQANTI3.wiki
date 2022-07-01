@@ -5,11 +5,14 @@
 - <a href="#intro">Introduction 
 
     * <a href="#motivation">Motivation</a>
-    * <a href="#strategy">Rescue strategy</a>
 
-- <a href="#rules">Rules filter rescue
+- <a href="#strategy">Rescue strategy</a>
 
-- <a href="#ml">Machine learning filter rescue
+- <a href="#running">Running SQ3 rescue</a>
+
+    * <a href="#rules">Rules filter rescue
+
+    * <a href="#ml">Machine learning filter rescue
 
 - <a href="#out">Rescue output files
 
@@ -28,6 +31,78 @@ provided by discarded isoforms (i.e. artifacts) to recover transcripts in the as
 The idea behind this strategy is to avoid losing transcripts/genes that are detected as expressed by long read sequencing, but whose start/end/junctions could not be confidently validated using orthogonal data, resulting in the removal of those genes/transcripts from the transriptome. More details about this can be found in the [Motivation](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#motivation) section below.
 
 In particular, during the rescue, SQANTI3 will try to confidently assign each discarded artifact to the best matching reference transcript. As a result, SQANTI3 rescue will generate an **expanded transcriptome GTF** including a set of reference transcripts as well as the long read-defined isoforms that passed the filter.
+
+
+<a name="motivation"/>
+
+### Motivation
+
+*To be completed: explain why transcript rescue is required after filtering.*
+
+
+<a name="strategy"/>
+
+## Rescue strategy in SQANTI3
+
+The SQANTI3 rescue algorithm consists in the following general steps:
+
+### 1. Automatic rescue
+
+As explained above, the rescue strategy in SQ3 was conceived to recover transcriptome diversity lost during filtering. This, among other things, means verifying that mone of the **reference-supported junction chains** that were initially detected by long-reads are lost due to stringent artifact removal.
+
+To achieve this during **automatic rescue**, all reference transcripts that were represented by at least one FSM in the original post-QC transcriptome are first retrieved -note that this information is available in the `associated_transcript` column of the `*_classification.txt` file. Then, those **reference transcripts for which all FSM representatives were removed by the filter** are rescued.
+
+The previous analytic decision is justified because, in practice, any case where all FSMs with the same `associated_transcript` are removed can be interpreted as follows: **1)** the TSS and/or TTS of the long read-defined transcript is different from that of the matching reference transcript, however, it could not be validated by SQ3 QC-supplied orthogonal data; and **2)** the junctions are identical to those found in the reference, which can be interpreted as evidence that this isoform is real. As a result, SQ3 will not rescue any of the discarded FSMs, but the `associated_transcript` from the reference.
+
+
+### 2. Selection of rescue candidate and target transcripts
+
+In spite of its potential to achieve the goals that we set for the rescue, the previous strategy does not consider ISM, NIC or NNC artifacts. These will be included in the **rescue candidate** group, i.e. transcripts classified as artifacts for which SQANTI3 will try to find a matching reference transcript to include in the final, curated transcriptome.
+
+- For **ISM artifact** transcripts, there are two possible situations:
+
+  - There will be cases where the same discarded reference transcript is supported by FSM and ISM. **ISM artifacts with an FSM artifact counterpart** will therefore be "collapsed" into the rescued reference transcript during the automatic rescue step.
+
+  - Conversely, there will be `associated_transcript` references that are only supported by one or more ISM. Those **ISM artifacts that constituted evidence of a non-FSM supported reference** will therefore be included in the rescue candidate list.
+
+- For **novel transcripts** from the NIC and NNC categories, since there is no associated transcript information, all transcripts classified as artifacts will be included in the rescue candidate list.
+
+As a result, we consider all reference or long read-defined transcripts from genes that have at least one rescue candidate to be **rescue targets**.
+
+
+### 3. Mapping of candidates to targets
+
+SQ3 rescue next tries to find **matches between each rescue target and its same-gene candidates** based on sequence similarity. To achieve this, we perform an internal mapping step using [minimap2](https://github.com/lh3/minimap2). In it, rescue candidates are considered to be "reads" and rescue targets are used as a "reference genome" in which each transcript sequence constitutes a different "chromosome". 
+
+To map candidates, we use the `map-hifi` option in minimap2 and the `-a -x` parameters:
+
+```
+minimap2 --secondary=yes -ax map-hifi rescue_targets.fasta rescue_candidates.fasta > mapped_rescue.sam
+```
+
+Finally, all candidate-target pairs obtained during mapping -referred to as **mapping hits**- are obtained from the output SAM file regardless of whether they are primary or secondary alignments.
+
+
+### 4. Application of SQ3 filter to the reference transcriptome
+
+Validation of transcripts using [orthogonal sources of data](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control#optional) is an important part of the SQANTI3 philosophy. In consequence, the rescue strategy in SQ3 includes a **validation step for all reference rescue targets** before considering them for inclusion in the transcriptome, since no QC information is available for them (in contrast to long read-defined targets).
+
+This requires users to [run SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) on the reference transcriptome and supply the output `*_classification.txt` file to SQANTI3 rescue using the `--refClassif` (`-k`) flag. This must be done using the same orthogonal data files that were used when running SQANTI3 QC for the long read-transcriptome, since the rescue is based on the assumption that the same evidence is required to validate all rescue targets.
+
+⚠️ **Disclaimer**: note that this is a temporary solution -we are currently working on implementing an option to run this step internally as a part of the rescue-, however, we are aware that the same reference may be used for multiple transcriptomes, therefore, this option will remain active to save runtime and resources. ⚠️
+
+Using the supplied reference classification file, SQ3 rescue will next **apply SQ3 filter to the reference transcriptome**. The filter to be applied will be specified by the `rules` or `ml` flags used when running the rescue. This means that, if you run SQ3 machine learning-based filter, you should also run the rescue using the `ml` option (and the same is true for the rules filter).
+
+
+### 5. Rescue-by-mapping
+
+
+
+
+
+<a name="running"/>
+
+## Running SQ3 rescue
 
 Similarly to the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter), the SQANTI3 rescue is designed as a 
 dual implementation, depending on whether the rules or the machine learning filter was previously run. Therefore, the `sqanti3_rescue.py`
@@ -48,76 +123,9 @@ optional arguments:
 ```
 
 
-<a name="motivation"/>
-
-### Motivation
-
-*To be completed: explain why transcript rescue is required after filtering.*
-
-
-<a name="strategy"/>
-
-### Rescue strategy in SQANTI3
-
-The SQANTI3 rescue algorithm consists in the following general steps:
-
-#### 1. Automatic rescue
-
-As explained above, the rescue strategy in SQ3 was conceived to recover transcriptome diversity lost during filtering. This, among other things, means verifying that mone of the **reference-supported junction chains** that were initially detected by long-reads are lost due to stringent artifact removal.
-
-To achieve this during **automatic rescue**, all reference transcripts that were represented by at least one FSM in the original post-QC transcriptome are first retrieved -note that this information is available in the `associated_transcript` column of the `*_classification.txt` file. Then, those **reference transcripts for which all FSM representatives were removed by the filter** are rescued.
-
-The previous analytic decision is justified because, in practice, any case where all FSMs with the same `associated_transcript` are removed can be interpreted as follows: **1)** the TSS and/or TTS of the long read-defined transcript is different from that of the matching reference transcript, however, it could not be validated by SQ3 QC-supplied orthogonal data; and **2)** the junctions are identical to those found in the reference, which can be interpreted as evidence that this isoform is real. As a result, SQ3 will not rescue any of the discarded FSMs, but the `associated_transcript` from the reference.
-
-
-#### 2. Selection of rescue candidate and target transcripts
-
-In spite of its potential to achieve the goals that we set for the rescue, the previous strategy does not consider ISM, NIC or NNC artifacts. These will be included in the **rescue candidate** group, i.e. transcripts classified as artifacts for which SQANTI3 will try to find a matching reference transcript to include in the final, curated transcriptome.
-
-- For **ISM artifact** transcripts, there are two possible situations:
-
-  - There will be cases where the same discarded reference transcript is supported by FSM and ISM. **ISM artifacts with an FSM artifact counterpart** will therefore be "collapsed" into the rescued reference transcript during the automatic rescue step.
-
-  - Conversely, there will be `associated_transcript` references that are only supported by one or more ISM. Those **ISM artifacts that constituted evidence of a non-FSM supported reference** will therefore be included in the rescue candidate list.
-
-- For **novel transcripts** from the NIC and NNC categories, since there is no associated transcript information, all transcripts classified as artifacts will be included in the rescue candidate list.
-
-As a result, we consider all reference or long read-defined transcripts from genes that have at least one rescue candidate to be **rescue targets**.
-
-
-#### 3. Mapping of candidates to targets
-
-SQ3 rescue next tries to find **matches between each rescue target and its same-gene candidates** based on sequence similarity. To achieve this, we perform an internal mapping step using [minimap2](https://github.com/lh3/minimap2). In it, rescue candidates are considered to be "reads" and rescue targets are used as a "reference genome" in which each transcript sequence constitutes a different "chromosome". 
-
-To map candidates, we use the `map-hifi` option in minimap2 and the `-a -x` parameters:
-
-```
-minimap2 --secondary=yes -ax map-hifi rescue_targets.fasta rescue_candidates.fasta > mapped_rescue.sam
-```
-
-Finally, all candidate-target pairs obtained during mapping -referred to as **mapping hits**- are obtained from the output SAM file regardless of whether they are primary or secondary alignments.
-
-
-#### 4. Application of SQ3 filter to the reference transcriptome
-
-Validation of transcripts using [orthogonal sources of data](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control#optional) is an important part of the SQANTI3 philosophy. In consequence, the rescue strategy in SQ3 includes a **validation step for all reference rescue targets** before considering them for inclusion in the transcriptome, since no QC information is available for them (in contrast to long read-defined targets).
-
-This requires users to [run SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) on the reference transcriptome and supply the output `*_classification.txt` file to SQANTI3 rescue using the `--refClassif` (`-k`) flag. This must be done using the same orthogonal data files that were used when running SQANTI3 QC for the long read-transcriptome, since the rescue is based on the assumption that the same evidence is required to validate all rescue targets.
-
-⚠️ **Disclaimer**: note that this is a temporary solution -we are currently working on implementing an option to run this step internally as a part of the rescue-, however, we are aware that the same reference may be used for multiple transcriptomes, therefore, this option will remain active to save runtime and resources. ⚠️
-
-Using the supplied reference classification file, SQ3 rescue will next **apply SQ3 filter to the reference transcriptome**. The filter to be applied will be specified by the `rules` or `ml` flags used when running the rescue. This means that, if you run SQ3 machine learning-based filter, you should also run the rescue using the `ml` option (and the same is true for the rules filter).
-
-
-#### 5. Rescue-by-mapping
-
-
-
-
-
 <a name="rules"/>
 
-## Rules filter rescue
+### Rules filter rescue
 
 These are the arguments accepted by `sqanti3_rescue.py rules`:
 
@@ -164,7 +172,7 @@ optional arguments:
 
 <a name="ml"/>
 
-## Machine learning filter rescue
+### Machine learning filter rescue
 
 These are the arguments accepted by `sqanti3_rescue.py rules`:
 
