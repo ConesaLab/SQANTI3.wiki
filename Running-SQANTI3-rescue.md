@@ -63,6 +63,11 @@ The SQANTI3 rescue algorithm consists in the following general steps:
 
 #### 1. Automatic rescue
 
+As explained above, the rescue strategy was conceived to recover transcriptome diversity lost during filtering. This, among other things, means verifying that mone of the **reference-supported junction chains** that were initially detected by long-reads are lost due to stringent artifact removal.
+
+To achieve this during **automatic rescue**, all reference transcripts that were represented by at least one FSM in the original post-QC transcriptome are first retrieved -note that this information is available in the `associated_transcript` column of the `*_classification.txt` file. Then, those **reference transcripts for which all FSM representatives were removed by the filter** are rescued.
+
+The previous analytic decision is justified because, in practice, any case where all FSMs with the same `associated_transcript` are removed can be interpreted as follows: **1)** the TSS and/or TTS of the long read-defined transcript is different from that of the matching reference transcript, however, it could not be validated by SQ3 QC-supplied orthogonal data; and **2)** the junctions are identical to those found in the reference, which can be interpreted as evidence that this isoform is real. As a result, SQ3 will not rescue any of the discarded FSMs, but the `associated_transcript` from the reference.
 
 
 #### 2. Selection of rescue candidate and target transcripts
