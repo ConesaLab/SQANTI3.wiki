@@ -44,9 +44,9 @@ In particular, during the rescue, SQANTI3 will try to confidently assign each di
 
 ## Rescue strategy in SQANTI3
 
-The SQANTI3 rescue algorithm consists in the following general steps:
+The SQANTI3 rescue algorithm consists in the following steps:
 
-### 1. Automatic rescue
+#### 1. Automatic rescue
 
 As explained above, the rescue strategy in SQ3 was conceived to recover transcriptome diversity lost during filtering. This, among other things, means verifying that mone of the **reference-supported junction chains** that were initially detected by long-reads are lost due to stringent artifact removal.
 
@@ -55,7 +55,7 @@ To achieve this during **automatic rescue**, all reference transcripts that were
 The previous analytic decision is justified because, in practice, any case where all FSMs with the same `associated_transcript` are removed can be interpreted as follows: **1)** the TSS and/or TTS of the long read-defined transcript is different from that of the matching reference transcript, however, it could not be validated by SQ3 QC-supplied orthogonal data; and **2)** the junctions are identical to those found in the reference, which can be interpreted as evidence that this isoform is real. As a result, SQ3 will not rescue any of the discarded FSMs, but the `associated_transcript` from the reference.
 
 
-### 2. Selection of rescue candidate and target transcripts
+#### 2. Selection of rescue candidate and target transcripts
 
 In spite of its potential to achieve the goals that we set for the rescue, the previous strategy does not consider ISM, NIC or NNC artifacts. These will be included in the **rescue candidate** group, i.e. transcripts classified as artifacts for which SQANTI3 will try to find a matching reference transcript to include in the final, curated transcriptome.
 
@@ -70,7 +70,7 @@ In spite of its potential to achieve the goals that we set for the rescue, the p
 As a result, we consider all reference or long read-defined transcripts from genes that have at least one rescue candidate to be **rescue targets**.
 
 
-### 3. Mapping of candidates to targets
+#### 3. Mapping of candidates to targets
 
 SQ3 rescue next tries to find **matches between each rescue target and its same-gene candidates** based on sequence similarity. To achieve this, we perform an internal mapping step using [minimap2](https://github.com/lh3/minimap2). In it, rescue candidates are considered to be "reads" and rescue targets are used as a "reference genome" in which each transcript sequence constitutes a different "chromosome". 
 
@@ -83,7 +83,7 @@ minimap2 --secondary=yes -ax map-hifi rescue_targets.fasta rescue_candidates.fas
 Finally, all candidate-target pairs obtained during mapping -referred to as **mapping hits**- are obtained from the output SAM file regardless of whether they are primary or secondary alignments.
 
 
-### 4. Application of SQ3 filter to the reference transcriptome
+#### 4. Application of SQ3 filter to the reference transcriptome
 
 Validation of transcripts using [orthogonal sources of data](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control#optional) is an important part of the SQANTI3 philosophy. In consequence, the rescue strategy in SQ3 includes a **validation step for all reference rescue targets** before considering them for inclusion in the transcriptome, since no QC information is available for them (in contrast to long read-defined targets).
 
@@ -94,10 +94,20 @@ This requires users to [run SQANTI3 quality control](https://github.com/ConesaLa
 Using the supplied reference classification file, SQ3 rescue will next **apply SQ3 filter to the reference transcriptome**. The filter to be applied will be specified by the `rules` or `ml` flags used when running the rescue. This means that, if you run SQ3 machine learning-based filter, you should also run the rescue using the `ml` option (and the same is true for the rules filter).
 
 
-### 5. Rescue-by-mapping
+#### 5. Rescue-by-mapping
 
+In the final rescue step, hereby referred to as rescue-by-mapping, mapping hits (i.e. candidate-target pairs obtained during mapping) and reference transcriptome filter results are combined to generate a final list of reference transcripts to be rescued.  
 
+This part of the rescue can be divided into the following tasks/criteria:
 
+- **SQ3 filtering of targets**: first, candidate-target pairs are removed if the rescue target did not pass the filter (ML or rules).
+ If the user is working with the **rules filter**, this will mean that the reference (or long-read) target transcript did not pass the rules defined in the JSON file. If the user is working with the **ML filter**, this will mean that the target transcript did not pass the specified ML probability threshold. In the case of the ML filter, however, only the target transcript(s) with maximum ML probability are selected to continue in the rescue.
+
+- **Select reference targets**: as explained above, both long read-defined and reference target transcripts are considering during mapping. As a result, rescue candidates (i.e. artifacts) can match to either of these transcripts. From this step onwards, however, only targets selected from the reference transcriptome are considered. This is done to avoid introducing redundancy in the final transcriptome: if a rescue candidate's perfect match was another long read-defined counterpart from the same gene, there is no need to include another transcript as a rescued representative, since the best matching transcript is already part of the transcriptome.
+
+- **Remove redundant reference transcripts**: during rescue, there is a chance that some of the reference transcripts that we wish to include in our transcriptome is already represented by an FSM from the same gene (or that it has been already retrieved during automatic rescue). In this situation, target reference transcripts that are already represented by a long read-defined isoform are not to be included in the transcriptome in order to avoid increasing redundancy. In other words -and similarly to what was previously stated-, these are cases in which the artifact's (i.e. rescue candidate) best matching transcript is already represented by an isoform in the transcriptome.
+
+After performing this last filter of the rescue target list, SQ3 rescue outputs a list of rescued reference transcripts, which are then added to the long-read transcriptome GTF.
 
 
 <a name="running"/>
