@@ -63,7 +63,7 @@ The SQANTI3 rescue algorithm consists in the following general steps:
 
 #### 1. Automatic rescue
 
-As explained above, the rescue strategy was conceived to recover transcriptome diversity lost during filtering. This, among other things, means verifying that mone of the **reference-supported junction chains** that were initially detected by long-reads are lost due to stringent artifact removal.
+As explained above, the rescue strategy in SQ3 was conceived to recover transcriptome diversity lost during filtering. This, among other things, means verifying that mone of the **reference-supported junction chains** that were initially detected by long-reads are lost due to stringent artifact removal.
 
 To achieve this during **automatic rescue**, all reference transcripts that were represented by at least one FSM in the original post-QC transcriptome are first retrieved -note that this information is available in the `associated_transcript` column of the `*_classification.txt` file. Then, those **reference transcripts for which all FSM representatives were removed by the filter** are rescued.
 
@@ -72,10 +72,30 @@ The previous analytic decision is justified because, in practice, any case where
 
 #### 2. Selection of rescue candidate and target transcripts
 
+In spite of its potential to achieve the goals that we set for the rescue, the previous strategy does not consider ISM, NIC or NNC artifacts. These will be included in the **rescue candidate** group, i.e. transcripts classified as artifacts for which SQANTI3 will try to find a matching reference transcript to include in the final, curated transcriptome.
+
+- For **ISM artifact** transcripts, there are two possible situations:
+
+  - There will be cases where the same discarded reference transcript is supported by FSM and ISM. **ISM artifacts with an FSM artifact counterpart** will therefore be "collapsed" into the rescued reference transcript during the automatic rescue step.
+
+  - Conversely, there will be `associated_transcript` references that are only supported by one or more ISM. Those **ISM artifacts that constituted evidence of a non-FSM supported reference** will therefore be included in the rescue candidate list.
+
+- For **novel transcripts** from the NIC and NNC categories, since there is no associated transcript information, all transcripts classified as artifacts will be included in the rescue candidate list.
+
+As a result, we consider all reference or long read-defined transcripts from genes that have at least one rescue candidate to be **rescue targets**.
 
 
 #### 3. Mapping of candidates to targets
 
+SQ3 rescue next tries to find **matches between each rescue target and its same-gene candidates** based on sequence similarity. To achieve this, we perform an internal mapping step using [minimap2](https://github.com/lh3/minimap2). In it, rescue candidates are considered to be "reads" and rescue targets are used as a "reference genome" in which each transcript sequence constitutes a different "chromosome". 
+
+To map candidates, we use the `map-hifi` option in minimap2 and the `-a -x` parameters:
+
+```
+minimap2 --secondary=yes -ax map-hifi rescue_targets.fasta rescue_candidates.fasta > mapped_rescue.sam
+```
+
+Finally, all candidate-target pairs obtained during mapping -referred to as **mapping hits**- are obtained from the output SAM file regardless of whether they are primary or secondary alignments.
 
 
 #### 4. Application of SQ3 filter to reference transcriptome
