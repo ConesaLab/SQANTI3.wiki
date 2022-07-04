@@ -16,7 +16,7 @@
 
     * <a href="#ml">Machine learning rescue arguments
 
-- <a href="#out">Rescue output files
+- <a href="#out">Rescue output
 
     * <a href="#out_common">Common rescue output files
 
