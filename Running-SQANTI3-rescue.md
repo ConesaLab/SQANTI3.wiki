@@ -44,7 +44,7 @@ In particular, during the rescue, SQANTI3 will try to confidently assign each di
 
 <a name="strategy"/>
 
-## Rescue strategy in SQANTI3
+## SQANTI3 rescue strategy
 
 The SQANTI3 rescue algorithm consists in the following steps:
 
