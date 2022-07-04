@@ -18,7 +18,11 @@
 
 - <a href="#out">Rescue output files
 
+    * <a href="#out_common">Common rescue output files
 
+    * <a href="#rules_out">Rules-specific output
+
+    * <a href="#ml_out">Machine learning-specific output
 
 ***
 
@@ -274,4 +278,19 @@ optional arguments:
 <a name="out"/>
 
 ## Rescue output files
+
+
+<a name="out_common"/>
+
+### Common rescue output files
+
+
+<a name="rules_out"/>
+
+### Rules-specific output
+
+
+<a name="ml_out"/>
+
+### Machine learning-specific output
 
