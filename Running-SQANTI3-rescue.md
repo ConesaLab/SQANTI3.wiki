@@ -12,9 +12,9 @@
 
     * <a href="#args">Input files and arguments
 
-    * <a href="#rules">Rules filter rescue
+    * <a href="#rules">Rules rescue arguments
 
-    * <a href="#ml">Machine learning filter rescue
+    * <a href="#ml">Machine learning rescue arguments
 
 - <a href="#out">Rescue output files
 
@@ -149,6 +149,7 @@ Regardless of the rescue mode that is selected, SQ3 has the following **common a
 - **Reference transcriptome classification file** generated after running SQANTI3 QC on the reference transcriptome, which must be done previously to running the rescue and using the same orthogonal data as for long read-defined transcriptome QC. This file must be supplied via the `--refClassif` (or `-k`) argument and will be used to evaluate reference rescue target support ([see details above](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#4-application-of-sq3-filter-to-the-reference-transcriptome)).
 
 
+
 Additionally, the following **parameters** can be set to modify the behavior of the rescue algorithm:
 
 - **Define rescue for mono-exon transcripts**: the `-e` flag can be used to determine whether (and how) to perform the rescue on mono-exonic transcripts. The following options can be supplied:
@@ -163,9 +164,13 @@ Additionally, the following **parameters** can be set to modify the behavior of 
 
 <a name="rules"/>
 
-### Rules filter rescue
+### Rules rescue arguments
 
-These are the arguments accepted by `sqanti3_rescue.py rules`:
+In addition to the common arguments, the rules rescue requires the following **specific files**:
+
+- **Rules JSON file**: using the `-j` flag, the user must provide the JSON file used for running SQANTI3 rules filter on the long read-defined transcriptome. This same set of rules will be [applied to the reference transcriptome](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#4-application-of-sq3-filter-to-the-reference-transcriptome) to evaluate the reliability of reference rescue targets. Note that, to achieve this, SQANTI3 rescue requires the classification file output after running SQANTI3 QC on the reference to be provided via the `--refClassif` argument.
+
+All in all, these are the arguments accepted by `sqanti3_rescue.py rules`:
 
 ```
 usage: sqanti3_rescue.py rules [-h] [--isoforms ISOFORMS] [--gtf GTF] [-g REFGTF] 
@@ -210,9 +215,15 @@ optional arguments:
 
 <a name="ml"/>
 
-### Machine learning filter rescue
+### Machine learning rescue arguments
 
-These are the arguments accepted by `sqanti3_rescue.py rules`:
+In addition to the common arguments, the machine learning rescue requires the following **specific files**:
+
+- **Pre-trained random forest classifier**: using the `-r` flag, users must provide the `randomforest.RData` object that was obtained when running the machine learning filter on the long read-defined transcriptome. This classifier will be used to [run the ML filter on reference transcriptome isoforms](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#4-application-of-sq3-filter-to-the-reference-transcriptome), i.e. obtain an ML probability value for reference rescue targets and evaluate their likelihood to be a true isoform based on orthogonal data supplied to SQANTI3 QC. Note that, to achieve this, SQANTI3 rescue requires the classification file output after running SQANTI3 QC on the reference to be provided via the `--refClassif` argument.
+
+- **ML probability threshold**: minimum probability value that is required in order to consider a transcript to be a true isoform. It should be set using the `-j` flag (default: 0.7). We recommend setting the same threshold that was used when running SQANTI3 filter.
+
+All in all, these are the arguments accepted by `sqanti3_rescue.py ml`:
 
 ```
 usage: sqanti3_rescue.py ml [-h] [--isoforms ISOFORMS] [--gtf GTF] [-g REFGTF] 
