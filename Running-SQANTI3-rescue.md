@@ -354,12 +354,14 @@ PB.1.3	256	ENST00000686495.1	0.066	novel_not_in_catalog	not_rescued	ML_probabili
 
 ### Rules-specific output
 
+In addition to the common output files, the rules rescue will create a new folder within the designated output directory to save [rules filter output files](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter#rulesout), i.e. the results of running the rules filer on the reference transcriptome. This folder is named `reference_rules_filter` in all cases, while all files within it will have `reference_` as prefix. The `reference_RulesFilter_result_classification.txt` file will be used by SQANTI3 rescue to get the rules filter result for reference transcripts.
+
 
 <a name="ml_out"/>
 
 ### Machine learning-specific output
 
-In addition to the files listed above, the ML rescue will also output a table including the result obtained after running the pre-trained ML classifier on the reference transcriptome. This file, named `prefix_reference_isoform_predict.tsv`, will contain reference transcript IDs in the first column and random forest classifier-generated probability values on the second. This probability can be interpreted as the extent to which the transcript is supported by SQANTI3 QC orthogonal data (short-reads, CAGE/polyA peaks, etc.). An example of this output is represented below:
+In addition to the common output files listed above, the ML rescue will also output a table including the result obtained after running the pre-trained ML classifier on the reference transcriptome. This file, named `prefix_reference_isoform_predict.tsv`, will contain reference transcript IDs in the first column and random forest classifier-generated probability values on the second. This probability can be interpreted as the extent to which the transcript is supported by SQANTI3 QC orthogonal data (short-reads, CAGE/polyA peaks, etc.). An example of this output is represented below:
 
 ```
 isoform	POS_MLprob
@@ -370,6 +372,4 @@ DQ668364	0.262
 DQ883670	0.804
 EF011062	0.512
 DQ875385	0.758
-
 ```
-
