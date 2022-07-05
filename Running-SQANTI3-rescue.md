@@ -359,3 +359,17 @@ PB.1.3	256	ENST00000686495.1	0.066	novel_not_in_catalog	not_rescued	ML_probabili
 
 ### Machine learning-specific output
 
+In addition to the files listed above, the ML rescue will also output a table including the result obtained after running the pre-trained ML classifier on the reference transcriptome. This file, named `prefix_reference_isoform_predict.tsv`, will contain reference transcript IDs in the first column and random forest classifier-generated probability values on the second. This probability can be interpreted as the extent to which the transcript is supported by SQANTI3 QC orthogonal data (short-reads, CAGE/polyA peaks, etc.). An example of this output is represented below:
+
+```
+isoform	POS_MLprob
+DQ459430	0.25
+DQ516784	0.262
+DQ516752	0.27
+DQ668364	0.262
+DQ883670	0.804
+EF011062	0.512
+DQ875385	0.758
+
+```
+
