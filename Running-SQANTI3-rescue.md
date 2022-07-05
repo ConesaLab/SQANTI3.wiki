@@ -41,7 +41,7 @@ In particular, during the rescue, SQANTI3 will try to confidently assign each di
 
 ### Motivation
 
-⚠️*To be completed*⚠️
+⚠️To be completed⚠️
 
 
 <a name="strategy"/>
