@@ -251,6 +251,8 @@ The filter returns a modified  version of the `*_classification.txt` file (named
 column with the label `Isoform` or `Artifact`, which will be the result of the 
 random forest classifier.
 
+![MLfilter](https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/SQ3_MLfilter.png)
+
 **Disclaimer:** we hereby provide instructions to run the filter and a comprehensive 
 description of its parameters. While we have included recommendations on how to best tune 
 them to obtain optimal results, users are encouraged to try several configurations of 
