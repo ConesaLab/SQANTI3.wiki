@@ -48,6 +48,11 @@ In particular, during the rescue, SQANTI3 will try to confidently assign each di
 
 ## SQANTI3 rescue strategy
 
+Here is a summary of the SQ3 rescue workflow:
+
+<img src = "https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/SQ3_rescue.png" width = "1102" height = "787">
+
+
 The SQANTI3 rescue algorithm consists in the following steps:
 
 #### 1. Automatic rescue
