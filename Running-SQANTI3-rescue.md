@@ -50,7 +50,7 @@ In particular, during the rescue, SQANTI3 will try to confidently assign each di
 
 Here is a summary of the SQ3 rescue workflow:
 
-<img src = "https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/SQ3_rescue.png" width = "1102" height = "787">
+<img src = "https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/SQ3_rescue.png" width = "827" height = "591">
 
 
 The SQANTI3 rescue algorithm consists in the following steps:
