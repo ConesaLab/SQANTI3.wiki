@@ -352,16 +352,24 @@ Here, the first column contains the rescue candidate ID, the second column inclu
     - `long_read_transcript`: whenever no reference transcripts were validated for a given rescue candidate, but at least one good long read-defined match (i.e. passing ML probability/rules) was detected -even if not rescued.
     - `unknown`: this flag is assigned if none of the rescue targets selected for the artifact (i.e. the candidate) pass the ML probability threshold or the specified rules.
 
-An example of this table (in this case for the `ml` rescue mode) can be viewed here:
+- Column 9 (`best_match_id`): for each rescue candidate ID, this column will contain the transcript ID of the candidate's best match, as found by the rescue. This will be defined by the following rules:
+
+    - Normally, the best match will be the rescue target with the maximum ML filter probability (above the specified threshold) or the one that passed the rules defined in the JSON file, depending on whether the rescue was run in the `ml` or `rules` modes.
+    - In case of ties (i.e. multiple targets have scored the maximum ML probability or passed the filter rules), the primary alignment obtained during mapping of candidates vs targets will be selected, if present. If none of the ties include the primary alignment, all transcripts that passed the probability/rules criteria will be reported.
+    - Finally, in case of `best_match_for_candidate == unknown`, the best match ID will also be `unknown`.
+
+An example of what this table would look like for one rescue candidate and all its assigned mapping hits/rescue targets (in this case for the `ml` rescue mode) can be viewed here:
 
 ```
-rescue_candidate	sam_flag	mapping_hit	hit_POS_MLprob	candidate_structural_category	rescue_result	exclusion_reason	best_match_for_candidate
-PB.1.3	0	PB.7707.5	0.754	novel_not_in_catalog	not_rescued	long_read_transcript	reference_transcript
-PB.1.3	256	ENST00000557932.5	0.93	novel_not_in_catalog	not_rescued	reference_already_present	reference_transcript
-PB.1.3	256	ENST00000558784.5	0.098	novel_not_in_catalog	not_rescued	ML_probability	reference_transcript
-PB.1.3	256	ENST00000442898.5	0.18	novel_not_in_catalog	not_rescued	ML_probability	reference_transcript
-PB.1.3	256	ENST00000692602.1	0.998	novel_not_in_catalog	not_rescued	reference_already_present	reference_transcript
-PB.1.3	256	ENST00000686495.1	0.066	novel_not_in_catalog	not_rescued	ML_probability	reference_transcript
+rescue_candidate	sam_flag	mapping_hit	hit_POS_MLprob	candidate_structural_category	rescue_result	exclusion_reason	best_match_for_candidate	best_match_id
+PB.1.3	0	PB.7707.5	0.754	novel_not_in_catalog	not_rescued	long_read_transcript	reference_transcript	ENST00000692602.1
+PB.1.3	256	ENST00000557932.5	0.93	novel_not_in_catalog	not_rescued	reference_already_present	reference_transcript	ENST00000692602.1
+PB.1.3	256	ENST00000558784.5	0.098	novel_not_in_catalog	not_rescued	ML_probability	reference_transcript	ENST00000692602.1
+PB.1.3	256	ENST00000442898.5	0.18	novel_not_in_catalog	not_rescued	ML_probability	reference_transcript	ENST00000692602.1
+PB.1.3	256	ENST00000692602.1	0.998	novel_not_in_catalog	not_rescued	reference_already_present	reference_transcript	ENST00000692602.1
+PB.1.3	256	ENST00000686495.1	0.066	novel_not_in_catalog	not_rescued	ML_probability	reference_transcript	ENST00000692602.1
+PB.1.4	0	PB.7707.5	0.754	novel_not_in_catalog	not_rescued	long_read_transcript	reference_transcript	ENST00000692602.1
+
 ```
 
 - **Rescue inclusion list**: a single-column file containing the IDs of all rescued transcripts, named `prefix_rescue_inclusion-list.tsv`. In this list, both the IDs of rescued transcripts obtained via automatic rescue and via rescue-by-mapping are combined into a single inclusion list. This list is used to generate the final rescued transcriptome GTF, i.e. `prefix_rescued.gtf`.
