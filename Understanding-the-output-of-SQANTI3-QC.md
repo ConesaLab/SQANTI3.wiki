@@ -43,8 +43,17 @@ SQANTI3 characterizes the input transcriptome by computing a series of attribute
 
 <a name="transcriptome"/>
 
-### Transcriptome files: fasta, GTF and GFF files
+### Transcriptome files
 
+- **GTF file**: the `_corrected.gtf` file constitutes the **main transcriptome output of SQANTI3**. It contains the annotation for all transcripts supplied to SQANTI3. This file may be used for downstream analyses such as quantification, however, we recommend filtering your transcriptome using the QC attributes in SQANTI3 before proceeding with your analyses. For this purpose, you may apply one of the [two filters available in SQANTI3](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) or, alternatively, define your own filtering criteria.
+
+- **FASTA file**: the `_corrected.fasta` file contains the genomic sequences of transcripts supplied to SQANTI3 QC, obtained using the `_corrected.gtf` file and the provided reference genome.
+
+- **FAA file**
+
+- **CDS GFF file**
+
+- **tappAS GFF3 file** (optional): if the `--isoAnnotLite` argument is used, **IsoAnnotLite** will be run internally and a tappAS-formatted GFF3 file containing all isoforms in the input transcriptome generated in the output folder. This allows direct usage of a SQANTI3-processed transcriptome in tappAS. Of note, if a pre-annotated tappAS GFF3 file is supplied to SQANTI3 QC via the `--gff3` flag, the tappAS GFF3 annotation will also contain functional feature transferred by position (see details on how IsoAnnotLite works [here](https://github.com/ConesaLab/SQANTI3/wiki/IsoAnnotLite)).
 
 
 <a name="report"/>
