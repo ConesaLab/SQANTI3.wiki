@@ -2,6 +2,14 @@
 
 * <a href="#output">SQANTI3 QC output</a>
 
+    * <a href="#main">Main output</a>
+
+    * <a href="#transcriptome">Transcriptome files</a>
+
+    * <a href="#report">Report</a>
+
+    * <a href="#supplementary">Supplementary output</a>
+
 * <a href="#classifcols">Glossary of classification file columns </a>
 
 * <a href="#junctioncols">Glossary of junction file columns </a>
@@ -13,11 +21,38 @@ __________________________________
 
 ## SQANTI3 QC output
 
-You can look at the [example/SQANTI3_output](https://github.com/ConesaLab/SQANTI3/tree/master/example/SQANTI3_output) subfolder for a sample output. The PDF file shows all the figures drawn using R script [SQANTI3_report.R](https://github.com/ConesaLab/SQANTI3/blob/tree/master/utilities/SQANTI3_report.R), taking the `UHR_chr22_classification.txt` and `UHR_chr22_junctions.txt` of the same folder as input. Around 150 plots are generated in the PDF report. We know that this number might seems huge, so we implemented the `--report` argument with four options: `pdf`, `html`, `both` and `skip`. This means that the report can be created also as an interactive HTML document 
+As a result of [running SQANTI3 QC](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control), the tool will create a series of output files in the specified directory (`--dir` or `-d` flag in the QC script), all of which will be named using the supplied prefix (`--output` or `-o` flag in the QC script). Given that SQANTI3 also runs several other tools internally (e.g. STAR, kallisto, GMST...), a series of subfolders will also appear in the output directory. 
+
+The [example/SQANTI3_QC_output](https://github.com/ConesaLab/SQANTI3/tree/master/example/SQANTI3_QC_output) subfolder in the SQANTI3 main directory contains an updated example of what the output of SQ3 QC looks like:
+
+[[https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/example_output_SQ3-QC.png]]
+
+This is the result of [running SQANTI3 QC on example data](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQANTI3-on-an-example-dataset), i.e. a subset of the UHR dataset. A more detailed explanation of the different output files included below.
+
+<a name="main"/>
+
+### Main output: classification and junction files
+
+
+
+<a name="transcriptome"/>
+
+### Transcriptome files: fasta, GTF and GFF files
+
+
+
+<a name="report"/>
+
+### SQANTI QC report
+
+The PDF file shows all the figures drawn using R script [SQANTI3_report.R](https://github.com/ConesaLab/SQANTI3/blob/tree/master/utilities/SQANTI3_report.R), taking the `UHR_chr22_classification.txt` and `UHR_chr22_junctions.txt` of the same folder as input. Around 150 plots are generated in the PDF report. We know that this number might seem huge, so we implemented the `--report` argument with four options: `pdf`, `html`, `both` and `skip`. This means that the report can be created also as an interactive HTML document 
 
 If you know R well, fell free to modify the R script to add new figures! We will be constantly adding new figures as well, so check out <a href="#Updates">the updates section</a> 
 
-A more detailed explanation of the different files output by SQANTI3 QC is included below.
+
+<a name="supplementary"/>
+
+### Supplementary output
 
 
 <a name="classifcols"/>
