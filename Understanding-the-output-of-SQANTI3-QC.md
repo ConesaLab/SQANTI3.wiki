@@ -32,8 +32,13 @@ This is the result of [running SQANTI3 QC on example data](https://github.com/Co
 
 <a name="main"/>
 
-### Main output: classification and junction files
+### Main output: classification and junctions files
 
+SQANTI3 characterizes the input transcriptome by computing a series of attributes by transcript, which are written to the classification file, and a series of attributes by junction, which are written to the junctions file.
+
+- **Classification file**: a tab-separated file where transcripts are rows and QC attributes computed by SQANTI3 are columns. Isoforms are identified by their ID in the input long-read GTF file. For a full glossary of columns and their meaning, [see below](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC#classifcols).
+
+- **Juctions file**: a tab-separated file containing each junction for every PB isoform as rows. Rows are identified by the isoform ID and the junction number (shown in order, i.e. the 1st, 2nd, 3rd... ith junction), which are included in the two first columns. Take into account that the same junction may appear multiple times if they are shared by multiple PB isoforms, for instance, when several FSM and ISM transcripts associated to the same reference isoform are found. For a full glossary of columns and their meaning, [see below](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC#glossary-of-junction-file-columns-junctionstxt)
 
 
 <a name="transcriptome"/>
@@ -116,9 +121,9 @@ The output `_classification.txt` has the following fields:
 
 <a name="junctioncols"/>
 
-## Glossary of junction file columns (`junctions.txt`)
+## Glossary of junctions file columns (`junctions.txt`)
 
-THe `.junctions.txt` file shows every junction for every PB isoform. NOTE because of this the *same* junction might appear multiple times if they are shared by multiple PB isoforms. 
+The `_junctions.txt` file contains the following columns:
 
 1. `isoform`: Isoform ID.
 2. `junction_number`: The i-th junction of the isoform.
