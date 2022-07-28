@@ -75,6 +75,53 @@ Users who are proficient in R are welcome to modify the R script to add new figu
 
 ### Supplementary output
 
+- **Parameter file** (`_params.txt`): plain text file including the full paths of all files supplied to SQANTI3, as well as any additional parameters included in the call to `sqanti3_qc.py`. Here is an example the fields included in the parameter file for a full SQ3 QC run starting from raw short-read data.
+
+```
+Version 5.0
+Input   /path/to/transcriptome/long-read_transcripts.gtf
+Annotation      /path/to/reference_annotation/reference.gtf
+Genome  /path/to/reference_genome/genome.fasta
+MinRefLength    200
+ForceIdIgnore   False
+Aligner minimap2
+FLCount /path/to/FL_counts/transcripts.collapsed.abundance.txt
+Expression      NA
+Junction        /path/to/mapping_results/STAR_mapping
+CAGEPeak        /path/to/CAGE_file/CAGE_peaks.bed
+PolyAMotif      /path/to/polyA_file/polyA_motif-list.txt
+PolyAPeak       /path/to/polyA_files/polyA_peaks.bed
+IsFusion        False
+PhyloP  NA
+SkipORF False
+ORFInput        NA
+FASTAused       False
+Expression      NA
+GMAPindex       NA
+OutputPrefix    SQANTI3
+OutputDirectory /path/to/SQANTI3_output/
+Coverage        /path/to/mapping_results/STAR_mapping
+CanonicalSites  ATAC,GCAG,GTAG
+PostTTSWindow   20
+GeneName        False
+ReportType      both
+RunIsoAnnotLite False
+isoAnnotGFF3    NA
+ShortReads      /path/to/raw_data/SR.fofn
+ShortReadsBAMs  /path/to/raw_data/SR_bams.fofn
+
+```
+- **Kallisto output folder**
+
+- **STAR folders**:
+
+  - **STAR_index**
+  - **STAR_mapping**
+
+- **RT-switching (RTS) folder**
+
+- **GMST folder**
+
 
 <a name="classifcols"/>
 
