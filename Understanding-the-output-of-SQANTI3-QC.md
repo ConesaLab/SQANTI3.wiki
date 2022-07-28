@@ -16,8 +16,6 @@
 
 __________________________________
 
-### ⚠️Warning: this page is currently under construction. Thank you for your patience!⚠️
-
 <a name="output"/>
 
 ## SQANTI3 QC output
