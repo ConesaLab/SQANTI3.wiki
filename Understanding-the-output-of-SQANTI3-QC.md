@@ -55,7 +55,7 @@ SQANTI3 characterizes the input transcriptome by computing a series of attribute
 
 #### Note on indel correction and GTF/FASTA output files
 
-SQ3 currently accepts both GTF (default) and FASTA transcriptome files as input. If a **FASTA input file** is supplied, sequences are mapped to the genome to generate the `_corrected.gtf` file. Using this GTF and the reference genome, SQ3 performs indel correction and generates the `_corrected.fasta` file. Alternatively, if users supply a **GTF input file**, SQ3 will NOT perform indel correction, just extract transcript sequences using the reference genome and the transcriptome GTF file, which will be equivalent to the `_corrected.gtf` file.
+SQ3 currently accepts both GTF (default) and FASTA transcriptome files as input. If a **FASTA input file** is supplied, sequences are mapped to the genome to generate the `_corrected.gtf` file. Using this GTF and the reference genome, SQ3 performs **indel correction** and generates the `_corrected.fasta` file. Please note that this type of reference-based correction **will remove SNPs**, therefore, users who are interested in this kind of information should refrain from using a FASTA file as input. Alternatively, if users supply a **GTF input file**, SQ3 will NOT perform indel correction, just extract transcript sequences using the reference genome and the transcriptome GTF file, which will be equivalent to the `_corrected.gtf` file.
 
 
 <a name="report"/>
