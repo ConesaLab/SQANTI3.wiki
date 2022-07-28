@@ -234,7 +234,7 @@ Matching RNA-Seq data (i.e. obtained from the same samples as your long-read dat
 /path/to/replicate1.R1.fastq /path/to/replicate1.R2.fastq
 /path/to/replicate2.R1.fastq /path/to/replicate2.R2.fastq
 ```
-STAR and Kallisto will be run to automatically calculate splice-junction coverage, isoform expression and the `ratio_TSS` attribute, a metric that quantifies the differences of mean coverage 100bp upstream and downstream the reported TSS. 
+[STAR](https://github.com/alexdobin/STAR) and [kallisto](https://pachterlab.github.io/kallisto/) will be run to automatically calculate splice-junction coverage, isoform expression and the `ratio_TSS` attribute, a metric that quantifies the differences of mean coverage 100bp upstream and downstream the reported TSS. 
 
 Please note that, if you are going to use the `--short_reads` option, you should provide enough memory and computational resources for mapping and quantifying.
 
