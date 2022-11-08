@@ -322,9 +322,9 @@ optional arguments:
   -j, --threshold THRESHOLD
                         Machine Learning probability threshold to classify transcripts as positive isoforms.
 
-  -f, --force_fsm_in FORCE_FSM_IN
-                        If activated, forces retaining only multi-exon transcripts, all mono-exon isoforms will be
-                        automatically removed.
+  -f FORCE_FSM_IN, --force_fsm_in FORCE_FSM_IN
+                        When TRUE, forces retaining FMS transcripts regardless of ML filter result (FSM are 
+                        threfore automatically classified as isoforms). Default: FALSE.
 
   --intermediate_files INTERMEDIATE_FILES
                         If activated, outputs ML filter intermediate files.
