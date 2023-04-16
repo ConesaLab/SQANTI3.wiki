@@ -72,7 +72,7 @@ python sqanti3_qc.py [-h] [-v] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] [
                      [-t CPUS] [-n CHUNKS] [-o OUTPUT] [-d DIR] [-c COVERAGE]
                      [-s SITES] [-w WINDOW] [--genename] [-fl FL_COUNT] [--saturation]
                      [--report {html,pdf,both,skip}] [--isoAnnotLite] [--gff3 GFF3] 
-                     [--short_reads SHORT_READS] [--SR_bam SR_BAM]
+                     [--short_reads SHORT_READS] [--SR_bam SR_BAM] [--isoform_hits]
                      isoforms annotation genome
 
 ```
@@ -145,6 +145,7 @@ optional arguments:
                         expression or coverage files are not provided, Kallisto (just for pair-end data) and STAR,
                         respectively, will be run to calculate them.
   --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped against the genome
+  --isoform_hits        Create a file with all FSM/ISM reference hits for each isoform
 
 
 ```
