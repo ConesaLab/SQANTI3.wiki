@@ -277,7 +277,7 @@ python sqanti3_filter.py ML path/to/classification.txt
 A brief **tutorial** on how to run the SQANTI3 ML filter for an example dataset can 
 be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQANTI3-on-an-example-dataset).
 
-These are the parameters and arguments accpeted by `sqanti3_filter.py ML`:
+These are the parameters and arguments accepted by `sqanti3_filter.py ML`:
 
 ```
 usage sqanti3_filter.py ML [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] 
