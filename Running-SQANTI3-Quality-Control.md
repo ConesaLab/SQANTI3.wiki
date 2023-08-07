@@ -171,7 +171,10 @@ This are the minimal files that you will need to run SQANTI3 QC:
     - The transcriptome annotation GTF must match the provided reference genome. 
     - The chromosome/scaffolds names must be same in the reference annotation and the reference genome.
 
-**WARNING:** before running SQANTI3, it is strongly recommended to collapse redundant transcript sequences using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki). To learn more about this, we suggest taking a look at our [recommended long read processing workflow](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3#workflow).
+**WARNINGS:** 
+- Before running SQANTI3, it is strongly recommended to **collapse redundant transcript sequences** using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki). To learn more about this, we suggest taking a look at our [recommended long read processing workflow](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3#workflow).
+
+- Note that, by default, SQANTI3 expects PacBio-formatted IDs (i.e. PB.XX.XX). Users whose data was not processed using IsoSeq3 should add the `--force_id_ignore` flag to override this behavior.
 
 
 <a name="optional"/>
