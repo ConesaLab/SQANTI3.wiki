@@ -166,3 +166,6 @@ Now you are all set up! No further installation of SQANTI3 is required, and the 
 See detailed instructions to run [SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) 
 and the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) in the dedicated wiki pages.
 
+## 4.1. cDNA_Cupcake installation troubleshooting
+
+If you get a Cython compiler error during `python setup.py build`, use the solution in issue [#208](https://github.com/ConesaLab/SQANTI3/issues/208#issuecomment-1649620300) to proceed with the installation.
