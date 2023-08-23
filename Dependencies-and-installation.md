@@ -9,7 +9,7 @@
     * <a href="#install2">Creating the conda environment</a>
     * <a href="#install3">Installing gtfToGenePred</a>
     * <a href="#install4">Installing cDNA_cupcake</a>
-      * <a href="#install4.1">Troubleshooting cDNA_cupcake Installation</a>
+      * <a href="#install4.1">cDNA_cupcake installation troubleshooting</a>
 
   
 ____________________________________________________
