@@ -178,7 +178,6 @@ Some users have encountered the following **Cython compiler error** during `pyth
 ```
 Error compiling Cython file:
 ------------------------------------------------------------
-...
                 exon_tree.insert_interval(Interval(e_start+offset, i+offset, index))
                 index += 1
                 tag = False
