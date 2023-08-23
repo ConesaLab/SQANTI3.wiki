@@ -9,6 +9,8 @@
     * <a href="#install2">Creating the conda environment</a>
     * <a href="#install3">Installing gtfToGenePred</a>
     * <a href="#install4">Installing cDNA_cupcake</a>
+      * <a href="#install4.1">Troubleshooting cDNA_cupcake Installation</a>
+
   
 ____________________________________________________
 
@@ -166,7 +168,10 @@ Now you are all set up! No further installation of SQANTI3 is required, and the 
 See detailed instructions to run [SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) 
 and the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) in the dedicated wiki pages.
 
-#### 4.1. cDNA_Cupcake installation troubleshooting
+
+<a name="install4.1"/>
+
+### 4.1. cDNA_Cupcake installation troubleshooting
 
 Some users have encountered the following **Cython compiler error** during `python setup.py build`:
 
