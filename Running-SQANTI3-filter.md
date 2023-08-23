@@ -334,8 +334,8 @@ optional arguments:
                         classification.txt file that are to be excluded during random forest training (optional).
 
   -z, --max_class_size MAX_CLASS_SIZE
-                        Maximum number of isoforms to include in True Positive and True Negative sets. TP and TN
-                        sets will be downsized to this value if they are larger.
+                        Maximum number of isoforms to include in True Positive and True Negative sets (default: 3000). 
+                        TP and TN sets will be downsized to this value if they are larger.
 
   -i, --intrapriming INTRAPRIMING
                         Adenine percentage at genomic 3' end to flag an isoform as intra-priming (default: 60)
