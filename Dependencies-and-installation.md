@@ -166,6 +166,21 @@ Now you are all set up! No further installation of SQANTI3 is required, and the 
 See detailed instructions to run [SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) 
 and the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) in the dedicated wiki pages.
 
-## 4.1. cDNA_Cupcake installation troubleshooting
+#### 4.1. cDNA_Cupcake installation troubleshooting
 
-If you get a Cython compiler error during `python setup.py build`, use the solution in issue [#208](https://github.com/ConesaLab/SQANTI3/issues/208#issuecomment-1649620300) to proceed with the installation.
+Some users have encountered the following **Cython compiler error** during `python setup.py build`:
+
+```
+Error compiling Cython file:
+------------------------------------------------------------
+...
+                exon_tree.insert_interval(Interval(e_start+offset, i+offset, index))
+                index += 1
+                tag = False
+            elif baseC[i] > 0 and (altC_pos[i] > threshSplit or altC_neg[i+1] < -threshSplit): # alt. junction found!
+                # end the current exon at i and start a new one at i + 1
+                print "alt. junction found at", i
+                      ^
+```
+
+If this happens, you should use the solution in issue [#208](https://github.com/ConesaLab/SQANTI3/issues/208#issuecomment-1649620300) to proceed with the installation.
