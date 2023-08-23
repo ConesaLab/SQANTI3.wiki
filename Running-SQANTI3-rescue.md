@@ -174,8 +174,6 @@ Additionally, the following **parameters** can be set to modify the behavior of 
 
 - **Output directory and outfile prefix**: the output directory can be set via the `-d` flag (default: current directory). Output files will be named using the prefix provided using the `-o` argument (default: SQANTI3).
 
-- **Skip report creation**: when the `--skip_report` is supplied, no summary rescue report will be generated.
-
 
 <a name="rules"/>
 
@@ -191,7 +189,7 @@ All in all, these are the arguments accepted by `sqanti3_rescue.py rules`:
 usage: sqanti3_rescue.py rules [-h] [--isoforms ISOFORMS] [--gtf GTF] [-g REFGTF] 
                                [-f REFGENOME] [-k REFCLASSIF]
                                [-e {all,fsm,none}] [-o OUTPUT] [-d DIR] 
-                               [--skip_report] [-v] [-j JSON]
+                               [-v] [-j JSON]
                                sqanti_filter_classif
 
 Rescue for rules-filtered transcriptomes.
@@ -221,7 +219,6 @@ optional arguments:
                         Prefix for output files.
   -d DIR, --dir DIR     Directory for output files. Default: Directory where 
                         the script was run.
-  --skip_report         Skip creation of a report about the filtering
   -v, --version         Display program version number.
   -j JSON, --json JSON  Full path to the JSON file including the rules used when 
                         running the SQANTI3 rules filter.
@@ -244,7 +241,7 @@ All in all, these are the arguments accepted by `sqanti3_rescue.py ml`:
 usage: sqanti3_rescue.py ml [-h] [--isoforms ISOFORMS] [--gtf GTF] [-g REFGTF] 
                             [-f REFGENOME] [-k REFCLASSIF]
                             [-e {all,fsm,none}] [-o OUTPUT] [-d DIR] 
-                            [--skip_report] [-v] [-r RANDOMFOREST] [-j THRESHOLD]
+                            [-v] [-r RANDOMFOREST] [-j THRESHOLD]
                             sqanti_filter_classif
 
 Rescue for ML-filtered transcriptomes.
@@ -274,7 +271,6 @@ optional arguments:
                         Prefix for output files.
   -d DIR, --dir DIR     Directory for output files. Default: Directory where 
                         the script was run.
-  --skip_report         Skip creation of a report about the filtering
   -v, --version         Display program version number.
   -r RANDOMFOREST, --randomforest RANDOMFOREST
                         Full path to the randomforest.RData object obtained when 
