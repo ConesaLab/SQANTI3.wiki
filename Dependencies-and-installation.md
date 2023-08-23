@@ -171,7 +171,7 @@ and the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANT
 
 <a name="install4.1"/>
 
-### 4.1. cDNA_Cupcake installation troubleshooting
+**4.1. cDNA_Cupcake installation troubleshooting**
 
 Some users have encountered the following **Cython compiler error** during `python setup.py build`:
 
