@@ -321,6 +321,7 @@ optional arguments:
 
   -j, --threshold THRESHOLD
                         Machine Learning probability threshold to classify transcripts as positive isoforms.
+                        Default: 0.7.
 
   -f FORCE_FSM_IN, --force_fsm_in FORCE_FSM_IN
                         When TRUE, forces retaining FMS transcripts regardless of ML filter result (FSM are 
