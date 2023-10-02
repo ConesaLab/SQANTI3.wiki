@@ -10,6 +10,8 @@
 
 * <a href="#stats">Appendix II: IsoAnnotLite statistics</a>
 
+* <a href="#gff3">Appendix III: tappAS GFF3 file format</a>
+
 
 ***
 
@@ -152,3 +154,65 @@ Statistics are divided into three main sections:
 
 At the end of the statistics file, a summary line is shown including the percentage (%) of features have been transferred in total. However, keep in mind that this count is only exact when no novel transcripts are annotated: otherwise, since a novel transcript can receive annotations from multiple reference transcripts (all of which are counted, even if they are collapsed afterwards to remove redundancies), annotated features can be counted several times. Therefore, the result will correspond to the total number of features that have been annotated against the total number of feature transfer "events" that have been tried by IsoAnnotLite.
 
+<a name="gff3"/>
+
+## Appendix III: tappAS GFF3 file format
+
+The tappAS functional annotation GFF3 file follows the basic [Generic Feature Format 3 (GFF3)](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gff3.md). However, it has been slightly modified to suit the application: the “score” and “phase” columns are not used and some of the attributes may not fully abide by the formal specifications. The file consists of a set of annotation features for each transcript. 
+
+The file is divided into blocks, each corresponding to a transcript. Within each block, the set of features is divided into sections as follows:
+
+- Transcript 1
+  - Transcript Level Feature Annotations – basic transcript information, UTR motifs, microRNAs, etc.
+  - Genomic Level Feature Annotations – exons, splice junctions, etc.
+  - Protein Level Feature Annotations – gene ontology features, domains, phosphorylation sites, etc.
+- Transcript 2
+  - ...
+- Transcript 3
+  - …
+
+The annotation features must be named as expected by tappAS:
+
+Source | Feature | Description
+-- | -- | --
+tappAS | transcript | Start of transcript features
+tappAS | gene | Gene information
+tappAS | CDS | CDS information
+tappAS | genomic | Start of genomic features
+tappAS | exon | Exon
+tappAS | splice_junction | Splice junction
+tappAS | protein | Start of protein features
+
+In addition, the remaining attributes must be named as follows:
+
+Attribute | Description
+-- | --
+ID | Feature ID
+Name | Feature name
+Desc | Feature description
+Chr | Feature chromosome
+
+For reference, here is a snippet of a tappAS-formatted GFF3 file (header should **NOT** be included):
+
+SeqName | Source | Feature | Start | End | Score | Strand | Phase | Attributes
+-- | -- | -- | -- | -- | -- | -- | -- | --
+PB.3189.4 | tappAS | transcript | 1 | 1399 | . | + | . | ID=XM_006524897.1; primary_class=full_splice_match; PosType=T
+PB.3189.4 | tappAS | gene | 1 | 1399 | . | + | . | ID=Qpct; Name=Qpct; Desc=glutaminyl-peptide cyclotransferase (glutaminyl cyclase); PosType=T
+PB.3189.4 | tappAS | CDS | 10 | 951 | . | + | . | ID=XP_006524960.1; PosType=T
+PB.3189.4 | UTRsite | 3’UTRmotif | 1288 | 1295 | . | + | . | ID=U0023; Name=K-BOX; Desc=K-Box; PosType=T
+PB.3189.4 | UTRsite | PAS | 1380 | 1399 | . | + | . | ID=U0043; Name=PAS; Desc=Polyadenylation Signal; PosType=T
+PB.3189.4 | mirWalk | miRNA | 986 | 993 | . | + | . | ID=mmu-miR-495-5p; Name=mmu-miR-495-5p; Desc=UTR3; PosType=T
+PB.3189.4 | tappAS | genomic | 1 | 1 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | exon | 79052257 | 79052388 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | exon | 79070673 | 79070951 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | exon | 79077482 | 79077658 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | exon | 79079467 | 79079566 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | exon | 79081747 | 79081863 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | exon | 79089623 | 79090216 | . | + | . | Chr=chr17; PosType=G
+PB.3189.4 | tappAS | splice_junction | 79052388 | 79070673 | . | + | . | ID=known_canonical; Chr=chr17; PosType=G
+PB.3189.4 | tappAS | splice_junction | 79070951 | 79077482 | . | + | . | ID=known_canonical; Chr=chr17; PosType=G
+PB.3189.4 | tappAS | splice_junction | 79077658 | 79079467 | . | + | . | ID=known_canonical; Chr=chr1; PosType=G
+… | … | … | … | … | … | … | … | …
+PB.3189.4 | tappAS | protein | 1 | 313 | . | + | . | ID=NP_001303658.1; PosType=P
+
+Note that generating an annotation file is not a trivial task and it’s not recommended unless you have a good programming background and knowledge of annotation features. IsoAnnotLite has been specifically developed to assist with the file formatting and functional feature transference task.
