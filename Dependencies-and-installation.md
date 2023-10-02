@@ -90,22 +90,25 @@ If you have not installed Anaconda, the generic installer for Linux OS can be fo
 
 ### 1. Downloading SQANTI3
 
-Next, download the [latest stable SQANTI3 release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.1.2). 
-As of July 20th 2023, the **current version is v5.1.2**.
+Next, download the [latest stable SQANTI3 release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2). 
+As of October 2nd 2023, the **current version is v5.2**.
 
 For general users, we recommend downloading the SQANTI3 repository as follows:
 
 ```
-wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.1.2.tar.gz
-tar -xvf v5.1.2.tar.gz
+wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.tar.gz
+tar -xvf v5.2.tar.gz
 ```
 
-Alternatively, if you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
+If you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
 This option will set up a git repository within your SQANTI folder and is **NOT** recommended for general users.
+Contributers outside the main development team are welcome submit a **pull-request** after performing the changes in their forked repositories.
 
 ```
  git clone https://github.com/ConesaLab/SQANTI3.git
 ```
+
+If you are interested in a previous version of SQANTI3, see the [version history](https://github.com/ConesaLab/SQANTI3/wiki/Version-history) in our wiki site, which contains a detailed account of all changes introduced for versions >=5.0.
 
 <a name="install2"/>
 
@@ -131,6 +134,11 @@ Once you have activated the virtual environment, you should see your prompt chan
 ```
 (SQANTI3.env)$
 ```
+
+**Environment management after SQANTI3 updates**
+
+If you had already installed SQANTI3 and have updated to a new version, creating a fresh environment may be required in **major and minor releases** (i.e. version bumps from 5.**1**.x to 5.**2**.x), but not in the case of **patches** (i.e. version bumps from 5.**1**.x to 5.**1**.y).
+However, if you experience errors running SQANTI3 after downloading a new version, we advise creating the conda environment again to discard dependency version issues.
 
 <a name="install3"/>
 
