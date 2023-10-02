@@ -270,7 +270,7 @@ run using the `sqanti3_filter.py` script by providing the `ML` argument followed
 the path to the SQANTI `*_classification.txt` file (output by `sqanti3_qc.py`):
 
 ```
-python sqanti3_filter.py ML path/to/classification.txt 
+python sqanti3_filter.py ml path/to/classification.txt 
 
 ```
 
@@ -280,70 +280,54 @@ be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQAN
 These are the parameters and arguments accepted by `sqanti3_filter.py ML`:
 
 ```
-usage sqanti3_filter.py ML [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] 
-                  [-o OUTPUT] [-d DIR] [-v] [--skip_report] 
-                  [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN]
-                  [--intermediate_files INTERMEDIATE_FILES] [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE]
-                  [-i INTRAPRIMING] [-e] 
-                  sqanti_class
+usage: sqanti3_filter.py ml [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] 
+                            [--gtf GTF] [--sam SAM] [--faa FAA] [-o OUTPUT] [-d DIR] 
+                            [-e] [-v] [--skip_report] [-t PERCENT_TRAINING] [-p TP]
+                            [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN] 
+                            [--intermediate_files INTERMEDIATE_FILES] [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE] [-i INTRAPRIMING]
+                            sqanti_class
+
+ML filter selected
 
 positional arguments:
   sqanti_class          SQANTI3 QC classification file.
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
-
   --isoAnnotGFF3 ISOANNOTGFF3
                         isoAnnotLite GFF3 file to be filtered
   --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
   --gtf GTF             GTF file to be filtered
   --sam SAM             SAM alignment of the input fasta/fastq
   --faa FAA             ORF prediction faa file to be filtered by SQANTI3
-
-  -o, --output OUTPUT
+  -o OUTPUT, --output OUTPUT
                         Prefix for output files.
-  -d, --dir DIR     Directory for output files. Default: Directory where the script was run.
-
-  -v, --version         Display program version number.
-
-  --skip_report SKIP_REPORT
-                        When supplied, the filter will not generate a report.
-
-  -t, --percent_training PERCENT_TRAINING
-                        Proportion of the data that goes to training (parameter p of the function
-                        createDataPartition). Default: 0.8
-
-  -p, --TP TP        Path to file containing the list of the TP transcripts, one ID by line, no header
-                        (optional). If not supplied, it will be generated from input data.
-
-  -n, --TN TN        Path to file containing the list of the TN transcripts, one ID by line, no header
-                        (optional). If not supplied, it will be generated from input data.
-
-  -j, --threshold THRESHOLD
-                        Machine Learning probability threshold to classify transcripts as positive isoforms.
-                        Default: 0.7.
-
-  -f FORCE_FSM_IN, --force_fsm_in FORCE_FSM_IN
-                        When TRUE, forces retaining FMS transcripts regardless of ML filter result (FSM are 
-                        threfore automatically classified as isoforms). Default: FALSE.
-
-  --intermediate_files INTERMEDIATE_FILES
-                        If activated, outputs ML filter intermediate files.
-
-  -r, --remove_columns REMOVE_COLUMNS
-                        Path to single-column file (no header) containing the names of the columns in SQ3's
-                        classification.txt file that are to be excluded during random forest training (optional).
-
-  -z, --max_class_size MAX_CLASS_SIZE
-                        Maximum number of isoforms to include in True Positive and True Negative sets (default: 3000). 
-                        TP and TN sets will be downsized to this value if they are larger.
-
-  -i, --intrapriming INTRAPRIMING
-                        Adenine percentage at genomic 3' end to flag an isoform as intra-priming (default: 60)
-
+  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
   -e, --filter_mono_exonic
-                        Filter out all mono-exonic transcripts (default: OFF)
- 
+                        When TRUE, all mono-exonic transcripts are automatically filtered (default: False)
+  -v, --version         Display program version number.
+  --skip_report         Skip creation of a report about the filtering
+  -t PERCENT_TRAINING, --percent_training PERCENT_TRAINING
+                        Proportion of the data that goes to training (parameter p of the function createDataPartition). Default: 0.8
+  -p TP, --TP TP        Path to file containing the list of the TP transcripts, one ID by line, no header (optional). If not supplied, it 
+                        will be generated from input data.
+  -n TN, --TN TN        Path to file containing the list of the TN transcripts, one ID by line, no header (optional). If not supplied, it 
+                        will be generated from input data.
+  -j THRESHOLD, --threshold THRESHOLD
+                        Machine Learning probability threshold to classify transcripts as positive isoforms. Default: 0.7.
+  -f FORCE_FSM_IN, --force_fsm_in FORCE_FSM_IN
+                        When TRUE, forces retaining FMS transcripts regardless of ML filter result (FSM are threfore automatically classified 
+                        as isoforms). Default: FALSE.
+  --intermediate_files INTERMEDIATE_FILES
+                        When TRUE, outputs ML filter intermediate files. Default: FALSE.
+  -r REMOVE_COLUMNS, --remove_columns REMOVE_COLUMNS
+                        Path to single-column file (no header) containing the names of the columns in SQ3's classification.txt file that are 
+                        to be excluded during random forest training (optional).
+  -z MAX_CLASS_SIZE, --max_class_size MAX_CLASS_SIZE
+                        Maximum number of isoforms to include in True Positive and True Negative sets (default: 3000). TP and TN sets will be 
+                        downsized to this value if they are larger.
+  -i INTRAPRIMING, --intrapriming INTRAPRIMING
+                        Adenine percentage at genomic 3' end to flag an isoform as intra-priming (default: 60)
 ```
 
 We next provide a detailed description of each of the ML filter parameters in order
@@ -373,9 +357,9 @@ If not provided, the SQANTI ML filter will use the following as
 - **TP:** all **Reference Match (RM)** isoforms in the transcriptome (multi-exon only). 
 RM are an FSM subcategory in which the TSS and TTS of the isoform are within +/-50bp
 of the TSS/TTS of the reference associated transcript (see category description page
-for details). If there are less than 40 RM isoforms, all FSMs will be taken as TP.
+for details). If there are less than 250 RM isoforms, all FSMs will be taken as TP.
 - **TN:** all **Novel Not in Catalog (NNC)** isoforms that have at least one non-canonical
-junction (multi-exo only). If there are less than 40 isoforms in this group (normally
+junction (multi-exo only). If there are less than 250 isoforms in this group (normally
 because there are not enough non-canonical junctions in the transcriptome), all NNC 
 isoforms will be taken as TN.
 
@@ -461,9 +445,15 @@ from the classification table prior to running the SQANTI ML filter:
 - Structural information about the reference or the transcript (`ref_length`,
 `ref_exons`, `ORF_length`, `CDS_length`, `CDS_start`, `CDS_end`, `CDS_genomic_start`,
 `CDS_genomic_end`).
-- Redundant junction information (`all_canonical`).
 - Sequence information (`seq_A_downstream_TTS`, `ORF_seq`).
 - SQANTI category (`structural_category`, `subcategory`).
+
+Moreover, the following columns are excluded when TP and TN sets are built by
+the ML filter, instead of supplied by the user:
+- Redundant junction information (`all_canonical`) to prevent overfitting due to NNC non-canonical
+or NNC transcripts being used as TN set.
+- Redundant distance to TSS/TTS information (all `dist_*` columns in the classification
+file) to prevent bias towards reference-similar isoforms when RM are used as TP set.
 
 
 <a name="colrem"/>
