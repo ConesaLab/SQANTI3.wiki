@@ -63,6 +63,8 @@ To achieve this during **automatic rescue**, all reference transcripts that were
 
 The previous analytic decision is justified because, in practice, any case where all FSMs with the same `associated_transcript` are removed can be interpreted as follows: **1)** the TSS and/or TTS of the long read-defined transcript is different from that of the matching  reference transcript, however, it could not be validated by SQ3 QC-supplied orthogonal data; and **2)** the junctions are identical to those found in the reference, which can be interpreted as evidence that this isoform is real. As a result, SQ3 will not rescue any of the discarded FSMs, but the `associated_transcript` from the reference.
 
+By default, SQANTI3 Rescue runs under `--mode automatic`. As a result, this is the only rescue step that SQANTI3 Rescue performs. The complete algorithm can be run by the `--mode full` argument.
+
 <img src = "https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/SQ3_rescue_01-automatic.png" width = 650 height = 650>
 
 #### 1.b Selection of rescue candidate and target transcripts
@@ -167,6 +169,9 @@ Regardless of the rescue mode that is selected, SQ3 has the following **common a
 
 Additionally, the following **parameters** can be set to modify the behavior of the rescue algorithm:
 
+- **Rescue mode**: the `--mode` argument can be used to extend the rescue algorithm to non-FSM artifacts by
+supplying `--mode full`. By default (`--mode automatic`), only the automatic rescue step is performed, enabling the rescue of high-confidence
+reference isoforms.
 - **Define rescue for mono-exon transcripts**: the `-e` flag can be used to determine whether (and how) to perform the rescue on mono-exonic transcripts. The following options can be supplied:
   - `all` (default): all mono-exon transcripts classified as artifacts will be considered as rescue candidates, regardless of the category that they are classified into.
   - `fsm`: mono-exonic transcripts will only be considered for the rescue if they belong to the full-splice match (FSM) category. In this case, mono-exons will be rescued via the [automatic rescue](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#1-automatic-rescue) strategy.
@@ -188,7 +193,9 @@ All in all, these are the arguments accepted by `sqanti3_rescue.py rules`:
 ```
 usage: sqanti3_rescue.py rules [-h] [--isoforms ISOFORMS] [--gtf GTF] [-g REFGTF] 
                                [-f REFGENOME] [-k REFCLASSIF]
-                               [-e {all,fsm,none}] [-o OUTPUT] [-d DIR] 
+                               [-e {all,fsm,none}] 
+                               [--mode {automatic,full}] 
+                               [-o OUTPUT] [-d DIR] 
                                [-v] [-j JSON]
                                sqanti_filter_classif
 
@@ -240,7 +247,9 @@ All in all, these are the arguments accepted by `sqanti3_rescue.py ml`:
 ```
 usage: sqanti3_rescue.py ml [-h] [--isoforms ISOFORMS] [--gtf GTF] [-g REFGTF] 
                             [-f REFGENOME] [-k REFCLASSIF]
-                            [-e {all,fsm,none}] [-o OUTPUT] [-d DIR] 
+                            [-e {all,fsm,none}] 
+                            [--mode {automatic,full}]
+                            [-o OUTPUT] [-d DIR] 
                             [-v] [-r RANDOMFOREST] [-j THRESHOLD]
                             sqanti_filter_classif
 
@@ -250,34 +259,34 @@ positional arguments:
   sqanti_filter_classif
                         SQANTI filter (ML or rules) output classification file.
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
   --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), 
                         i.e. the full long read transcriptome.
   --gtf GTF             GTF file output by SQANTI3 filter (*.filtered.gtf).
   -g REFGTF, --refGTF REFGTF
-                        Full path to reference transcriptome GTF used when 
-                        running SQANTI3 QC.
+                        Full path to reference transcriptome GTF used when running SQANTI3 QC.
   -f REFGENOME, --refGenome REFGENOME
-                        Full path to reference genome FASTA used when 
-                        running SQANTI3 QC.
+                        Full path to reference genome FASTA used when running SQANTI3 QC.
   -k REFCLASSIF, --refClassif REFCLASSIF
-                        Full path to the classification file obtained when 
-                        running SQANTI3 QC on the reference transcriptome.
+                        Full path to the classification file obtained when running 
+                        SQANTI3 QC on the reference transcriptome.
   -e {all,fsm,none}, --rescue_mono_exonic {all,fsm,none}
-                        Whether or not to include mono-exonic artifacts in 
-                        the rescue. Options include: none, fsm and all (default).
+                        Whether or not to include mono-exonic artifacts in the rescue. 
+                        Options include: none, fsm and all (default).
+  --mode {automatic,full}
+                        If 'automatic' (default), only automatic rescue of FSM artifacts will 
+                        be performed. If 'full', rescue will include mapping of ISM, NNC and NIC 
+                        artifacts to find potential replacement isoforms.
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where 
-                        the script was run.
+  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
   -v, --version         Display program version number.
   -r RANDOMFOREST, --randomforest RANDOMFOREST
-                        Full path to the randomforest.RData object obtained when 
-                        running the SQANTI3 ML filter.
+                        Full path to the randomforest.RData object obtained when running the SQANTI3 ML filter.
   -j THRESHOLD, --threshold THRESHOLD
-                        Default: 0.7. Machine learning probability threshold to 
-                        filter elegible rescue targets (mapping hits).
+                        Default: 0.7. Machine learning probability threshold to filter elegible 
+                        rescue targets (mapping hits).
 
 ```
 
@@ -294,19 +303,19 @@ Other additional output files that are generated in the rescue process will be e
 
 ### Common rescue output files
 
-- **Automatic rescue result:** a single-column file named `prefix_automatic_rescued_list.tsv` containing the IDs of reference transcripts that were selected during automatic rescue.
+- **Automatic rescue result** (both `--mode` options): a single-column file named `prefix_automatic_rescued_list.tsv` containing the IDs of reference transcripts that were selected during automatic rescue.
 
-- **Rescue candidate files**. Briefly, [rescue candidates](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#2-selection-of-rescue-candidate-and-target-transcripts) are a group artifact transcripts from the ISM, NIC and NNC categories (which did not undergo automatic rescue) for which a reference transcript match needs to be found. Two rescue candidate files are generated:
+- **Rescue candidate files** (for `--mode full`): Briefly, [rescue candidates](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#2-selection-of-rescue-candidate-and-target-transcripts) are a group artifact transcripts from the ISM, NIC and NNC categories (which did not undergo automatic rescue) for which a reference transcript match needs to be found. Two rescue candidate files are generated:
 
   - A rescue candidate ID list, named `prefix_rescue_candidates.tsv`.
   - A rescue candidate FASTA file named `prefix_rescue_candidates.fasta` containing the sequences of rescue candidates for mapping.
 
-- **Rescue target files**. As explained above, [rescue targets](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#2-selection-of-rescue-candidate-and-target-transcripts) are those reference and long read-defined transcripts for which there is a same-gene rescue candidate counterpart. During the rescue, [candidates are mapped to targets](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#3-mapping-of-candidates-to-targets) using minimap2. Similarly to rescue candidates, two rescue target files are generated:
+- **Rescue target files** (for `--mode full`). As explained above, [rescue targets](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#2-selection-of-rescue-candidate-and-target-transcripts) are those reference and long read-defined transcripts for which there is a same-gene rescue candidate counterpart. During the rescue, [candidates are mapped to targets](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#3-mapping-of-candidates-to-targets) using minimap2. Similarly to rescue candidates, two rescue target files are generated:
 
   - ID list: `prefix_rescue_targets.tsv`.
   - FASTA file: `prefix_rescue_targets.fasta`.
 
-- **Mapping results**: as a result of mapping with minimap2, two files are generated by SQ3 rescue:
+- **Mapping results** (for `--mode full`): as a result of mapping with minimap2, two files are generated by SQ3 rescue:
 
   - Minimap2 SAM file containing the mapping results, named `prefix_mapped_rescue.sam`.
   - A three-column table in which the mapping results are summarized, named `prefix_rescue_mapping_hits.tsv`. This table has the following format:
@@ -322,7 +331,15 @@ PB.1.3	256	ENST00000686495.1
 ```
 Here, the first column contains the rescue candidate ID, the second column includes the SAM flag indicating the type of alignment and the last column indicates the ID of the rescue target that the candidate was successfully mapped to.
 
-- **Rescue summary table**: the `prefix_rescue_table.tsv` file contains a table in which rescue outcome for all the target-candidate pairs included in the mapping hit table is detailed. 
+- **Rescue summary table**:
+
+For `mode --automatic` (default), the `prefix_rescue_table.tsv` file shows the artifacts considered for automatic rescue, and the reference transcript that they have been replaced with:
+
+  - Column 1 (`artifact`): artifact ID. Includes filtered FSM and ISM associated to the same references.
+  - Column 2 (`rescued_transcript`): reference ID for the re-introduced ref. transcript. All filtered FSM and ISM associated to the same reference will be considered as supporting the same rescue event.
+  - Column 3 (`structural_category`): indicates whether `artifacts` are FSM or ISM.
+
+For  `mode --full` the `prefix_rescue_table.tsv` file contains a table in which rescue outcome for all the target-candidate pairs included in the mapping hit table is detailed:
 
   - Column 1 (`rescue_candidate`): rescue candidate ID.
   - Column 2 (`sam_flag`): SAM flag indicating the type of alignment.
@@ -368,20 +385,20 @@ PB.1.4	0	PB.7707.5	0.754	novel_not_in_catalog	not_rescued	long_read_transcript	r
 
 ```
 
-- **Rescue inclusion list**: a single-column file containing the IDs of all rescued transcripts, named `prefix_rescue_inclusion-list.tsv`. In this list, both the IDs of rescued transcripts obtained via automatic rescue and via rescue-by-mapping are combined into a single inclusion list. This list is used to generate the final rescued transcriptome GTF, i.e. `prefix_rescued.gtf`.
+- **Rescue inclusion list** (`--mode full`): a single-column file containing the IDs of all rescued transcripts, named `prefix_rescue_inclusion-list.tsv`. In this list, both the IDs of rescued transcripts obtained via automatic rescue and via rescue-by-mapping are combined into a single inclusion list. This list is used to generate the final rescued transcriptome GTF, i.e. `prefix_rescued.gtf`.
 
 <a name="rules_out"/>
 
 ### Rules-specific output
 
-In addition to the common output files, the rules rescue will create a new folder within the designated output directory to save [rules filter output files](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter#rulesout), i.e. the results of running the rules filer on the reference transcriptome. This folder is named `reference_rules_filter` in all cases, while all files within it will have `reference_` as prefix. The `reference_RulesFilter_result_classification.txt` file will be used by SQANTI3 rescue to get the rules filter result for reference transcripts.
+In addition to the common output files, when running `--mode full`, the rules rescue will create a new folder within the designated output directory to save [rules filter output files](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter#rulesout), i.e. the results of running the rules filer on the reference transcriptome. This folder is named `reference_rules_filter` in all cases, while all files within it will have `reference_` as prefix. The `reference_RulesFilter_result_classification.txt` file will be used by SQANTI3 rescue to get the rules filter result for reference transcripts.
 
 
 <a name="ml_out"/>
 
 ### Machine learning-specific output
 
-In addition to the common output files listed above, the ML rescue will also output a table including the result obtained after running the pre-trained ML classifier on the reference transcriptome. This file, named `prefix_reference_isoform_predict.tsv`, will contain reference transcript IDs in the first column and random forest classifier-generated probability values on the second. This probability can be interpreted as the extent to which the transcript is supported by SQANTI3 QC orthogonal data (short-reads, CAGE/polyA peaks, etc.). An example of this output is represented below:
+In addition to the common output files listed above, when running `--mode full`, the ML rescue will also output a table including the result obtained after running the pre-trained ML classifier on the reference transcriptome. This file, named `prefix_reference_isoform_predict.tsv`, will contain reference transcript IDs in the first column and random forest classifier-generated probability values on the second. This probability can be interpreted as the extent to which the transcript is supported by SQANTI3 QC orthogonal data (short-reads, CAGE/polyA peaks, etc.). An example of this output is represented below:
 
 ```
 isoform	POS_MLprob
