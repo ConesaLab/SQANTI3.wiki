@@ -1,4 +1,34 @@
-### Patch to SQANTI3 v5.1.2 [LATEST]
+## SQANTI3 v5.2 [LATEST]
+
+#### Major changes:
+**QC**
+- Added read coverage threshold (>3 reads) for TSS ratio computation.
+- Added `--ratio_TSS_metric` argument for metric selection for TSS ratio computation.
+
+**ML filter**
+- Expanded report with performance metrics: resulting probability distribution, confusion matrix, test set statistics.
+- Minimum number of TP/TN isoforms to run ML filter is now 250.
+- Implemented automatic exclusion of dist_* cols when RM are TP
+- 'ML' arg to select ML filter mode is now **lowercase**, i.e. 'ml'.
+
+**Rescue**
+- Added `--mode` argument to rescue to allow selection of `automatic` or `full`, modes (default: `automatic`)
+
+#### Minor fixes/enhancements:
+- Added output directory creation and prefix checks in Rescue.
+- Updated filter report syntax to match ggplot2 and tidyverse updates (ggplot>=3.4.0 now required for report).
+- Update requirements to R>=4.3.0.
+- RColorConesa now installed via CRAN.
+- SQ3 version now correctly reported by all scripts.
+- Fixed bugs in filter during QC output file reading (fasta, etc.).
+- Minor bugs/typos.
+
+
+> [Download release](https://github.com/ConesaLab/SQANTI3/wiki/Dependencies-and-installation#1-downloading-sqanti3)
+
+_______
+
+### Patch to SQANTI3 v5.1.2
 
 **Changes:**
 * Speed improvements in **rescue** when finding best match IDs for rescue candidates.
