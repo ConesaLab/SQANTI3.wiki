@@ -1,4 +1,14 @@
-## SQANTI3 v5.2 [LATEST]
+# Introduction
+
+This page contains a detailed time-aware (DD/MM/YYYY) account of **SQANTI3 releases (>5.0)** and the new features and changes introduced in each of them.
+
+Please be aware that v5.0 represented a major release of the SQANTI3 software. Versions of SQANTI3 >= 5.0 do not have backward compatibility with previous releases and their output (v4.3 and earlier). Users that wish to apply any of the new functionalities in v5.0 to output files from older versions will herefore need to re-run SQANTI3 QC.
+
+See the dedicated site for [installation instructions](https://github.com/ConesaLab/SQANTI3/wiki/Dependencies-and-installation).
+
+| [See all SQANTI3 releases](https://github.com/ConesaLab/SQANTI3/tags)
+
+## SQANTI3 v5.2 [LATEST, 02/10/2023]
 
 #### Major changes:
 **QC**
@@ -28,7 +38,7 @@
 
 _______
 
-### Patch to SQANTI3 v5.1.2
+### Patch to SQANTI3 v5.1.2 (20/07/2023)
 
 **Changes:**
 * Speed improvements in **rescue** when finding best match IDs for rescue candidates.
@@ -39,7 +49,7 @@ _______
 
 > [Download release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.1.2)
 
-### Patch to SQANTI3 v5.1.1
+### Patch to SQANTI3 v5.1.1 (19/01/2023)
 
 **Changes:**
 * Adapt for pigeon compatibility.
@@ -50,7 +60,7 @@ _______
 > [Download release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.1.1)
 
 
-## SQANTI3 v5.1
+## SQANTI3 v5.1 (22/07/2022)
 
 #### Major changes:
 * Implemented new **rescue strategy** to recover transcriptome diversity lost after filtering (see details at the [SQ rescue wiki](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue)).
@@ -71,7 +81,7 @@ _______
 ___________
 
 
-## SQANTI3 v5.0
+## SQANTI3 v5.0 (01/06/2022)
 
 #### Major changes:
 * Implemented new **machine learning-based filter**.
