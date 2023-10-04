@@ -91,7 +91,7 @@ If you have not installed Anaconda, the generic installer for Linux OS can be fo
 ### 1. Downloading SQANTI3
 
 Next, download the [latest stable SQANTI3 release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2). 
-As of October 2nd 2023, the **current version is v5.2**.
+As of October 4th 2023, the **current version is v5.2**.
 
 For general users, we recommend downloading the SQANTI3 repository as follows:
 
