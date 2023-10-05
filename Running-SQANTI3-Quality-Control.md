@@ -29,6 +29,8 @@
     * <a href="#polyasite">PolyA site data</a>
         
 * <a href="#flcount">Supplying single or multi-sample full-length (FL) counts</a>
+
+* <a href="#tssratio">Selecting the metric used to aggregate TSS ratio across samples</a>
         
 * <a href="#gff3">IsoAnnotLite and SQANTI3: using an existing tappAS GFF3 annotation file</a>
 
@@ -64,90 +66,124 @@ Before running SQANTI3, you will need to:
 The SQANTI3 quality control script accepts the following arguments:
 
 ```
-python sqanti3_qc.py [-h] [-v] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] [--fasta]
-                     [--aligner_choice {minimap2,deSALT,gmap, uLTRA}] [--CAGE_peak CAGE_PEAK]
-                     [--polyA_motif_list POLYA_MOTIF_LIST] [--polyA_peak POLYA_PEAK]
-                     [--phyloP_bed PHYLOP_BED] [--skipORF] [--is_fusion] 
-                     [--orf_input ORF_INPUT] [-e EXPRESSION] [-x GMAP_INDEX]
-                     [-t CPUS] [-n CHUNKS] [-o OUTPUT] [-d DIR] [-c COVERAGE]
-                     [-s SITES] [-w WINDOW] [--genename] [-fl FL_COUNT] [--saturation]
-                     [--report {html,pdf,both,skip}] [--isoAnnotLite] [--gff3 GFF3] 
-                     [--short_reads SHORT_READS] [--SR_bam SR_BAM] [--isoform_hits]
+usage: sqanti3_qc.py [-h] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] 
+                     [--aligner_choice {minimap2,deSALT,gmap,uLTRA}] 
+                     [--CAGE_peak CAGE_PEAK] [--polyA_motif_list POLYA_MOTIF_LIST]
+                     [--polyA_peak POLYA_PEAK] [--phyloP_bed PHYLOP_BED] 
+                     [--skipORF] [--is_fusion] [--orf_input ORF_INPUT] 
+                     [--fasta] [-e EXPRESSION] [-x GMAP_INDEX] 
+                     [-t CPUS] [-n CHUNKS] [-o OUTPUT] [-d DIR]
+                     [-c COVERAGE] [-s SITES] [-w WINDOW] [--genename] 
+                     [-fl FL_COUNT] [-v] [--saturation] 
+                     [--report {html,pdf,both,skip}] 
+                     [--isoAnnotLite] [--gff3 GFF3]
+                     [--short_reads SHORT_READS] [--SR_bam SR_BAM] 
+                     [--isoform_hits] 
+                     [--ratio_TSS_metric {max,mean,median,3quartile}]
                      isoforms annotation genome
 
-```
-
-A full description of SQANTI3 QC arguments can be viewed in the **script help page**:
-
-```
-(SQANTI3.env)-bash-4.1$ python sqanti3_qc.py --help
+Structural and Quality Annotation of Novel Transcript Isoforms
 
 positional arguments:
+  isoforms              Isoforms (FASTA/FASTQ) or GTF format. It is recommended to 
+                        provide them in GTF format, but if it is needed to map the sequences 
+                        to the genome use a FASTA/FASTQ file with the
+                        --fasta option.
 
-  isoforms              Isoforms (FASTA/FASTQ) or GTF format. It is recommended to provide them in GTF format, but if it is
-                        needed to map the sequences to the genome use a FASTA/FASTQ file with the --fasta option.
   annotation            Reference annotation file (GTF format)
+
   genome                Reference genome (Fasta format)
 
-
-optional arguments:
-
+options:
   -h, --help            show this help message and exit
   --min_ref_len MIN_REF_LEN
                         Minimum reference transcript length (default: 200 bp)
-  --force_id_ignore     Allow the usage of transcript IDs non related with PacBio's nomenclature (PB.X.Y)
+
+  --force_id_ignore     Allow the usage of transcript IDs non related with 
+                        PacBio's nomenclature (PB.X.Y)
+
   --aligner_choice {minimap2,deSALT,gmap,uLTRA}
+
   --CAGE_peak CAGE_PEAK
-                        FANTOM5 CAGE Peak (BED format, optional)
+                        FANTOM5 Cage Peak (BED format, optional)
+
   --polyA_motif_list POLYA_MOTIF_LIST
                         Ranked list of polyA motifs (text, optional)
+
   --polyA_peak POLYA_PEAK
                         PolyA Peak (BED format, optional)
+
   --phyloP_bed PHYLOP_BED
                         PhyloP BED for conservation score (BED, optional)
+
   --skipORF             Skip ORF prediction (to save time)
+
   --is_fusion           Input are fusion isoforms, must supply GTF as input
+
   --orf_input ORF_INPUT
-                        Input fasta to run ORF on. By default, ORF is run on genome-corrected fasta - this overrides it. If
-                        input is fusion (--is_fusion), this must be provided for ORF prediction.
+                        Input fasta to run ORF on. By default, ORF is run on genome-corrected 
+                        fasta - this overrides it. If input is fusion (--is_fusion), this must be provided for ORF prediction.
+
   --fasta               Use when running SQANTI by using as input a FASTA/FASTQ with the sequences of isoforms
+
   -e EXPRESSION, --expression EXPRESSION
                         Expression matrix (supported: Kallisto tsv)
+
   -x GMAP_INDEX, --gmap_index GMAP_INDEX
-                        Path and prefix of the reference index created by gmap_build. Mandatory if using GMAP unless -g
-                        option is specified.
+                        Path and prefix of the reference index created by gmap_build. Mandatory 
+                        if using GMAP unless -g option is specified.
+
   -t CPUS, --cpus CPUS  Number of threads used during alignment by aligners. (default: 10)
+
   -n CHUNKS, --chunks CHUNKS
                         Number of chunks to split SQANTI3 analysis in for speed up (default: 1).
+
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
+
   -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+
   -c COVERAGE, --coverage COVERAGE
-                        Junction coverage files (provide a single file, comma-delmited filenames, or a file pattern, ex:
-                        "mydir/*.junctions").
+                        Junction coverage files (provide a single file, comma-delmited filenames, 
+                        or a file pattern, ex: "mydir/*.junctions").
+
   -s SITES, --sites SITES
-                        Set of splice sites to be considered as canonical (comma-separated list of splice sites). Default:
-                        GTAG,GCAG,ATAC.
+                        Set of splice sites to be considered as canonical (comma-separated list of splice 
+                        sites). Default: GTAG,GCAG,ATAC.
+
   -w WINDOW, --window WINDOW
                         Size of the window in the genomic DNA screened for Adenine content downstream of TTS
+
   --genename            Use gene_name tag from GTF to define genes. Default: gene_id used to define genes
+
   -fl FL_COUNT, --fl_count FL_COUNT
                         Full-length PacBio abundance file
+
   -v, --version         Display program version number.
+
   --saturation          Include saturation curves into report
+
   --report {html,pdf,both,skip}
                         select report format --html --pdf --both --skip
+
   --isoAnnotLite        Run isoAnnot Lite to output a tappAS-compatible gff3 file
-  --gff3 GFF3           Precomputed tappAS species specific GFF3 file. It will serve as reference to transfer functional
-                        attributes
+
+  --gff3 GFF3           Precomputed tappAS species specific GFF3 file. It will serve as reference 
+                        to transfer functional attributes
+
   --short_reads SHORT_READS
-                        File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq. If
-                        expression or coverage files are not provided, Kallisto (just for pair-end data) and STAR,
-                        respectively, will be run to calculate them.
-  --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped against the genome
+                        File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from 
+                        Short-Read RNA-Seq. If expression or 
+                        coverage files are not provided, Kallisto (just for pair-end
+                        data) and STAR, respectively, will be run to calculate them.
+
+  --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped 
+                        against the genome
+
   --isoform_hits        Report all FSM/ISM isoform hits in a separate file
 
-
+  --ratio_TSS_metric {max,mean,median,3quartile}
+                        Define which statistic metric should be reported in the ratio_TSS column
 ```
 
 <a name="running"/>
@@ -453,6 +489,22 @@ FL_TPM(PB.X.Y,sample1) = ------------------------------------- x 10^6
 ```
 
 Two additional columns, `FL_TPM.<sample>` and `FL_TPM.<sample>_log10` will be added and output to a new classification file with the suffix `*_classification_TPM.txt`. Please, do not mix up `*_classification_TPM.txt`  and `*_classification.txt` files. The one used in subsequent scripts (filtering, future isoAnnot, etc.) will be the `_classification.txt` one. A detailed glossary of classification file columns can be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC).
+
+
+<a name="tssratio"/>
+
+## Selecting the metric used to aggregate TSS ratio across samples
+
+As of v5.2, SQANTI3 includes the `--ratio_TSS_metric` argument, which can be used to tweak the results in the `TSS_ratio` column of the
+classification.txt file. Briefly, SQANTI3 calculates the TSS ratio metric for all supplied short-read samples and replicates, and then summarizes the results to provide a single TSS ratio value.
+
+The following options are available:
+- `max` (default): uses the maximum value among the short-read samples and replicates supplied. 
+- `mean`: mean value of samples and replicates is used. 
+- `median`: median value of samples and replicates is used.
+- `3rd quartile`: the 3rd quartile value of samplesl and replicates is used.
+
+When aiming to discover novel and/or rare TSS, this metric will ensure that underrepresented sites will not be disregarded just because they are only captured in one sample. `median` and `3rd quartile`, on the other hand, allow the user to enforce different levels of robustness, preventing the metric from being driven by outliers and favoring widely-detected TSS to be preserved after QC. `mean` values, on the other hand, provide a balance between both scenarios in situations in which the degree of TSS novelty of the sample is unknown.
 
 
 <a name="gff3"/>
