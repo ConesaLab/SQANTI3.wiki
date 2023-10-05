@@ -46,8 +46,8 @@ Before running SQANTI3, you will need to:
 **1. Activate the SQANTI3 conda environment:**
 
 ```
-(SQANTI3.env)-bash-4.1$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/sequence/
-(SQANTI3.env)-bash-4.1$ export PYTHONPATH=$PYTHONPATH:<path_to>/cDNA_Cupcake/
+(base)-bash-4.1$ conda activate SQANTI3.env
+(SQANTI3.env)-bash-4.1$
 ```
 
 **2. Add `cDNA_Cupcake/sequence` to `$PYTHONPATH`:**
