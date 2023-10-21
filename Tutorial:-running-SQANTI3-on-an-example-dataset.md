@@ -58,6 +58,7 @@ This structured approach ensures users not only know how to use the tool but als
     python setup.py build
     python setup.py install
     ```
+
 ## 3. Example Dataset Overview
 
 This section provides a brief overview of the example dataset to be utilized throughout this [folder](https://github.com/ConesaLab/SQANTI3/tree/master/example). The dataset consists of various files and directories that represent output from different stages of the SQANTI3 pipeline and the requisite input files for running SQANTI3.
