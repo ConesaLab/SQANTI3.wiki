@@ -181,7 +181,11 @@ SQANTI compares the detected TSS of your transcripts (from the De Novo Transcrip
 * If the detected TSS aligns with a CAGE peak, it's more likely to be a true TSS. In contrast, if it doesn't align with any CAGE peaks, it might be a false detection.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-01.png)
 
-#### 2.3 SQANTI3 Transcriptional termination site quality control 
+#### 2.3 SQANTI3 Transcriptional termination site quality control
+
+##### 2.2.1 Check different TTS:
+The first question, "How far a detected TTS fall from the reference TTS?", aims to assess the accuracy and reliability of a given TTS detection relative to a reference or expected TTS.
+The second question, "Is there any polyA motif/polyA peaks found close to the TTS?", indicates that the proximity of a polyA motif to the TTS is an important descriptor or feature to verify.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-01.png)
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-02-01.png)
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-01.png)
