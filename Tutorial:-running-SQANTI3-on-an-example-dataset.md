@@ -2,8 +2,14 @@
 * [Watch Tutorial Video on YouTube](https://www.youtube.com/watch?v=TTjDAwuhB68)
 
 # Step-by-Step tutorial
-
-## Table of Contents
+The document is structured to guide users through various aspects of the SQANTI3 tool.
+1.  SQANTI3 Installation: This section will guide users on how to install the SQANTI3 tool. It may include prerequisites, dependencies, and step-by-step instructions for a successful installation.
+2.  Example Dataset Overview: Before diving into the execution of SQANTI3, users will be introduced to a sample dataset. This section will offer insights into the data's structure, its significance, and how it can be used as a benchmark or for demonstration purposes.
+3.  Executing and Understanding SQANTI3 QC: Here, users will learn how to run the quality control (QC) component of SQANTI3. More importantly, this section will break down the output and results, ensuring users can interpret and understand the data presented.
+4.  Executing and Understanding SQANTI3 Filter: This segment introduces the filtering capabilities of SQANTI3. Users will be guided on how to execute the filtering process, alongside a comprehensive breakdown of how to interpret the results and the significance of the filtered data.
+5.  Executing and Understanding SQANTI3 Rescue: The final section will focus on the 'rescue' functionality of SQANTI3. Users will learn the process of executing this feature and, just as importantly, understand the results and the rationale behind 'rescuing' specific transcript isoforms.
+This structured approach ensures users not only know how to use the tool but also gain deep insights into interpreting its results.
+## 1. Table of Contents
 
 - [1. SQANTI3 Installation](#installation)
 - [2. Example Dataset Overview](#Example-Dataset-Overview)
@@ -11,37 +17,37 @@
 - [4. Executing and Understanding SQANTI3 Filter](#Executing-and-Understanding-SQANTI3-Filter)
 - [5. Executing and Understanding SQANTI3 Rescue](#Executing-and-Understanding-SQANTI3-Rescue)
 
-## Installation
-#### Dependencies <a name="dependencies"></a>
+## 2. Installation
+#### 2.1 Dependencies <a name="dependencies"></a>
 - General: Perl, Minimap2, Python (3.7), R (>= 3.4.0), kallisto, samtools, STAR, uLTRA, deSALT, pip
 - Python Libraries: bx-python, BioPython, BCBioGFF, [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#install), cython, NumPy, pysam, pybedtools, psutil, pandas, scipy
 - R Libraries: R packages for `sqanti3_qc.py` and `sqanti3_filter.py` (installed with conda environment)
 
-#### Installation <a name="installation"></a>
+#### 2.2 Installation <a name="installation"></a>
 
-1. **Anaconda**: Install/update [Anaconda](http://docs.continuum.io/anaconda/install/#linux-install). Add to PATH and update if needed:
+2.2.1. **Anaconda**: Install/update [Anaconda](http://docs.continuum.io/anaconda/install/#linux-install). Add to PATH and update if needed:
     ```bash
     export PATH=$HOME/anacondaPy37/bin:$PATH
     conda -V
     conda update conda
     ```
-2. **SQANTI3**: Download [SQANTI3 v5.2](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2) and extract:
+2.2.2 **SQANTI3**: Download [SQANTI3 v5.2](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2) and extract:
     ```bash
     wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.tar.gz
     tar -xvf v5.2.tar.gz
     cd SQANTI3
     ```
-3. **Conda Environment**: Create and activate environment:
+2.2.3 **Conda Environment**: Create and activate environment:
     ```bash
     conda env create -f SQANTI3.conda_env.yml
     source activate SQANTI3.env
     ```
-4. **gtfToGenePred**: Download [gtfToGenePred](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred) to `SQANTI3/utilities` and make executable:
+2.2.4. **gtfToGenePred**: Download [gtfToGenePred](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred) to `SQANTI3/utilities` and make executable:
     ```bash
     wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred -P <path_to>/SQANTI3/utilities/
     chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred
     ```
-5. **cDNA_Cupcake**: Clone [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake), build, and install:
+2.2.5 **cDNA_Cupcake**: Clone [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake), build, and install:
     ```bash
     git clone https://github.com/Magdoll/cDNA_Cupcake.git
     cd cDNA_Cupcake
@@ -49,16 +55,16 @@
     python setup.py install
     ```
 
-## Example Dataset Overview
+## 3. Example Dataset Overview
 
 This section provides a brief overview of the example dataset to be utilized throughout this [folder](https://github.com/ConesaLab/SQANTI3/tree/master/example). The dataset consists of various files and directories that represent output from different stages of the SQANTI3 pipeline and the requisite input files for running SQANTI3.
 
-### Directories
+### 3.1 Directories
 - **MLfilter_output**: This directory contains output files from the machine learning filter process in SQANTI3.
 - **SQANTI3_QC_output**: Contains output files generated by the SQANTI3 Quality Control (QC) process.
 - **rules_filter_output**: Houses output files from the rules-based filtering process in SQANTI3.
 
-### Files
+### 3.2 Files
 - **Genome and Annotation Files**:
     - `GRCh38.p13_chr22.fasta`: A FASTA file containing the sequence of chromosome 22 from the GRCh38.p13 version of the human genome.
     - `GRCh38.p13_chr22.fasta.fai`: Index file for the FASTA file, facilitating quick access to different regions within the file.
@@ -77,12 +83,14 @@ This section provides a brief overview of the example dataset to be utilized thr
     - `run_SQANTI3_QC.sh`: A shell script demonstrating how to run the SQANTI3 Quality Control (QC) process on the example data.
     - `run_SQANTI3_rules_filter.sh`: A shell script demonstrating how to run the SQANTI3 rules-based filtering process on the example data.
 
-## Executing and Understanding SQANTI3 QC
+## 4. Executing and Understanding SQANTI3 QC
 
 This section demonstrates how to run SQANTI3 Quality Control (QC) on an example dataset, and provides explanations for key concepts involved in the process.
 
-### 1. Running SQANTI3 QC with example command:
+### 4.1 Running SQANTI3 QC with example command:
+The provided command runs the `sqanti3_qc.py` script which is designed for structural and quality annotation of novel transcript isoforms.
 
+#### 4.1.1 Example script
 ```bash
 python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf example/GRCh38.p13_chr22.fasta    \
                      --CAGE_peak data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed    \
@@ -90,16 +98,85 @@ python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf e
                      -o UHR_chr22 -d example/SQANTI3_output -fl example/UHR_abundance.tsv    \
                      --short_reads example/UHR_chr22_short_reads.fofn --cpus 4 --report both
 ```
-### 2. Understanding SQANTI3 QC:
-SQANTI3 QC produces a series of output files following its execution, using flags like `--dir` or `-d` and `--output` or `-o` to specify the directory and file prefix, respectively. This tool also relies on other software, including STAR, kallisto, and GMST, which means there will be subfolders in the output directory. For a example output, refer to the `example/SQANTI3_QC_output` subfolder in the main SQANTI3 directory.
-#### 2.1 SQANTI3 transcriptome classification 
-SQANTI3 calculates various transcript attributes, which are listed in the classification file. The classification file is tab-separated and covers columns denoting various QC attributes calculated by SQANTI3. Isoforms can be identified based on their ID in the provided GTF file. For more detailed information about the columns in the classification file, refer to the glossary provided.
-![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-01.png)
-![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-02-01.png)
-![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-03-01.png)
-#### 2.2 TSS (Transcription Start Site) Evaluation in SQANTI3
 
+#### 4.1.2 Positional Arguments:
+1.  `example/UHR_chr22.gtf`:
+    -   Input isoforms file in GTF format.
+2.  `example/gencode.v38.basic_chr22.gtf`:
+    -   Reference annotation file in GTF format.
+3.  `example/GRCh38.p13_chr22.fasta`:
+    -   Reference genome file in FASTA format.
+
+#### 4.1.3 Optional Arguments:
+-   `--CAGE_peak data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed`:
+
+    -   Specifies a BED format file with FANTOM5 CAGE Peak data for annotating transcription start sites (TSS).
+-   `--polyA_motif_list data/polyA_motifs/mouse_and_human.polyA_motif.txt`:
+
+    -   Provides a ranked list of polyA motifs that are sequences often found near polyadenylation sites.
+-   `-o UHR_chr22`:
+
+    -   Sets the prefix for the output files to `UHR_chr22`.
+-   `-d example/SQANTI3_output`:
+
+    -   Designates the directory where output files will be saved: `example/SQANTI3_output`.
+-   `-fl example/UHR_abundance.tsv`:
+
+    -   Specifies a file containing full-length PacBio abundance data.
+-   `--short_reads example/UHR_chr22_short_reads.fofn`:
+
+    -   Provides a File Of File Names (fofn) with paths to FASTA or FASTQ files from short-read RNA-Seq.
+-   `--cpus 4`:
+
+    -   Sets the number of threads (or CPU cores) to be used during alignment by aligners to 4.
+-   `--report both`:
+
+    -   Specifies the report format, producing outputs in both HTML and PDF formats.
+
+> Note: The backslashes (`\`) at the end of lines in the command are used to split a lengthy command into multiple readable lines. Each backslash indicates the continuation of the command on the next line.
+
+### 2. Understanding SQANTI3 QC:
+SQANTI3 QC produces a series of output files following its execution, using flags like `--dir` or `-d` and `--output` or `-o` to specify the directory and file prefix, respectively. This tool also relies on other software, including STAR, kallisto, and GMST, which means there will be subfolders in the output directory. For an example output, refer to the `example/SQANTI3_QC_output` subfolder in the main SQANTI3 directory.
+
+#### 2.1 SQANTI3 transcriptome classification 
+SQANTI3 sorts each isoform by comparing it to a known reference transcript. Here's how it categorizes them:
+##### 2.1.1 FSM (Full Splice Match) Subcategories:
+Both the reference and the isoform you're checking have the same number of segments (exons) and agree on the internal connections (junctions). However, their start and end points might be different.
+* Exact Match: The query isoform matches the reference isoform exactly, including both internal junctions and exact 5' start and 3' end.
+* 5' Mismatch: The internal junctions match, but the 5' start is different.
+* 3' Mismatch: The internal junctions match, but the 3' end is different.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-01.png)
+
+##### 2.1.2 ISM (Incomplete Splice Match)
+The query isoform has fewer 5' exons than the reference, but each internal junction agree. The exact 5' start and 3' end can differ by any amount.
+Both the reference and the isoform you're checking have the same number of segments (exons) and agree on the internal connections (junctions). However, their start and end points might be different.
+* 5' Truncated: The query isoform is missing some 5' exons compared to the reference.
+* 3' Truncated: The query isoform is missing some 3' exons compared to the reference.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-02-01.png)
+
+##### 2.1.3 NIC (Novel In Catalog) Subcategories & NNC (Novel Not in Catalog) Subcategories:
+NIC (Novel In Catalog): The isoform you're looking at doesn't fully match any reference, but uses known connection points.
+NNC (Novel Not in Catalog): The isoform doesn't match any reference and has at least one new connection point.
+* Known Donor: The isoform uses a donor site that is known but is combined in a novel way.
+* Known Acceptor: The isoform uses an acceptor site that is known but is combined in a novel way.
+* Mixed Sites: The isoform uses both known donor and acceptor sites in novel combinations.
+* Novel Donor: The isoform contains at least one donor site that is not annotated.
+* Novel Acceptor: The isoform contains at least one acceptor site that is not annotated.
+* Multiple Novel Sites: The isoform contains multiple novel donor and/or acceptor sites.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-03-01.png)
+
+#### 2.2 TSS (Transcription Start Site) Evaluation in SQANTI3
+When performing Quality Control (QC) on transcriptomic data, it's crucial to ensure that the Transcription Start Sites (TSS) of your detected isoforms are accurate. The TSS is the location where the transcription of a gene begins. 
+SQANTI compares the detected TSS of your transcripts (from the De Novo Transcriptome) to a known reference.
+##### 2.2.1 Distance from the Reference TSS:
+* First, it assesses how far a detected TSS falls from the reference TSS.
+* The proximity of your TSS to the reference can indicate its accuracy. If it's too far off, it may be a sign of an inaccurate TSS detection.
+##### 2.2.2 Using CAGE Peaks Data:
+* Cap Analysis Gene Expression (CAGE) is a technique to identify the TSS of genes.
+* SQANTI uses CAGE peaks data to help distinguish between true TSS and potential false positives.
+* If the detected TSS aligns with a CAGE peak, it's more likely to be a true TSS. In contrast, if it doesn't align with any CAGE peaks, it might be a false detection.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-01.png)
+
 #### 2.3 SQANTI3 Transcriptional termination site quality control 
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-01.png)
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-02-01.png)
