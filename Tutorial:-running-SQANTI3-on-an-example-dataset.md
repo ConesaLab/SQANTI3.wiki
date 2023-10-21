@@ -31,22 +31,26 @@ This structured approach ensures users not only know how to use the tool but als
     conda -V
     conda update conda
     ```
+
 2.2.2 **SQANTI3**: Download [SQANTI3 v5.2](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2) and extract:
     ```bash
     wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.tar.gz
     tar -xvf v5.2.tar.gz
     cd SQANTI3
     ```
+
 2.2.3 **Conda Environment**: Create and activate environment:
     ```bash
     conda env create -f SQANTI3.conda_env.yml
     source activate SQANTI3.env
     ```
+
 2.2.4. **gtfToGenePred**: Download [gtfToGenePred](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred) to `SQANTI3/utilities` and make executable:
     ```bash
     wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred -P <path_to>/SQANTI3/utilities/
     chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred
     ```
+
 2.2.5 **cDNA_Cupcake**: Clone [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake), build, and install:
     ```bash
     git clone https://github.com/Magdoll/cDNA_Cupcake.git
@@ -54,7 +58,6 @@ This structured approach ensures users not only know how to use the tool but als
     python setup.py build
     python setup.py install
     ```
-
 ## 3. Example Dataset Overview
 
 This section provides a brief overview of the example dataset to be utilized throughout this [folder](https://github.com/ConesaLab/SQANTI3/tree/master/example). The dataset consists of various files and directories that represent output from different stages of the SQANTI3 pipeline and the requisite input files for running SQANTI3.
