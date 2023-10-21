@@ -61,7 +61,7 @@ This structured approach ensures users not only know how to use the tool but als
 
 ## 3. Example Dataset Overview
 
-This section provides a brief overview of the example dataset to be utilized throughout this [folder](https://github.com/ConesaLab/SQANTI3/tree/master/example). The dataset consists of various files and directories that represent output from different stages of the SQANTI3 pipeline and the requisite input files for running SQANTI3.
+This section provides a brief overview of the example dataset to be utilized throughout this [folder](https://github.com/ConesaLab/SQANTI3/tree/master/example). The dataset consists of various files and directories that represent the output from different stages of the SQANTI3 pipeline and the requisite input files for running SQANTI3.
 
 ### 3.1 Directories
 - **MLfilter_output**: This directory contains output files from the machine learning filter process in SQANTI3.
@@ -80,7 +80,7 @@ This section provides a brief overview of the example dataset to be utilized thr
     - `UHR_Rep2_chr22.R1.fastq.gz` and `UHR_Rep2_chr22.R2.fastq.gz`: Paired-end sequencing read files for replicate 2 of a UHR sample, focused on chromosome 22.
     - `UHR_abundance.tsv`: A tab-separated file containing transcript abundance estimates for the UHR sample.
     - `UHR_chr22.gtf`: A GTF file containing transcript annotations for the UHR sample, focused on chromosome 22.
-    - `UHR_chr22_short_reads.fofn`: A file of file names (FOFN) listing short read data files related to the UHR sample on chromosome 22.
+    - `UHR_chr22_short_reads.fofn`: A file of file names (FOFN) listing short-read data files related to the UHR sample on chromosome 22.
 
 - **Example Run Scripts**:
     - `run_SQANTI3_MLfilter.sh`: A shell script demonstrating how to run the SQANTI3 machine learning filter.
@@ -144,23 +144,28 @@ SQANTI3 QC produces a series of output files following its execution, using flag
 
 #### 2.1 SQANTI3 transcriptome classification 
 SQANTI3 sorts each isoform by comparing it to a known reference transcript. Here's how it categorizes them:
+
 ##### 2.1.1 FSM (Full Splice Match) Subcategories:
-Both the reference and the isoform you're checking have the same number of segments (exons) and agree on the internal connections (junctions). However, their start and end points might be different.
-* Exact Match: The query isoform matches the reference isoform exactly, including both internal junctions and exact 5' start and 3' end.
-* 5' Mismatch: The internal junctions match, but the 5' start is different.
-* 3' Mismatch: The internal junctions match, but the 3' end is different.
+> The reference and query isoform both have the same exon count, with each internal junction aligning to the reference. However, the exact start (5') and end (3') can vary within the first and last exons.
+* Rrefernece Match: The query isoform matches the reference isoform exactly (less than 50bp), including both internal junctions and exact 5' start and 3' end.
+* 5' Mismatch: The internal junctions match, but the 5' start is different (difference higher than 50bp).
+* 3' Mismatch: The internal junctions match, but the 3' end is different (difference higher than 50bp).
+* 5' and 3' Mismatch: The internal junctions match, but both the 5' and 3' ends are different (difference higher than 50bp).
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-01.png)
 
 ##### 2.1.2 ISM (Incomplete Splice Match)
-The query isoform has fewer 5' exons than the reference, but each internal junction agree. The exact 5' start and 3' end can differ by any amount.
-Both the reference and the isoform you're checking have the same number of segments (exons) and agree on the internal connections (junctions). However, their start and end points might be different.
-* 5' Truncated: The query isoform is missing some 5' exons compared to the reference.
-* 3' Truncated: The query isoform is missing some 3' exons compared to the reference.
+> The query isoform has fewer outer exons compared to the reference, but all internal junctions align with the reference's positions. The exact start (5') and end (3') can vary within the initial/final exons.
+* 5' fragments: The query isoform is missing some 5' exons compared to the reference.
+* 3' fragments: The query isoform is missing some 3' exons compared to the reference.
+* Internal fragments: Missing some start and end exons but retains the internal exons.
+* intron retention: Contains an intron that is usually spliced out in the reference.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-02-01.png)
 
 ##### 2.1.3 NIC (Novel In Catalog) Subcategories & NNC (Novel Not in Catalog) Subcategories:
-NIC (Novel In Catalog): The isoform you're looking at doesn't fully match any reference, but uses known connection points.
-NNC (Novel Not in Catalog): The isoform doesn't match any reference and has at least one new connection point.
+> NIC (Novel In Catalog): The query isoform doesn't match FSM or ISM, but combines known donor/acceptor sites.
+
+> NNC (Novel Not in Catalog): The query isoform, lacking FSM or ISM matches, has at least one unannotated donor or acceptor site.
+
 * Known Donor: The isoform uses a donor site that is known but is combined in a novel way.
 * Known Acceptor: The isoform uses an acceptor site that is known but is combined in a novel way.
 * Mixed Sites: The isoform uses both known donor and acceptor sites in novel combinations.
@@ -170,21 +175,19 @@ NNC (Novel Not in Catalog): The isoform doesn't match any reference and has at l
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-03-01.png)
 
 #### 2.2 TSS (Transcription Start Site) Evaluation in SQANTI3
-When performing Quality Control (QC) on transcriptomic data, it's crucial to ensure that the Transcription Start Sites (TSS) of your detected isoforms are accurate. The TSS is the location where the transcription of a gene begins. 
-SQANTI compares the detected TSS of your transcripts (from the De Novo Transcriptome) to a known reference.
+The accurate identification of Transcription Start Sites (TSS) stands as a cornerstone in the realm of molecular biology and genomics. TSSs are the specific locations on the DNA where transcription of a particular gene commences. Recognizing these sites with precision is pivotal.
 ##### 2.2.1 Distance from the Reference TSS:
 * First, it assesses how far a detected TSS falls from the reference TSS.
 * The proximity of your TSS to the reference can indicate its accuracy. If it's too far off, it may be a sign of an inaccurate TSS detection.
 ##### 2.2.2 Using CAGE Peaks Data:
-* Cap Analysis Gene Expression (CAGE) is a technique to identify the TSS of genes.
-* SQANTI uses CAGE peaks data to help distinguish between true TSS and potential false positives.
-* If the detected TSS aligns with a CAGE peak, it's more likely to be a true TSS. In contrast, if it doesn't align with any CAGE peaks, it might be a false detection.
+* Cap Analysis Gene Expression (CAGE) is a technique to identify the TSS of genes. SQANTI uses CAGE peaks data to help distinguish between true TSS and potential false positives. If the detected TSS aligns with a CAGE peak, it's more likely to be a true TSS. In contrast, if it doesn't align with any CAGE peaks, it might be a false detection.
+* The **TSS ratio** is computed for each transcript by determining the ratio between short-read coverage downstream and upstream of the TSS. A true TSS is expected to have much lower upstream coverage, resulting in a TSS ratio greater than one. On the other hand, 5’ end-degraded transcripts are expected to have uniform coverage on both sides of the TSS, leading to a TSS ratio approximately equal to one
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-01.png)
 
 #### 2.3 SQANTI3 Transcriptional termination site quality control
 
 ##### 2.2.1 Check different TTS:
-The first question, "How far a detected TTS fall from the reference TTS?", aims to assess the accuracy and reliability of a given TTS detection relative to a reference or expected TTS.
+The first question, "How far does a detected TTS fall from the reference TTS?", aims to assess the accuracy and reliability of a given TTS detection relative to a reference or expected TTS.
 The second question, "Is there any polyA motif/polyA peaks found close to the TTS?", indicates that the proximity of a polyA motif to the TTS is an important descriptor or feature to verify.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-01.png)
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-02-01.png)
