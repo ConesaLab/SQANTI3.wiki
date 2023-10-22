@@ -91,7 +91,7 @@ This section provides a brief overview of the example dataset to be utilized thr
 
 ## 3. Executing and Understanding SQANTI3 QC <a name="Executing-and-Understanding-SQANTI3-QC"></a>
 
-This section demonstrates how to run SQANTI3 Quality Control (QC) on an example dataset, and provides explanations for key concepts involved in the process.
+SQANTI3 is the updated iteration of the SQANTI tool designed for quality control and characterization of transcriptomes built from lrRNA-Seq data. Central to SQANTI3 is its Quality Control (QC) module, which evaluates the de novo transcriptome against a reference annotation and outputs a classification file. This classification not only delves deep into transcript variations like Full Splice Matches (FSM) and Incomplete Splice Matches (ISM) but also introduces new subcategories for them. Additionally, SQANTI3 QC integrates evidence from both short and long-read data, even accepting orthogonal data types like CAGE and Quant-Seq, to support and validate transcript start and end sites. The software has also been enhanced to handle short-read data internally, incorporating tools like STAR and Kallisto for mapping and quantification.
 
 ### 3.1 Running SQANTI3 QC with example command:
 The provided command runs the `sqanti3_qc.py` script which is designed for structural and quality annotation of novel transcript isoforms.
