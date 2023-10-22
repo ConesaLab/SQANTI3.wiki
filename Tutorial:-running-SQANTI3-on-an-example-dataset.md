@@ -168,12 +168,14 @@ SQANTI3 sorts each isoform by comparing it to a known reference transcript. Here
 
 > NNC (Novel Not in Catalog): The query isoform, lacking FSM or ISM matches, has at least one unannotated donor or acceptor site.
 
-* Known Donor: The isoform uses a donor site that is known but is combined in a novel way.
-* Known Acceptor: The isoform uses an acceptor site that is known but is combined in a novel way.
-* Mixed Sites: The isoform uses both known donor and acceptor sites in novel combinations.
-* Novel Donor: The isoform contains at least one donor site that is not annotated.
-* Novel Acceptor: The isoform contains at least one acceptor site that is not annotated.
-* Multiple Novel Sites: The isoform contains multiple novel donor and/or acceptor sites.
+* NIC Combination of known SJ: In this category, the query isoform doesn't exactly match Full Splice Match (FSM) or Incomplete Splice Match (ISM). However, it is formed by combining known splice junctions. In essence, even though the particular arrangement of splice junctions in the isoform is novel, all the individual splice junctions themselves have been previously cataloged.
+
+* NIC Combination of known splice site: This refers to a query isoform that, while not aligning to FSM or ISM, is composed of known splice sites. Splice sites are specific nucleotide sequences at the ends of introns that signal the splicing machinery. A splice site can be either a donor (at the start of an intron) or an acceptor (at the end of an intron). Even if the precise configuration or combination in the isoform hasn't been seen before, the individual splice sites have been documented previously.
+
+* NIC Intron Retention: This scenario involves a query isoform that doesn't match FSM or ISM but retains an intron that is usually spliced out in other known isoforms. This means that while the exon combinations might be familiar, the inclusion of an intron, which typically gets removed during RNA splicing, renders the isoform novel. However, since the retained intron is cataloged, it falls under the NIC category.
+
+* NIC Mono-exon: A mono-exon refers to an RNA isoform that consists of a single exon without any introns. In the context of NIC, it means that the query isoform doesn't match FSM or ISM, but this single exon configuration is made of known splice sites, and there is no inclusion of any novel splice junctions or sites. Essentially, the isoform is a continuous stretch of coding or non-coding RNA that has been previously documented, even if this precise manifestation is new.
+
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-03-01.png)
 
 #### 3.2.2 TSS (Transcription Start Site) Evaluation in SQANTI3 ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=yK4BFUAVZEqYRqXb&t=1188))
@@ -209,12 +211,35 @@ Quant-seq Data Support (polyA site data):
 * Why: Quant-seq specifically targets the 3' end of transcripts, making it a reliable method to validate TTS. If both long-read sequencing (like from PacBio) and Quant-seq point to the same TTS, confidence in that TTS's accuracy increases. However, the text does mention that Quant-seq requires higher expression of an alternative transcription start site (TSS) isoform to call a polyA site, so it might not validate TTSs for lower expressed isoforms. This is where the polyA motif check can still provide support, even when Quant-seq does not.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-02-01.png)
 
-#### 3.2.3 SQANTI3 Splicing junction classification
+#### 3.2.3 SQANTI3 Splicing junction classification ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=ac8uTFlKdvqMlkq8&t=1388))
+When it comes to splice junctions, here's how SQANTI approaches the task:
+
+##### Transcript Classification Based on Splice Junctions: 
+SQANTI classifies transcripts by comparing their splice junctions to those in a provided reference transcriptome.
+* Full Splice Match (FSM): Transcripts that match a reference transcript at all splice junctions.
+* Incomplete Splice Match (ISM): Transcripts that match consecutive, but not all, splice junctions of the reference transcripts. Those matching mostly the UTR3 sequence of their reference are labeled UTR3 Fragment.
+* Novel Transcripts: Transcripts introducing new splice patterns are divided into:
+   * Novel in Catalog (NIC): Contains either new combinations of already annotated splice junctions or novel ones formed from previously annotated donors and acceptors.
+   * Novel Not in Catalog (NNC): Utilizes novel donors and/or acceptors.
+
+##### Canonical vs Noncanonical Splicing: 
+Splice junctions are categorized into canonical and noncanonical based on the dinucleotide pairs at their start and end.
+* Canonical splicing includes the combinations GT-AG, GC-AG, and AT-AC, found in over 99.9% of human introns.
+* All other combinations are considered noncanonical splicing.
+* Users can also supply their own definitions of canonical junctions.
+
+##### Splice Junction Coverage with Short Reads:
+SQANTI3 incorporates short-read data by internally running STAR and Kallisto for mapping and quantification of splice junction. The combination of both long and short reads provides a dual layer of evidence. If a novel splice junction is detected by both read types, there's increased confidence in its authenticity. Unlike SQANTI, SQANTI3 can process raw FASTQ files from Illumina directly, producing short read-related metrics. Here are the details of how SQANTI3 processes short reads data:
+
+1.  A genome index is prepared and short reads are mapped using STAR.
+2.  The mapping does not use a reference annotation, ensuring that SJ identification is not influenced by previous annotations.
+3.  STAR's parameters follow the ENCODE-DCC RNA-seq protocol. To enhance novel SJ detection, the `--twopassMode` option is turned on.
+4.  Post STAR execution, two files are generated per replicate: `SJ.out.tab`, which provides quantification of long-read-defined SJs by short reads, and a BAM file, utilized for the novel TSS ratio metric computation.
+
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-03.png)
 
 #### 3.2.4 SQANTI3 Intra-priming
 Researchers use specific oligos, anywhere between 20-35 bases long, called primers, to initiate the copying or amplifying process of DNA. Typically, an 'oligodT' primer is custom-designed to match the target sequence at the end of a transcript, which often has a long string of 'A's known as the polyA tail. However, given that there are also A-rich regions within the transcripts (not just at the end), the oligodT primer might inadvertently begin amplification from these internal regions instead. If these transcripts don't have a typical ending (consensus poly Adenilation site), SQANTI thinks they might be mistakes from internal priming and removes them.
-
 
 ##### Mechanisms Intra-priming:
 * Imagine your DNA is a long string of letters, with 'A' being one of them. Sometimes, there's a region in the DNA that has lots of 'A's, either 6 of them in a row or 12 out of a group of 20 letters.
@@ -236,9 +261,11 @@ RT-switching refers to the "jumping" or switching of the reverse transcriptase e
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/rt-switching/rt_switching_new-01.png)
 
 ## Executing and Understanding SQANTI3 Filter
+SQANTI3 has enhanced its filtering capabilities by improving its machine learning-based filter and introducing a flexible rules-based strategy, allowing users to more accurately discern between true isoforms and artifacts.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/outline.png)
 
 ### SQANTI3 rules filter
-SQANTI3 rules filter provides functionalities to filter isoforms based on the criteria set by users. 
+SQANTI3 has introduced a rules-based strategy for filtering, especially when defining TP and TN sets is challenging. Here, a JSON file is used to specify the characteristics of a reliable isoform. The file has rules and requisites, with each rule consisting of multiple requisites. All requisites of a rule must be met for a transcript to be deemed true. Multiple rules for the same category are evaluated independently, and a transcript only needs to pass one of these rules. The default filter has specific sets of rules for different transcript categories, but users can define their criteria for more tailored results.
 
 #### Rules filter example:
 
@@ -267,13 +294,30 @@ python sqanti3_filter.py rules path/to/classification.txt -o filtered_results
 - `-j JSON_FILTER`, `--json_filter JSON_FILTER`: Specifies the JSON file where filtering rules are expressed. By default, the filter uses `utilities/filter/filter_default.json`.
 
 #### Understand how to create SQANTI3 rules 
+##### Creating Custom Filters:
 
+-   Starting with SQANTI3 version 5.0, users can specify any number of filtering rules in a JSON file.
+-   The structure involves defining rules for each structural category, with each rule made up of various requisites.
+    -   Rules for a category are treated as logical OR.
+    -   Requisites within a rule are treated as logical AND.
+-   The "rest" category can be used to specify rules for all other unspecified categories.
 
+##### Rule Structure in JSON:
 
+-   Rules can be set for any numeric or character column in the classification file:
+    -   Numeric columns: Define an interval ([X,Y]) or just the lower limit.
+    -   Character/logical columns: Define which terms or values are accepted.
+
+##### Example of User-defined Filter:
+
+An example JSON filter is provided that defines rules for different isoform categories, including "full-splice_match", "incomplete-splice_match", "novel_in_catalog", "novel_not_in_catalog", and "rest". This filter specifies various conditions for keeping isoforms, such as avoiding potential intrapriming products, setting length thresholds, and requiring canonical splice junctions.
+
+In summary, SQANTI3 provides a flexible way for users to filter their transcriptomes based on specific criteria to curate high-quality transcript sets. This is facilitated through easy-to-define JSON-based rule sets.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/rules_filter_basic.png)
 
 ### SQANTI3 Machine Learning Filter
 
-SQANTI3's machine-learning filter uses a random forest classifier to differentiate potential artifacts from true isoforms. It learns from attributes of True Positive (TP) and True Negative (TN) transcripts to establish a model that discerns between artifacts and isoforms. The classifier's output modifies the original `*_classification.txt` file to produce a `*_MLresult_classification.txt` file.
+SQANTI3 has enhanced its machine learning-based filter (ML filter) from its predecessors. The filter, rooted in a random forest classifier, discerns between true isoforms and artifacts. The training relies on SQANTI3's QC attributes and the selection of true positive (TP) and true negative (TN) isoform sets. Users can now define these sets or let the software automatically pick them based on SQANTI3's classifications. By default, the filter considers NNC non-canonical isoforms as TN and reference match (RM) subcategories as TP. There's a balance in set size for training, and a default threshold is set where the transcript's likelihood of being a genuine isoform must be ≥0.7. Users can adjust this threshold and specify which isoforms are included or excluded. The filter now benefits from new validation metrics and additional data like CAGE-seq peaks, the short read-based TSS ratio metric, polyA motif details, and Quant-seq peaks. This allows for better artifact detection. Rules for model training can be customized to avoid overfitting. The classifier's output modifies the original `*_classification.txt` file to produce a `*_MLresult_classification.txt` file.
 
 #### Example command:
 ```bash
@@ -310,20 +354,140 @@ For an in-depth understanding of each parameter, you can delve into the detailed
 
 Additionally, certain columns from the classification table are omitted before running the SQANTI3 ML filter. Users have the liberty to exclude more columns if needed. There's an intra-priming filter included in the script and options to enforce the removal or retention of specific isoform groups.
 
-#### Understand how machine learning filter works
+#### Understand how the machine learning filter works
 
+In machine learning, especially for supervised learning tasks, training data is pivotal. The model's ability to accurately predict or classify unseen data depends largely on the quality and quantity of the training data. In the context of the SQANTI3's machine learning filter, let's delve deeper into the nuances of training data and the model.
+
+##### 1\. True Positive (TP) and True Negative (TN) Sets
+
+Selection Criteria for TP and TN sets:
+
+-   True Positive (TP): Reliable isoforms from which the model learns the features of a genuine isoform. The built-in selection includes Reference Match (RM) isoforms, and if there are insufficient RM isoforms, Full-Splice Match (FSM) isoforms are taken as TP.
+-   True Negative (TN): These are isoforms considered as low-quality or artifacts. The built-in selection encompasses Novel Not in Catalog (NNC) isoforms with at least one non-canonical junction. If this group is small, all NNC isoforms are used as TN.
+
+User-defined Training Sets: SQANTI3 offers flexibility. Users can supply their own TP and TN sets, tailoring the training data to their specific requirements. If the user has prior knowledge about certain transcripts being genuine isoforms or artifacts, this functionality becomes valuable.
+
+Balancing the Training Sets: If there's a significant disparity between the sizes of the TP and TN sets, the larger set is downsized through random sampling to match the smaller set size. This ensures balanced training and avoids bias towards the over-represented class.
+
+##### 2\. Partitioning the Training Data
+
+Data Splitting: It's crucial to separate the data into training and testing sets. By default, 80% of the data is allocated for training, and 20% for testing. The rationale is to train the model on a majority of the data and validate its performance on unseen data.
+
+Cross-validation: SQANTI3 employs a 10-fold cross-validation strategy during model training. This involves splitting the training data into 10 subsets; the model is trained on 9 subsets and validated on the 1 remaining subset. This process is repeated 10 times. Cross-validation helps in reducing overfitting and offers a more generalized model.
+
+##### 3\. Random Forest Classifier
+
+Random Forest is an ensemble learning method that combines multiple decision trees' outputs. It's known for its versatility, accuracy, and ability to handle large datasets with higher dimensionality.
+
+Model Training: The training process utilizes functions from the caret R package. The model is trained using various features derived from the transcripts, such as length, exon count, junction characteristics, and more.
+
+Prediction Threshold: Post-training, the model generates a probability score for a transcript being a genuine isoform. By default, a threshold of 0.7 is set, meaning transcripts with a probability score greater than this are labeled as isoforms.
+
+Model Testing: The remaining 20% of the data, not used in training, is employed to evaluate the model's performance. This ensures the model's reliability in real-world scenarios.
+
+Model Storage: Once trained, the model is saved as an .RData object. If the filter is rerun in the same directory, it will use the existing model, skipping the training step. This is handy for applying a pre-existing model to new datasets, but if a new model is desired, the previous model needs to be moved or deleted.
+
+##### 4\. Feature Importance and Exclusion
+
+Certain features may not contribute significantly to the model or might even introduce bias. SQANTI3 allows users to exclude specific features/columns from the training process. This flexibility ensures the model focuses on the most relevant features and is not distracted or biased by less pertinent information.
+
+Excluding Data Columns: For preventing overfitting during model training, users can define and exclude specific columns from the training process. This ensures that the model doesn't unduly rely on certain features, which may not be generally applicable outside the training data.
+
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/machine_learning_1.png)
 
 > Note The random forest classifier has specific scenarios where it might not run, so be mindful of exceptions.
 
-
-
-
-
-
 ## Executing and Understanding SQANTI3 Rescue
+The SQANTI3 rescue module is designed to prevent the loss of transcripts from long-read data that could not be accurately processed. It aims to identify valid transcript models for transcripts initially discarded due to potential artifacts after filtering using the SQ3 filter module.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/rescue/sqanti3_rescue.png)
 
+#### Example command:
 
+##### Rules-based rescue 
+For this example, let's assume the following:
+-   We're going to use the rules-based rescue (`rules`).
+-   The path to the FASTA file generated by SQANTI3 QC is `/path/to/isoforms_corrected.fasta`.
+-   The path to the GTF file output by SQANTI3 filter is `/path/to/filtered.gtf`.
+-   The path to the reference transcriptome GTF used to run SQANTI3 QC is `/path/to/reference.gtf`.
+-   The path to the reference transcriptome classification file is `/path/to/reference_classif.txt`.
+-   We're going to use the default mode (`automatic`).
+-   We will consider all mono-exon transcripts for the rescue.
+-   The output directory will be `/path/to/output_dir`.
+-   The prefix for the output files will be `sqanti3_rescue_output`.
+-   The path to the JSON file including the rules used when running the SQANTI3 rules filter is `/path/to/rules.json`.
+-   The SQANTI filter (ML or rules) output classification file is `/path/to/filter_classif.txt`.
 
+```bash
+sqanti3_rescue.py rules\
+--isoforms /path/to/isoforms_corrected.fasta\
+--gtf /path/to/filtered.gtf\
+-g /path/to/reference.gtf\
+-k /path/to/reference_classif.txt\
+--mode automatic\
+-e all\
+-o sqanti3_rescue_output\
+-d /path/to/output_dir\
+-j /path/to/rules.json\
+/path/to/filter_classif.txt`
+```
 
+##### Machine learning-based rescue
+For this example, let's assume the following for machine learning rescue:
+-   The path to the FASTA file generated by SQANTI3 QC is `/path/to/isoforms_corrected.fasta`.
+-   The path to the GTF file output by SQANTI3 filter is `/path/to/filtered.gtf`.
+-   The path to the reference transcriptome GTF used to run SQANTI3 QC is `/path/to/reference.gtf`.
+-   The path to the reference genome FASTA used when running SQANTI3 QC is `/path/to/reference_genome.fasta`.
+-   The path to the reference transcriptome classification file is `/path/to/reference_classif.txt`.
+-   We're going to use the default mode (`automatic`).
+-   We will consider all mono-exon transcripts for the rescue.
+-   The output directory will be `/path/to/output_dir`.
+-   The prefix for the output files will be `sqanti3_ml_rescue_output`.
+-   The path to the randomforest.RData object obtained when running the SQANTI3 ML filter is `/path/to/randomforest.RData`.
+-   The default machine learning probability threshold will be used (0.7).
+-   The SQANTI filter (ML or rules) output classification file is `/path/to/ml_filter_classif.txt`.
 
+The command to run `sqanti3_rescue.py` using the machine learning-based rescue would be:
+```bash
+sqanti3_rescue.py ml \
+--isoforms /path/to/isoforms_corrected.fasta \
+--gtf /path/to/filtered.gtf \
+-g /path/to/reference.gtf \
+-f /path/to/reference_genome.fasta \
+-k /path/to/reference_classif.txt \
+--mode automatic \
+-e all \
+-o sqanti3_ml_rescue_output \
+-d /path/to/output_dir \
+-r /path/to/randomforest.RData \
+-j 0.7 \
+/path/to/ml_filter_classif.txt
+```
 
+#### The Main Principles of SQANTI3 rescue:
+
+1.  Consistent Quality: Rescued transcript models should satisfy the quality control (QC) standards set during the filtering phase.
+2.  Non-redundancy: If the replacement transcript (identified for an artifact) already exists in the filtered transcriptome, it isn't added again.
+
+#### Understand the Process of SQANTI3 rescue:
+
+1.  Automatic Rescue:
+
+    -   Targets FSM (Full Splice Match) artifacts arising when there's insufficient confidence in validating Transcription Start Sites (TSS) or Transcription Termination Sites (TTS).
+    -   If a reference transcript relates to a removed FSM, it's automatically added to the transcriptome. However, if multiple FSMs point to the same reference but have varied TSS, the reference is added just once.
+    -   Artifacts from ISM, NIC, and NNC categories are seen as potential rescue candidates. ISM artifacts are considered only if they don't have an associated FSM with the same reference transcript.
+2.  Rescue Target Identification:
+
+    -   Defines a group of "rescue targets" or potential replacements for the rescue candidates. This encompasses both long read-defined and reference isoforms that have at least one same-gene rescue target.
+    -   Candidates are mapped to the targets in a "rescue-by-mapping" process. The tool used here is minimap2, set for long-read alignment.
+3.  Quality Control:
+
+    -   Ensures the reference transcriptome targets used in the rescue adhere to the same QC standards as the long-read targets.
+    -   The SQANTI3 QC and Filter modules (machine learning or rules) are applied on the reference transcriptome, ensuring the same data and quality standards as were used for the long-read transcript models.
+4.  Final Selection:
+
+    -   Filters out mapping hits if the rescue target didn't pass the established filters.
+    -   If multiple valid mapping hits exist per candidate, the one with the highest probability (from either long-read or reference) will be chosen. If more than one hit passes the rules filter, all targets are considered.
+    -   If the best matching target is a long read-defined isoform already in the transcriptome, nothing changes since the artifact is already represented.
+    -   The remaining reference targets are checked for redundancy and added only if they aren't present in the already curated transcriptome.
+
+In essence, the SQANTI3 rescue module seeks to ensure no valuable transcript data is lost while maintaining stringent quality and non-redundancy principles.
