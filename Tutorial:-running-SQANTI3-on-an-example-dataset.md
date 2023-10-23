@@ -238,7 +238,7 @@ SQANTI3 incorporates short-read data by internally running STAR and Kallisto for
 
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-03.png)
 
-#### 3.2.4 SQANTI3 Intra-priming
+#### 3.2.4 SQANTI3 Intra-priming ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=7l8Jnbbjww_kQHmK&t=1453))
 Researchers use specific oligos, anywhere between 20-35 bases long, called primers, to initiate the copying or amplifying process of DNA. Typically, an 'oligodT' primer is custom-designed to match the target sequence at the end of a transcript, which often has a long string of 'A's known as the polyA tail. However, given that there are also A-rich regions within the transcripts (not just at the end), the oligodT primer might inadvertently begin amplification from these internal regions instead. If these transcripts don't have a typical ending (consensus poly Adenilation site), SQANTI thinks they might be mistakes from internal priming and removes them.
 
 ##### Mechanisms Intra-priming:
@@ -246,11 +246,11 @@ Researchers use specific oligos, anywhere between 20-35 bases long, called prime
 * When a small piece of DNA (or a primer) finds this A-rich area, it can stick to it and start copying the DNA from there. 
 * This is called "internal priming" because it's happening inside the DNA sequence and not where it's supposed to be.
 
-##### How SQANTI3 Check Intra-priming:
+##### How SQANTI3 Check Intra-priming 
 Some tools use an 'oligodT' to start the DNA copying process at the end of a transcript, which typically has a long string of 'A's called the polyA tail. However, since there are A-rich regions inside transcripts too (not just at the end), the 'oligodT' might mistakenly start copying from there.SQANTI checks for this by looking at transcripts and seeing if there's a very A-rich region (>= 80% A's in the last 20 letters) at their end.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/intra-priming/intra-priming_new-01.png)
 
-#### 3.2.5 SQANTI3 RT-switching
+#### 3.2.5 SQANTI3 RT-switching ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=dSnT-Dlq85JSWi4Y&t=1499))
 RT-switching refers to the "jumping" or switching of the reverse transcriptase enzyme between repeated regions of an RNA molecule due to its secondary structure. This can lead to the formation of cDNA molecules that don't accurately represent the original RNA sequence and can introduce artifacts when analyzing RNA sequences or structures.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/rt-switching/rt_switching_new_0-01.png)
 ##### Here's a step-by-step explanation of RT-switching:
@@ -260,11 +260,12 @@ RT-switching refers to the "jumping" or switching of the reverse transcriptase e
 1. Novel Splice Junctions Appear: When the cDNA, which has undergone RT-switching, is sequenced or mapped, it might appear as though it has novel splice junctions. These are not true biological splice junctions but are artifacts caused by the RT-switching event.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/rt-switching/rt_switching_new-01.png)
 
-## Executing and Understanding SQANTI3 Filter
-SQANTI3 has enhanced its filtering capabilities by improving its machine learning-based filter and introducing a flexible rules-based strategy, allowing users to more accurately discern between true isoforms and artifacts.
+## Executing and Understanding SQANTI3 Filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=o0pNSzsqYWdkYs9F&t=1926))
+
+SQANTI3 has enhanced its filtering capabilities by improving its machine learning-based filter and introducing a flexible rules-based strategy, allowing users to discern between true isoforms and artifacts more accurately.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/outline.png)
 
-### SQANTI3 rules filter
+### SQANTI3 rules filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=0hyqIzRgPY1m6WSU&t=1950))
 SQANTI3 has introduced a rules-based strategy for filtering, especially when defining TP and TN sets is challenging. Here, a JSON file is used to specify the characteristics of a reliable isoform. The file has rules and requisites, with each rule consisting of multiple requisites. All requisites of a rule must be met for a transcript to be deemed true. Multiple rules for the same category are evaluated independently, and a transcript only needs to pass one of these rules. The default filter has specific sets of rules for different transcript categories, but users can define their criteria for more tailored results.
 
 #### Rules filter example:
@@ -308,14 +309,42 @@ python sqanti3_filter.py rules path/to/classification.txt -o filtered_results
     -   Numeric columns: Define an interval ([X,Y]) or just the lower limit.
     -   Character/logical columns: Define which terms or values are accepted.
 
-##### Example of User-defined Filter:
+##### Example of User-defined Filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=GLwRdaZIsxZ0P25o&t=2042)):
+1.  Full Splice Match Category:
+    -   Isoforms must not be a potential intra-priming product.They should have less than 60 percent of genomic adenines in the downstream 20 BP window.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/Weixin%20Image_20231023103609.jpg)
+
+2.  Incomplete Splice Match Category:
+    -   Isoform must be larger than two kilobases and shorter than 15 kilobases.
+    -   Must be cataloged within the three prime fragments, five Prime fragments, or internal fragment subcategories.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/Weixin%20Image_202310231036091.jpg)
+
+3.  Novel In the Catalog Category:
+    -   All splice junctions should be canonical or covered by at least 10 short reads.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/Weixin%20Image_20231023103608.jpg)
+
+4.  Novel Not in the Catalog Category:
+    -   All splice junctions should be canonical.
+    -   The absolute distance to the closest annotated transcriptional start sites and transcriptional termination sites must be 50 BP or less or covered by at least 10 short reads and the absolute distance to the closest annotated transcriptional start sites and transcriptional termination sites must be 50 BP or less.
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/Weixin%20Image_20231023103607.jpg)
+
+5.  Rest of the Categories:
+
+    -   Transcripts will be kept if:
+        -   They are not suspected of being an RT switching artifact.
+        -   All of their splice junctions are canonical.
+        -   The transcript is coding.
+        -   It is not an intra-priming product.
+        -   It is not a mono exon transcript.
+
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/Weixin%20Image_20231023103605.jpg)
 
 An example JSON filter is provided that defines rules for different isoform categories, including "full-splice_match", "incomplete-splice_match", "novel_in_catalog", "novel_not_in_catalog", and "rest". This filter specifies various conditions for keeping isoforms, such as avoiding potential intrapriming products, setting length thresholds, and requiring canonical splice junctions.
 
 In summary, SQANTI3 provides a flexible way for users to filter their transcriptomes based on specific criteria to curate high-quality transcript sets. This is facilitated through easy-to-define JSON-based rule sets.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/rules_filter_basic.png)
 
-### SQANTI3 Machine Learning Filter
+### SQANTI3 Machine Learning Filter 
 
 SQANTI3 has enhanced its machine learning-based filter (ML filter) from its predecessors. The filter, rooted in a random forest classifier, discerns between true isoforms and artifacts. The training relies on SQANTI3's QC attributes and the selection of true positive (TP) and true negative (TN) isoform sets. Users can now define these sets or let the software automatically pick them based on SQANTI3's classifications. By default, the filter considers NNC non-canonical isoforms as TN and reference match (RM) subcategories as TP. There's a balance in set size for training, and a default threshold is set where the transcript's likelihood of being a genuine isoform must be ≥0.7. Users can adjust this threshold and specify which isoforms are included or excluded. The filter now benefits from new validation metrics and additional data like CAGE-seq peaks, the short read-based TSS ratio metric, polyA motif details, and Quant-seq peaks. This allows for better artifact detection. Rules for model training can be customized to avoid overfitting. The classifier's output modifies the original `*_classification.txt` file to produce a `*_MLresult_classification.txt` file.
 
