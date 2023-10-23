@@ -164,17 +164,17 @@ SQANTI3 sorts each isoform by comparing it to a known reference transcript. Here
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-02-01.png)
 
 ##### NIC (Novel In Catalog) Subcategories & NNC (Novel Not in Catalog) Subcategories:
-> NIC (Novel In Catalog): The query isoform doesn't match FSM or ISM, but combines known donor/acceptor sites.
+> NIC (Novel In Catalog): The term "Novel In Catalog" (NIC) refers to a subtype of novel isoforms that are characterized by their utilization of known splice junctions. While the junctions, which are pairs of donor-acceptor sites, are previously identified and cataloged, the specific combinations in which these junctions are assembled in the isoform are novel. Essentially, NIC represents isoforms that employ previously recognized junctions in a unique or previously undocumented manner.
 
-> NNC (Novel Not in Catalog): The query isoform, lacking FSM or ISM matches, has at least one unannotated donor or acceptor site.
+> NNC (Novel Not in Catalog): The "Novel Not in Catalog" (NNC) denotes a subtype of novel isoforms where at least one of the splice sites, either donor or acceptor, is entirely novel and has not been cataloged previously. Even if the other splice sites involved are known, the presence of a novel splice site means that the isoform falls under the NNC category. This subtype signifies isoforms that introduce new splicing patterns to the catalog due to the presence of previously unidentified splice sites.
 
-* NIC Combination of known SJ: In this category, the query isoform doesn't exactly match Full Splice Match (FSM) or Incomplete Splice Match (ISM). However, it is formed by combining known splice junctions. In essence, even though the particular arrangement of splice junctions in the isoform is novel, all the individual splice junctions themselves have been previously cataloged.
+* NIC Combination of known SJ: In this category, the query isoform is formed by combining known splice junctions. In essence, even though the particular arrangement of splice junctions in the isoform is novel, all the individual splice junctions themselves have been previously cataloged.
 
-* NIC Combination of known splice site: This refers to a query isoform that, while not aligning to FSM or ISM, is composed of known splice sites. Splice sites are specific nucleotide sequences at the ends of introns that signal the splicing machinery. A splice site can be either a donor (at the start of an intron) or an acceptor (at the end of an intron). Even if the precise configuration or combination in the isoform hasn't been seen before, the individual splice sites have been documented previously.
+* NIC Combination of known splice site: This refers to a query isoform composed of known splice sites. Splice sites are specific nucleotide sequences at the ends of introns that signal the splicing machinery. A splice site can be either a donor (at the start of an intron) or an acceptor (at the end of an intron). Even if the precise configuration or combination in the isoform hasn't been seen before, the individual splice sites have been documented previously.
 
-* NIC Intron Retention: This scenario involves a query isoform that doesn't match FSM or ISM but retains an intron that is usually spliced out in other known isoforms. This means that while the exon combinations might be familiar, the inclusion of an intron, which typically gets removed during RNA splicing, renders the isoform novel. However, since the retained intron is cataloged, it falls under the NIC category.
+* NIC Intron Retention: This scenario involves a query NIC isoform that retains an intron that is usually spliced out in other known isoforms.
 
-* NIC Mono-exon: A mono-exon refers to an RNA isoform that consists of a single exon without any introns. In the context of NIC, it means that the query isoform doesn't match FSM or ISM, but this single exon configuration is made of known splice sites, and there is no inclusion of any novel splice junctions or sites. Essentially, the isoform is a continuous stretch of coding or non-coding RNA that has been previously documented, even if this precise manifestation is new.
+* NIC Mono-exon: This scenario involves a NIC isoform that consists of a single exon without any introns.
 
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/classification/sqanti_category-03-01.png)
 
