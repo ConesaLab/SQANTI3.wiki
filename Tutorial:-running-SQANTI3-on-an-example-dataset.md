@@ -261,15 +261,15 @@ RT-switching refers to the "jumping" or switching of the reverse transcriptase e
 1. Novel Splice Junctions Appear: When the cDNA, which has undergone RT-switching, is sequenced or mapped, it might appear as though it has novel splice junctions. These are not true biological splice junctions but are artifacts caused by the RT-switching event.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/rt-switching/rt_switching_new-01.png)
 
-## Executing and Understanding SQANTI3 Filter  <a name="Executing-and-Understanding-SQANTI3-Filter"></a> ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=o0pNSzsqYWdkYs9F&t=1926))
+## 4. Executing and Understanding SQANTI3 Filter  <a name="Executing-and-Understanding-SQANTI3-Filter"></a> ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=o0pNSzsqYWdkYs9F&t=1926))
 
 SQANTI3 has enhanced its filtering capabilities by improving its machine learning-based filter and introducing a flexible rules-based strategy, allowing users to discern between true isoforms and artifacts more accurately.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/outline.png)
 
-### SQANTI3 rules filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=0hyqIzRgPY1m6WSU&t=1950))
+### 4.1 SQANTI3 rules filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=0hyqIzRgPY1m6WSU&t=1950))
 SQANTI3 has introduced a rules-based strategy for filtering, especially when defining TP and TN sets is challenging. Here, a JSON file is used to specify the characteristics of a reliable isoform. The file has rules and requisites, with each rule consisting of multiple requisites. All requisites of a rule must be met for a transcript to be deemed true. Multiple rules for the same category are evaluated independently, and a transcript only needs to pass one of these rules. The default filter has specific sets of rules for different transcript categories, but users can define their criteria for more tailored results.
 
-#### Rules filter example:
+#### 4.1.1 Rules filter example:
 
 To filter a classification file and generate outputs with the prefix "filtered_results", you can use:
 ```bash
@@ -277,11 +277,11 @@ python sqanti3_filter.py rules path/to/classification.txt -o filtered_results
 ```
 > Note: this will apply default filters and produce filtered files with the "filtered_results" prefix in the directory where the script is run.
 
-#### Positional Argument:
+#### 4.1,2 Positional Argument:
 
 - `sqanti_class`: Path to the SQANTI3 QC classification file.
 
-#### Optional Arguments:
+#### 4.1.3 Optional Arguments:
 
 - `-h`, `--help`: Displays help message and exits.
 - `--isoAnnotGFF3 ISOANNOTGFF3`: Path to the isoAnnotLite GFF3 file that is to be filtered.
@@ -295,7 +295,7 @@ python sqanti3_filter.py rules path/to/classification.txt -o filtered_results
 - `--skip_report`: When supplied, the filter will not generate a report.
 - `-j JSON_FILTER`, `--json_filter JSON_FILTER`: Specifies the JSON file where filtering rules are expressed. By default, the filter uses `utilities/filter/filter_default.json`.
 
-#### Understand how to create SQANTI3 rules 
+#### 4.1.4 Understand how to create SQANTI3 rules 
 ##### Creating Custom Filters:
 
 -   Starting with SQANTI3 version 5.0, users can specify any number of filtering rules in a JSON file.
@@ -303,6 +303,8 @@ python sqanti3_filter.py rules path/to/classification.txt -o filtered_results
     -   Rules for a category are treated as logical OR.
     -   Requisites within a rule are treated as logical AND.
 -   The "rest" category can be used to specify rules for all other unspecified categories.
+
+![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/rules_filter_basic.png)
 
 ##### Rule Structure in JSON:
 
@@ -343,22 +345,21 @@ python sqanti3_filter.py rules path/to/classification.txt -o filtered_results
 An example JSON filter is provided that defines rules for different isoform categories, including "full-splice_match", "incomplete-splice_match", "novel_in_catalog", "novel_not_in_catalog", and "rest". This filter specifies various conditions for keeping isoforms, such as avoiding potential intrapriming products, setting length thresholds, and requiring canonical splice junctions.
 
 In summary, SQANTI3 provides a flexible way for users to filter their transcriptomes based on specific criteria to curate high-quality transcript sets. This is facilitated through easy-to-define JSON-based rule sets.
-![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/rules_filter_basic.png)
 
-### SQANTI3 Machine Learning Filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=qWoE7_88BuT2Wiop&t=2141))
+### 4.2 SQANTI3 Machine Learning Filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=qWoE7_88BuT2Wiop&t=2141))
 
 SQANTI3 has enhanced its machine learning-based filter (ML filter) from its predecessors. The filter, rooted in a random forest classifier, discerns between true isoforms and artifacts. The training relies on SQANTI3's QC attributes and the selection of true positive (TP) and true negative (TN) isoform sets. Users can now define these sets or let the software automatically pick them based on SQANTI3's classifications. By default, the filter considers NNC non-canonical isoforms as TN and reference match (RM) subcategories as TP. There's a balance in set size for training, and a default threshold is set where the transcript's likelihood of being a genuine isoform must be ≥0.7. Users can adjust this threshold and specify which isoforms are included or excluded. The filter now benefits from new validation metrics and additional data like CAGE-seq peaks, the short read-based TSS ratio metric, polyA motif details, and Quant-seq peaks. This allows for better artifact detection. Rules for model training can be customized to avoid overfitting. The classifier's output modifies the original `*_classification.txt` file to produce a `*_MLresult_classification.txt` file.
 
-#### Example command:
+#### 4.2.1 Example command:
 ```bash
 python sqanti3_filter.py ml path/to/classification.txt
 ```
 
-#### Positional Argument:
+#### 4.2.2 Positional Argument:
 
 -   `sqanti_class`: SQANTI3 QC classification file.
 
-#### Optional Arguments:
+#### 4.2.3 Optional Arguments:
 
 -   `--isoAnnotGFF3`: Specifies the isoAnnotLite GFF3 file to be filtered.
 -   `--isoforms`: Designates the fasta/fastq isoform file for filtering.
@@ -384,7 +385,7 @@ For an in-depth understanding of each parameter, you can delve into the detailed
 
 Additionally, certain columns from the classification table are omitted before running the SQANTI3 ML filter. Users have the liberty to exclude more columns if needed. There's an intra-priming filter included in the script and options to enforce the removal or retention of specific isoform groups.
 
-#### Understand how the machine learning filter works
+#### 4.2.4 Understand how the machine learning filter works
 
 In machine learning, especially for supervised learning tasks, training data is pivotal. The model's ability to accurately predict or classify unseen data depends largely on the quality and quantity of the training data. In the context of the SQANTI3's machine learning filter, let's delve deeper into the nuances of training data and the model.
 
@@ -427,14 +428,14 @@ Excluding Data Columns: For preventing overfitting during model training, users 
 
 > Note The random forest classifier has specific scenarios where it might not run, so be mindful of exceptions.
 
-## Executing and Understanding SQANTI3 Rescue <a name="Executing-and-Understanding-SQANTI3-Rescue"></a>([Video link for this part](https://youtu.be/TTjDAwuhB68?si=oVd2xDOyaJ3xODJj&t=2358))
+## 5. Executing and Understanding SQANTI3 Rescue <a name="Executing-and-Understanding-SQANTI3-Rescue"></a>([Video link for this part](https://youtu.be/TTjDAwuhB68?si=oVd2xDOyaJ3xODJj&t=2358))
 
 The SQANTI3 rescue module is designed to prevent the loss of transcripts from long-read data that could not be accurately processed. It aims to identify valid transcript models for transcripts initially discarded due to potential artifacts after filtering using the SQ3 filter module.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/rescue/sqanti3_rescue.png)
 
-#### Example command:
+#### 5.1 Example command:
 
-##### Rules-based rescue 
+##### 5.1.1 Rules-based rescue 
 For this example, let's assume the following:
 -   We're going to use the rules-based rescue (`rules`).
 -   The path to the FASTA file generated by SQANTI3 QC is `/path/to/isoforms_corrected.fasta`.
@@ -462,7 +463,7 @@ sqanti3_rescue.py rules\
 /path/to/filter_classif.txt`
 ```
 
-##### Machine learning-based rescue
+##### 5.1.2 Machine learning-based rescue
 For this example, let's assume the following for machine learning rescue:
 -   The path to the FASTA file generated by SQANTI3 QC is `/path/to/isoforms_corrected.fasta`.
 -   The path to the GTF file output by SQANTI3 filter is `/path/to/filtered.gtf`.
@@ -494,12 +495,12 @@ sqanti3_rescue.py ml \
 /path/to/ml_filter_classif.txt
 ```
 
-#### The Main Principles of SQANTI3 rescue:
+#### 5.2 The Main Principles of SQANTI3 rescue:
 
 1.  Consistent Quality: Rescued transcript models should satisfy the quality control (QC) standards set during the filtering phase.
 2.  Non-redundancy: If the replacement transcript (identified for an artifact) already exists in the filtered transcriptome, it isn't added again.
 
-#### Understand the Process of SQANTI3 rescue:
+#### 5.3 Understand the Process of SQANTI3 rescue:
 
 1.  Automatic Rescue:
 
