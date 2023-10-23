@@ -208,7 +208,7 @@ Polyadenylation (polyA) Motif Detection:
 
 Quant-seq Data Support (polyA site data):
 * What: Quant-seq is a method to sequence the 3' ends of RNAs and is used to validate the 3' ends obtained from other sequencing methods. If Quant-seq data is available, SQANTI3 considers it as orthogonal evidence to validate the TTS of a transcript.
-* Why: Quant-seq specifically targets the 3' end of transcripts, making it a reliable method to validate TTS. If both long-read sequencing (like from PacBio) and Quant-seq point to the same TTS, confidence in that TTS's accuracy increases. However, the text does mention that Quant-seq requires higher expression of an alternative transcription start site (TSS) isoform to call a polyA site, so it might not validate TTSs for lower expressed isoforms. This is where the polyA motif check can still provide support, even when Quant-seq does not.
+* Why: Quant-seq specifically targets the 3' end of transcripts, making it a reliable method to validate TTS. If both long-read sequencing (like from PacBio) and Quant-seq point to the same TTS, confidence in that TTS's accuracy increases. 
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/common/sqanti_qc_common-02-02-02-02-01.png)
 
 #### 3.2.3 SQANTI3 Splicing junction classification ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=ac8uTFlKdvqMlkq8&t=1388))
