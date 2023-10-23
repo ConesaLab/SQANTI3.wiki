@@ -261,7 +261,7 @@ RT-switching refers to the "jumping" or switching of the reverse transcriptase e
 1. Novel Splice Junctions Appear: When the cDNA, which has undergone RT-switching, is sequenced or mapped, it might appear as though it has novel splice junctions. These are not true biological splice junctions but are artifacts caused by the RT-switching event.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/qc/rt-switching/rt_switching_new-01.png)
 
-## Executing and Understanding SQANTI3 Filter ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=o0pNSzsqYWdkYs9F&t=1926))
+## Executing and Understanding SQANTI3 Filter  <a name="Executing-and-Understanding-SQANTI3-Filter"></a> ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=o0pNSzsqYWdkYs9F&t=1926))
 
 SQANTI3 has enhanced its filtering capabilities by improving its machine learning-based filter and introducing a flexible rules-based strategy, allowing users to discern between true isoforms and artifacts more accurately.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/filter/outline.png)
@@ -427,7 +427,7 @@ Excluding Data Columns: For preventing overfitting during model training, users 
 
 > Note The random forest classifier has specific scenarios where it might not run, so be mindful of exceptions.
 
-## Executing and Understanding SQANTI3 Rescue ([Video link for this part](https://youtu.be/TTjDAwuhB68?si=oVd2xDOyaJ3xODJj&t=2358))
+## Executing and Understanding SQANTI3 Rescue <a name="Executing-and-Understanding-SQANTI3-Rescue"></a>([Video link for this part](https://youtu.be/TTjDAwuhB68?si=oVd2xDOyaJ3xODJj&t=2358))
 
 The SQANTI3 rescue module is designed to prevent the loss of transcripts from long-read data that could not be accurately processed. It aims to identify valid transcript models for transcripts initially discarded due to potential artifacts after filtering using the SQ3 filter module.
 ![](https://github.com/TianYuan-Liu/SQANTI_tutorial/blob/main/rescue/sqanti3_rescue.png)
