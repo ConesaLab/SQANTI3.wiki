@@ -67,7 +67,7 @@ or [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-sup
 Please, follow the steps here to ensure an error-free installation. 
 All the dependencies will be installed automatically in a conda environment, 
 except for cDNA_Cupcake (more details in step 5). 
-The installation will be done just once. When the environment has been entirely built, 
+The installation will be done just once and it usually takes less than 10 minutes to be installed. This approach has been tested successfully macOS and Linux-based operating systems. When the environment has been entirely built, 
 you just need to activate the conda environment of SQANTI3 and run it!
 
 
