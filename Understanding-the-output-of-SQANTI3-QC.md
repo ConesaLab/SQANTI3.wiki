@@ -170,8 +170,8 @@ The output `_classification.txt` has the following fields:
 39. `seq_A_downstream_TTS`: sequence of the downstream 20 bp window.
 40. `dist_to_CAGE_peak`: distance to closest TSS based on CAGE Peak data. Negative means upstream of TSS and positive means downstream of TSS. Strand-specific. SQANTI3 only searches for nearby CAGE Peaks within 10000 bp of the PacBio transcript start site. Will be `NA` if none are found within 10000 bp.
 41. `within_CAGE_peak`: TRUE if the transcript start site is within a CAGE Peak. 
-42. `dist_to_polyA_site`: distance to the closest polyA site.
-43. `within_polyA_site`: TRUE if the transcript start site is within a polyA site.
+42. `dist_to_polyA_site`: distance to the closest polyA site, based on polyA site data (e.g. Quant-seq).
+43. `within_polyA_site`: TRUE if the transcript start site is within a polyA site, retrieved from polyA site data (e.g. Quant-seq).
 44. `polyA_motif`: if `--polyA_motif_list` is given, shows the top ranking polyA motif found within 50 bp upstream of end.
 45. `polyA_dist`: if `--polyA_motif_list` is given, shows the location of the  last base of the hexamer. Position 0 is the putative poly(A) site. This distance is hence always negative because it is upstream. 
 46. `polyA_motif_found`: TRUE if a polyA motif given via `--polyA_motif_list` is detected in the 3'end of the transcript.  
