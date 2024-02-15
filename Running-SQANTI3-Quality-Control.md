@@ -97,7 +97,7 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   --min_ref_len MIN_REF_LEN
-                        Minimum reference transcript length (default: 200 bp)
+                        Minimum reference transcript length (default: 0 bp)
 
   --force_id_ignore     Allow the usage of transcript IDs non related with 
                         PacBio's nomenclature (PB.X.Y)
@@ -287,8 +287,8 @@ Please note that, if you are going to use the `--short_reads` option, you should
 ### Short read isoform expression
 
 Users can supply their pre-computed isoform expression via the `--expression` argument. Depending on whether this information is provided as one or multiple files, two formats are supported: 
-- If you input **one expression file per sample**, you can provide several expression data files as a chain of comma-separated paths or by providing a directory were ONLY expression data is present. Accepted formats include the output of Kallisto and RSEM (see below).
-- Alternatively, it is possible to provide a **pre-computed expression matrix**. The matrix should be a tab-separated file with transcripts as rows and samples/replicates as columns. Transcript idientifiers must match the ones included in the input long read-defined transcriptome, and the name for that column must be `ID`. The rest of the columns in the header can be named as desired, and should correspond to the sample/replicate identifier.
+- If you input **one expression file per sample**, you can provide several expression data files as a chain of comma-separated paths or by providing a directory where ONLY expression data is present. Accepted formats include the output of Kallisto and RSEM (see below).
+- Alternatively, it is possible to provide a **pre-computed expression matrix**. The matrix should be a tab-separated file with transcripts as rows and samples/replicates as columns. Transcript identifiers must match the ones included in the input long read-defined transcriptome, and the name for that column must be `ID`. The rest of the columns in the header can be named as desired, and should correspond to the sample/replicate identifier.
 
 #### Kallisto expression files
 
