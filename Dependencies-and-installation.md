@@ -165,13 +165,14 @@ SQANTI3 on **MacOS**, you must remove the `utilities/gtfToGenePred` file and dow
 Finally, users need to [install cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#install). Check that you have activated the `SQANTI3.env` environment and then proceed with the following commands:
 
 ```
-(SQANTI3.env)$ git clone https://github.com/Magdoll/cDNA_Cupcake.git
+(SQANTI3.env)$ git clone https://github.com/ConesaLab/cDNA_Cupcake.git
 (SQANTI3.env)$ cd cDNA_Cupcake
 (SQANTI3.env)$ python setup.py build
 (SQANTI3.env)$ python setup.py install
 ```
 
 Now you are all set up! No further installation of SQANTI3 is required, and the scripts can be run directly using python. 
+cDNA_Cupcake was developed by @Magdoll, however, since the software is no longer being maintained, we install the forked version hosted at the ConesaLab github to avoid compatibility issues.
 
 See detailed instructions to run [SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) 
 and the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) in the dedicated wiki pages.
