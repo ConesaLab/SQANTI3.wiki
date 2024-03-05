@@ -145,7 +145,7 @@ the artifacts in the reference transcriptome and add them to the
 transcriptome.
 
 positional arguments:
-  {ml,rules}
+  {ml,rules}  
 
 optional arguments:
   -h, --help  show this help message and exit
@@ -203,7 +203,18 @@ Rescue for rules-filtered transcriptomes.
 
 positional arguments:
   sqanti_filter_classif
-                        SQANTI filter (ML or rules) output classification file.
+                        SQANTI filter (ML or rules) output classification file.  
+  
+compulsory arguments:  
+  -f REFGENOME, --refGenome REFGENOME
+                        Full path to reference genome FASTA used when 
+                        running SQANTI3 QC. 
+  -o OUTPUT, --output OUTPUT
+                        Prefix for output files.
+  -j JSON, --json JSON  Full path to the JSON file including the rules used when 
+                        running the SQANTI3 rules filter. IMPORTANT: if filter was 
+                        run with default options, the file is stored in: 
+                        utilities/filter/filter_default.json
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -213,22 +224,15 @@ optional arguments:
   -g REFGTF, --refGTF REFGTF
                         Full path to reference transcriptome GTF used when 
                         running SQANTI3 QC.
-  -f REFGENOME, --refGenome REFGENOME
-                        Full path to reference genome FASTA used when 
-                        running SQANTI3 QC.
   -k REFCLASSIF, --refClassif REFCLASSIF
                         Full path to the classification file obtained when 
                         running SQANTI3 QC on the reference transcriptome.
   -e {all,fsm,none}, --rescue_mono_exonic {all,fsm,none}
                         Whether or not to include mono-exonic artifacts in 
                         the rescue. Options include: none, fsm and all (default).
-  -o OUTPUT, --output OUTPUT
-                        Prefix for output files.
   -d DIR, --dir DIR     Directory for output files. Default: Directory where 
                         the script was run.
   -v, --version         Display program version number.
-  -j JSON, --json JSON  Full path to the JSON file including the rules used when 
-                        running the SQANTI3 rules filter.
 
 ```
 
