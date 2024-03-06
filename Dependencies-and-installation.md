@@ -143,8 +143,11 @@ However, if you experience errors running SQANTI3 after downloading a new versio
 <a name="install3"/>
 
 ### 3. Installing gtfToGenePred
+  
+For **Linux** users, the right version of gtfToGenePred is already in the `utilities` folder. However, if you are running 
+SQANTI3 on **MacOS**, you must remove the `utilities/gtfToGenePred` file and download the Mac version [here](https://hgdownload.soe.ucsc.edu/admin/exe/macOSX.x86_64/).  
 
-SQANTI requires manual installation of [gtfToGenePred](https://bioconda.github.io/recipes/ucsc-gtftogenepred/README.html).
+If you are not working on a Linux system, SQANTI requires manual installation of [gtfToGenePred](https://bioconda.github.io/recipes/ucsc-gtftogenepred/README.html).
 This tool seems to have some issues with Python 3.7 (or openssl) when installed via conda.
 At this point, the easiest solution is to download it from the [UCSC website](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/) 
 and add it to the `SQANTI3/utilities` folder you will need to make the file executable) or to your `PATH` variable. 
@@ -153,9 +156,6 @@ and add it to the `SQANTI3/utilities` folder you will need to make the file exec
 wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred -P <path_to>/SQANTI3/utilities/
 chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred 
 ```
-
-For **Linux** users, the right version of gtfToGenePred is already in the `utilities` folder. However, if you are running 
-SQANTI3 on **MacOS**, you must remove the `utilities/gtfToGenePred` file and download the Mac version [here](https://hgdownload.soe.ucsc.edu/admin/exe/macOSX.x86_64/).
 
 
 <a name="install4"/>
