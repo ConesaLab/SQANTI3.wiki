@@ -215,9 +215,6 @@ compulsory arguments:
                         running the SQANTI3 rules filter. IMPORTANT: if filter was 
                         run with default options, the file is stored in: 
                         utilities/filter/filter_default.json
-
-optional arguments:
-  -h, --help            show this help message and exit
   --isoforms ISOFORMS   FASTA file output by SQANTI3 QC (*_corrected.fasta), 
                         i.e. the full long read transcriptome.
   --gtf GTF             GTF file output by SQANTI3 filter (*.filtered.gtf).
@@ -227,11 +224,14 @@ optional arguments:
   -k REFCLASSIF, --refClassif REFCLASSIF
                         Full path to the classification file obtained when 
                         running SQANTI3 QC on the reference transcriptome.
+  -d DIR, --dir DIR     Directory for output files. Default: Directory where 
+                        the script was run.
+
+optional arguments:
+  -h, --help            show this help message and exit
   -e {all,fsm,none}, --rescue_mono_exonic {all,fsm,none}
                         Whether or not to include mono-exonic artifacts in 
                         the rescue. Options include: none, fsm and all (default).
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where 
-                        the script was run.
   -v, --version         Display program version number.
 
 ```
