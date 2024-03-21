@@ -97,7 +97,7 @@ For general users, we recommend downloading the SQANTI3 repository as follows:
 
 ```
 wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.tar.gz
-tar -xvf v5.2.tar.gz
+tar -xf v5.2.tar.gz
 ```
 
 If you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
@@ -119,9 +119,9 @@ environment including all required packages. All you need to do is run the `SQAN
 you can find in the main SQANTI folder: 
 
 ```
-cd SQANTI3
+cd SQANTI3-5.2
 conda env create -f SQANTI3.conda_env.yml
-source activate SQANTI3.env
+conda activate SQANTI3.env
 ```
 
 This script contains all the information required to install the SQANTI3 dependencies. 
