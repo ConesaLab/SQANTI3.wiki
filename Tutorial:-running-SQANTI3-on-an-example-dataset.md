@@ -22,7 +22,7 @@ The document is structured to guide users through various aspects of the SQANTI3
 #### 1.1 Dependencies 
 
 - General: Perl, Minimap2, Python (3.7), R (>= 3.4.0), kallisto, samtools, STAR, uLTRA, deSALT, pip
-- Python Libraries: bx-python, BioPython, BCBioGFF, [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#install), cython, NumPy, pysam, pybedtools, psutil, pandas, scipy
+- Python Libraries: bx-python, BioPython, BCBioGFF, cython, NumPy, pysam, pybedtools, psutil, pandas, scipy
 - R Libraries: R packages for `sqanti3_qc.py` and `sqanti3_filter.py` (installed with conda environment)
 
 #### 1.2 Installation
@@ -51,14 +51,6 @@ The document is structured to guide users through various aspects of the SQANTI3
     ```bash
     wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred -P <path_to>/SQANTI3/utilities/
     chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred
-    ```
-
-1.2.5 **cDNA_Cupcake**: Clone [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake), build, and install:
-    ```bash
-    git clone https://github.com/Magdoll/cDNA_Cupcake.git
-    cd cDNA_Cupcake
-    python setup.py build
-    python setup.py install
     ```
 
 ## 2. Example Dataset Overview  <a name="Example-Dataset-Overview"></a>
