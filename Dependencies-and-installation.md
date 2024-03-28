@@ -38,7 +38,6 @@ Non-comprehensive list of the main dependencies for SQANTI3:
 * bx-python
 * BioPython
 * BCBioGFF
-* [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#install)
 * cython
 * NumPy
 * pysam
@@ -62,11 +61,9 @@ Non-comprehensive list of the main dependencies for SQANTI3:
 
 We recommend using Anaconda to substantially facilitate installation of all Python dependencies. 
 Probably you already have Anaconda installed because you use 
-[BioConda IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq) 
-or [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step). 
+[BioConda IsoSeq(3)](https://github.com/PacificBiosciences/IsoSeq). 
 Please, follow the steps here to ensure an error-free installation. 
-All the dependencies will be installed automatically in a conda environment, 
-except for cDNA_Cupcake (more details in step 5). 
+All the dependencies will be installed automatically in a conda environment. 
 The installation will be done just once and it usually takes less than 10 minutes to be installed. This approach has been tested successfully macOS and Linux-based operating systems. When the environment has been entirely built, 
 you just need to activate the conda environment of SQANTI3 and run it!
 
