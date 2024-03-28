@@ -91,13 +91,13 @@ If you have not installed Anaconda, the generic installer for Linux OS can be fo
 ### 1. Downloading SQANTI3
 
 Next, download the [latest stable SQANTI3 release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2). 
-As of October 4th 2023, the **current version is v5.2**.
+As of March 28th 2024, the **current version is v5.2.1**.
 
 For general users, we recommend downloading the SQANTI3 repository as follows:
 
 ```
-wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.tar.gz
-tar -xf v5.2.tar.gz
+wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.1.tar.gz
+tar -xf v5.2.1.tar.gz
 ```
 
 If you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
@@ -119,7 +119,7 @@ environment including all required packages. All you need to do is run the `SQAN
 you can find in the main SQANTI folder: 
 
 ```
-cd SQANTI3-5.2
+cd SQANTI3-5.2.1
 conda env create -f SQANTI3.conda_env.yml
 conda activate SQANTI3.env
 ```
@@ -159,41 +159,3 @@ chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred
 
 
 <a name="install4"/>
-
-### 4. Installing cDNA_Cupcake
-
-Finally, users need to [install cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#install). Check that you have activated the `SQANTI3.env` environment and then proceed with the following commands:
-
-```
-(SQANTI3.env)$ git clone https://github.com/ConesaLab/cDNA_Cupcake.git
-(SQANTI3.env)$ cd cDNA_Cupcake
-(SQANTI3.env)$ python setup.py build
-(SQANTI3.env)$ python setup.py install
-```
-
-Now you are all set up! No further installation of SQANTI3 is required, and the scripts can be run directly using python. 
-cDNA_Cupcake was developed by @Magdoll, however, since the software is no longer being maintained, we install the forked version hosted at the ConesaLab github to avoid compatibility issues.
-
-See detailed instructions to run [SQANTI3 quality control](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control) 
-and the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) in the dedicated wiki pages.
-
-
-<a name="install4.1"/>
-
-**4.1. cDNA_Cupcake installation troubleshooting**
-
-Some users have encountered the following **Cython compiler error** during `python setup.py build`:
-
-```
-Error compiling Cython file:
-------------------------------------------------------------
-                exon_tree.insert_interval(Interval(e_start+offset, i+offset, index))
-                index += 1
-                tag = False
-            elif baseC[i] > 0 and (altC_pos[i] > threshSplit or altC_neg[i+1] < -threshSplit): # alt. junction found!
-                # end the current exon at i and start a new one at i + 1
-                print "alt. junction found at", i
-                      ^
-```
-
-If this happens, you should use the solution in issue [#208](https://github.com/ConesaLab/SQANTI3/issues/208#issuecomment-1649620300) to proceed with the installation.
