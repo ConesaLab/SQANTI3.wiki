@@ -91,6 +91,8 @@ options:
   -h, --help            show this help message and exit
   --min_ref_len MIN_REF_LEN
                         Minimum reference transcript length (default: 0 bp)
+                        If supplied, all isoforms matching reference < min_ref_len 
+                        are recorded to *_omitted_due_to_min_ref_len.txt file
 
   --force_id_ignore     Allow the usage of transcript IDs non related with 
                         PacBio's nomenclature (PB.X.Y)
