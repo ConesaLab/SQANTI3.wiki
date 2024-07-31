@@ -34,10 +34,10 @@ The document is structured to guide users through various aspects of the SQANTI3
     conda update conda
     ```
 
-1.2.2 **SQANTI3**: Download [SQANTI3 v5.2](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2) and extract:
+1.2.2 **SQANTI3**: Download [SQANTI3 v5.2.2](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2.2) and extract:
     ```bash
-    wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.tar.gz
-    tar -xvf v5.2.tar.gz
+    wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.2.tar.gz
+    tar -xvf v5.2.2.tar.gz
     cd SQANTI3
     ```
 
