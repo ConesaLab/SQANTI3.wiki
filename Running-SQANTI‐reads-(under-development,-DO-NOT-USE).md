@@ -166,3 +166,10 @@ The design file will be modified to include all initial columns (e.g. sampleID, 
 
 - sqantiReads_plots.pdf: Pdf file with one output plot visualizing QC metrics per page.
 - sqantiReads_annotation_plots.pdf: Pdf file with one output plot visualizing underannotation metrics per page.
+
+## Citing SQANTI-reads
+If you are using SQANTI-reads, please cite:
+Keil N, Monzó C, McIntyre L, Conesa A (2024). SQANTI-reads: a tool for the quality assessment of long read data in multi-sample lrRNA-seq experiments. BioRxiv. DOI: 10.1101/2024.08.23.609463
+
+SQANTI-reads is based, and uses SQANTI3, please also cite:
+Pardo-Palacios FJ, Arzalluz-Luque A, Kondratova L, Salguero P, Mestre-Tomás J, Amorín R, Estevan-Morió E, Liu T, Nanni A, McIntyre L, Tseng E, Conesa A (2024). SQANTI3: curation of long-read transcriptomes for accurate identification of known and novel isoforms. Nature Methods, 21, 793-797. DOI: 10.1038/s41592-024-02229-2
