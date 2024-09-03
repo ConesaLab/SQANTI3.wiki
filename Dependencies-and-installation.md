@@ -183,6 +183,10 @@ docker run -it -v <my-project-path>:/data2 SQANTI3:5.2.2 sqanti4_qc.py <sqanti_q
 
 ### Docker miniFAQ
 
+* **I'm having trouble to build the docker image on my Mac**
+
+Building the image on Mac systems may require adding the "--platform linux/amd64" parameter when building the image.
+
 * **Can I use a singularity image instead of docker?** 
 
 Once the docker image is built, you can turn it into a singularity image:
