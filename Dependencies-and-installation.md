@@ -199,6 +199,6 @@ singularity build sqanti3-5.2.2.sif docker-daemon://sqanti3:5.2.2
 This is the default behaviour of docker. The most straightforward way to solve it is by telling docker to execute the container with a especific user with -u parameter
 
 ```
-docker run -it -u $(id -u):$(id -g) sqanti3:5.2.2 sqanti3:5.2.2
+docker run -it -u $(id -u):$(id -g) sqanti3:5.2.2 <sqanti3_qc.py/sqanti3_filter.py/sqanti3_rescue.py>
 ```
 This command will execute the container with your current user, and thus, the resulting files will be owned by your user and group
