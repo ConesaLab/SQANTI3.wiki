@@ -1,19 +1,20 @@
-SQANTI3 can be run in any machine that can intall python, conda and the necessary dependencies. However, the time complexity and memory reuquirements can be very different according to the dataset analyzed.
+SQANTI3 can be run in any machine that can install python, conda and the necessary dependencies. However, the time complexity and memory requirements can be very different according to the dataset analyzed.
 
 To test the evolution of time and memory complexity as the dataset grows, one medium size transcriptome with 1.56 million transcripts and a big transciptome with almost 40 million transcripts were used
 
-# Time complexity
+# Time complexity (no parallelization)
 
 The necessary time to run Sqanti3 (QC, filter or rescue) increases linearly with the number of transcripts given in the input file (either .gtf or fastq). In this sense, SQANTI3 QC has a time complexity that differ in different stages:
 
 * Regarding the input transcriptome size, has a time complexity of **O(n)**, with n being the number of transcripts in the gtf or fastq input file
 * The longest step is usually the mapping of the short reads, which can take most of computation time if the transcriptome is small in comparison to the short reads files.
 
-# Memory complexity
+# Memory complexity (no parallelization)
 
-SQANTI3 can be used in most desktop and laptops for small and medium transcriptomes: a 1.56 million transcriptome requires about 5.8 GB, and and modern desktop or laptops have 8 GB of RAM; regardles, that may take a considerable amount of time, as this transcriptome took 16 minutes to be analyzed in an HPC environment.
+SQANTI3 can be used in most desktop and laptops for small and medium transcriptomes: a 1.56 million transcriptome requires about 5.8 GB, and modern desktop or laptops usually have 8 GB of RAM; regardless, that may take a considerable amount of time, as this transcriptome took 16 minutes to be analyzed in an HPC environment.
 
-In any case, some of the parameters used to run SQANTI3 required and increase amount of RAM, such as prividing a short reads to map.
+In any case, some of the parameters used to run SQANTI3 required and increase amount of RAM, such as providing a short reads to map.
+
 
 # Paralellization requirements
 
@@ -40,7 +41,7 @@ For the big (40 milion transcripts) dataset, time and memory skyrocketed:
 
 * This dataset took about 22 hours to be process without parallelization, requiring 23.89 GB of RAM. With this RAM usage, transcriptomes as big as this one tested might be the limit to process in desktop computers or laptops (as 32 GB is, usually, the maximum installed RAM in most standard computers).
 * With just 4-5 chunks, the time needed was reduced to approximately 10 hours, but the memory bumped int 100 GB of RAM;
-* An increase to 10 chunks required 200 GB, .
+* Increasing to 10 chunks required 200 GB.
 
 # Outliers
 
@@ -48,8 +49,8 @@ When testing the use of some chunks, some outliers were found in the dataset. In
 
 # Conclusions and recommendations
 
-Increasing the number of chunks used to paralellize can really speed SQANTI3 QC to take as low as 25% of the unparallelized time. However, the linear increase in memory requirements implies that this option should be use with care in situations in which memory might be a constraint to analyze the dataset. If SQANTI3 was to be used in a desktop, laptop or server with limited specifications, parallelization should be planned in small datasets, which may be fast enough even without parallelization. Medium or big datasets may be analyzed with 32 GB of RAM or more, but parallelization can be risky, and out of Memory errors may be common.
+Increasing the number of chunks used to parallelize can really speed SQANTI3 QC to take as low as 25% of non-parallelized time. However, the linear increase in memory requirements implies that this option should be use with care in situations in which memory might be a constraint to analyze the dataset. If SQANTI3 was to be used in a desktop, laptop or server with limited specifications, parallelization should be planned in small datasets, which may be fast enough even without parallelization. Medium or big datasets may be analyzed with 32 GB of RAM or more, but parallelization can be risky, and out of Memory errors may be common.
 
 Bigger datasets, such as the mentioned, are recommended to be executed in HPC systems if available, as RAM requirements and time needed to analyze them increase considerably. Using 5 or more cores with those datasets would require at least 100 GB of RAM
 
-Regardless of the situation, similar transcriptomes (in number of transcripts) should have a similar performance in time and memory when analyzed with the same parmeters; therefore, once you are confident the transcriptome is analyzed with a good, stable number of cores, other similar datasets should have similar requirements.
+Regardless of the situation, similar transcriptomes (in number of transcripts) should have a similar performance in time and memory when analyzed with the same parmeters; therefore, once you are confident the transcriptome is analyzed with a good, stable number of cores, other similar datasets should have similar requirements. This can be used to estimate how much RAM is needed and how many chunks should be used.
