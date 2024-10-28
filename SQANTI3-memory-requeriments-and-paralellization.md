@@ -45,7 +45,7 @@ For the big (40 milion transcripts) dataset, time and memory skyrocketed:
 
 # Outliers
 
-When testing the use of some chunks, some outliers were found in the dataset. In the medium dataset, analyzing the dataset using 5,6 or 15 chunks took longer than using 4 or 14 chunks, while memory usage increased. While the general trend does not change (a higher number of chunks reduce the overall time needed, but with a linear memory usage increase), this suggest that some trial-and-error might be needed to find the optimal number of chunks for each dataset.
+When testing the use of some chunks, some outliers were found in the dataset. In the medium dataset, analyzing the dataset using 5,6 or 15 chunks took longer than using 4 or 14 chunks, while memory usage increased. These results were consistent across several repetitions. While the general trend does not change (a higher number of chunks reduce the overall time needed, but with a linear memory usage increase), this suggest that some trial-and-error might be needed to find the optimal number of chunks for each dataset.
 
 # Conclusions and recommendations
 
