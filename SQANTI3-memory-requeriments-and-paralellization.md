@@ -20,13 +20,13 @@ In any case, some of the parameters used to run SQANTI3 required and increase am
 
 Using the -n option in chunks allows sqanti3 QC to work in parallel to accelerate the analysis. However, by doing so memory requirements increase in a considerable manner.
 
-For example, for a 1.56 million transcripts dataset used for testing parallelization process in a HPC, the relationship is linear (memory complexity is **O(n)**, n being how many chunks were used), while real time needed to process the dataset was reduced up to a 25% of the time
+For example, for a 1.56 million transcripts dataset used for testing parallelization process in a HPC, this memory cost is linear (memory complexity is **O(n)**, n being how many chunks were used), while real time needed to process the dataset was reduced up to a 25% of the time
 needed to process without parallelization.
 
 * This dataset took 1678 seconds (about 28 minutes) to process without parallelization, and required 5.87 GB of RAM.
-* Using -n 2 (dataset is splitted in 2 chunks and processed in parallel) reduced the time to 624 seconds (about 10 minutes), and increased memory to 8.12 GB. 
-* Using -n 7 reduced the time to 525s (about 8 and half minutes)
-* Increasing the number of chunks starts to increase the ram requirement while time needed would marginally increase. The minimum execution time is reached with about 20 chunks, which took 335 seconds and required 69.03 GB of RAM. More chunks increases RAM peak, but barely have an impact on time improvement.
+* Using -n 2 (splitting the dataset in 2 chunks and processing each one individually in parallel) reduced the time to 624 seconds (about 10 minutes), and increased memory to 8.12 GB. 
+* Splitting into 7 chunks only needed 525s (about 8 and half minutes), which slowly improves time until the dataset is splitted into 14 chunks, the optimal number for this dataset, which took 322 seconds and required 48 GB of RAM
+* From this moment onwards, adding more chunks improves marginally the time needed while RAM usage still grows linearly. In cases where memory is not a constrain and time is limited may be worthy to use as many chunks as your memory can hold.
 
 Time is greatly reduced just by using parallelization.
 
