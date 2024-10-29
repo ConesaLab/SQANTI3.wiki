@@ -8,7 +8,7 @@ The arguments are classified into:
 - Sqanti QC parameters
 - Sqanti filter parameters
 - Sqanti rescue parameters
-- Custom values for particular executions. They are usually not needed to change, but present for particular executions (such as using docker or singularity, having different parameters in filter and rescue).
+- Custom values for particular executions. They are usually not needed to change, but present for particular executions (such as using docker or singularity).
 
 * General arguments
 
@@ -146,7 +146,7 @@ rescue_ml_randomforest_rdata="${filter_ml_ouput_folder}/randomforest.RData"
 
 These values have been adjusted to allow execution of the whole pipeline and sharing references and common elements between the different steps, and specify the sqanti3 version you want to use. 
 
-Select the sqanti you prefer. If you wish it, you can use the docker image (or equivalent singularity image)
+Select the sqanti you prefer. If you wish it, you can use the docker image (or equivalent singularity image) by changing the python3 statement to a docker run command.
 ```
 sqanti3_qc="python3 sqanti3_qc.py"
 sqanti3_filter="python3 sqanti3_filter.py"
