@@ -146,23 +146,21 @@ rescue_ml_randomforest_rdata="${filter_ml_ouput_folder}/randomforest.RData"
 
 These values have been adjusted to allow execution of the whole pipeline and sharing references and common elements between the different steps, and specify the sqanti3 version you want to use. 
 
-# Select the sqanti you prefer. If you wish it, you can use the docker image (or equivalent singularity image)
+Select the sqanti you prefer. If you wish it, you can use the docker image (or equivalent singularity image)
+```
 sqanti3_qc="python3 sqanti3_qc.py"
 sqanti3_filter="python3 sqanti3_filter.py"
 sqanti3_rescue="python3 sqanti3_rescue.py"
+``
 
 In case you need or want to execute QC, filter or rescue with different references or files, which is not recommended to keep consistency of the execution, you can change these values. Creating a new config is recommended for this cases instead of customizing these values.
 
-# QC warning zone
+```
 QC_reference_gtf=${reference_gtf}
 QC_reference_fasta=${reference_fasta}
 QC_cpus=${cpus}
 
-# Filter warning zone
-
 filter_rules_json_file=${json_for_rules}
-
-# Rescue warning zone
 
 rescue_rules_reference_genome=${reference_fasta}
 rescue_rules_reference_gtf=${reference_gtf}
@@ -171,3 +169,4 @@ rescue_rules_json_file="${json_for_rules}"
 rescue_ml_reference_genome=${reference_fasta}
 rescue_ml_reference_gtf=${reference_gtf}
 rescue_ml_threshold=${threshold}
+```
