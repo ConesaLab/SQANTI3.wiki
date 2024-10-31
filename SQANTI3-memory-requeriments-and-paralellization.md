@@ -1,6 +1,6 @@
 SQANTI3 can be run in any machine that can install python, conda and the necessary dependencies. However, the time complexity and memory requirements can be very different depending on the dataset analyzed.
 
-To test the evolution of time and memory complexity as the dataset grows, we used one medium size transcriptome with 1.56 million transcripts and a big transciptome with almost 40 million transcripts.
+To test the evolution of time and memory complexity as the dataset grows, we used one medium size transcriptome with 156k transcripts and a big transciptome with 3.56 million transcripts.
 
 # Time complexity (no parallelization)
 
