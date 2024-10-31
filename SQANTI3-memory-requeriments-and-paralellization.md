@@ -11,7 +11,7 @@ The necessary time to run SQANTI3 (QC, filter or rescue) increases linearly with
 
 # Memory complexity (no parallelization)
 
-SQANTI3 can be used in most desktops and laptops for small and medium transcriptomes: For example, a 1.56 million transcriptome requires about 5.8 GB of RAM, therefore it can be run on a desktop or laptop with 8 GB of RAM. Regardless, it may take a considerable amount of time, as this example transcriptome took 28 minutes to run in an HPC environment.
+SQANTI3 can be used in most desktops and laptops for small and medium transcriptomes: For example, a 156k transcripts require about 5.8 GB of RAM, therefore it can be run on a desktop or laptop with 8 GB of RAM. Regardless, it may take a considerable amount of time, as this example transcriptome took 28 minutes to run in an HPC environment.
 
 In any case, some of the parameters used to run SQANTI3 require and increase in the amount of RAM, such as providing a short reads to map.
 
@@ -20,7 +20,7 @@ In any case, some of the parameters used to run SQANTI3 require and increase in 
 
 Using the -n option in chunks allows SQANTI3 QC to work in parallel and accelerate the analysis. However, by doing so, memory requirements increase in a considerable manner.
 
-For example, using the 1.56 million transcripts dataset for testing parallelization process in a HPC, the memory cost is linear (memory complexity is **O(n)**, n being how many chunks were used), while real time needed to process the dataset was reduced up to a 25% of the time needed to process without parallelization.
+For example, using the 156k transcripts dataset for testing parallelization process in a HPC, the memory cost is linear (memory complexity is **O(n)**, n being how many chunks were used), while real time needed to process the dataset was reduced up to a 25% of the time needed to process without parallelization.
 
 * This dataset took 1678 seconds (about 28 minutes) to process without parallelization, and required 5.87 GB of RAM.
 * Using -n 2 reduced the time to 624 seconds (about 10 minutes), and increased memory to 8.12 GB. 
@@ -37,7 +37,7 @@ However, memory increase must be taken into account if memory might be a limitat
 ![image](https://github.com/user-attachments/assets/f2cc8b02-b8e3-4370-825e-d4c81434c227)
 
 
-For the big (40 million transcripts) dataset, time and memory greatly increased:
+For the big (3.56 million transcripts) dataset, time and memory greatly increased:
 
 * This dataset took ~22 hours to be processed without parallelization, requiring 23.89 GB of RAM. With this RAM usage, transcriptomes as big as this one might not be able to be processed in desktop computers or laptops.
 * Using -n 4 or -n 5, reduced the run time to approximately 10 hours, but the memory increased up to 100 GB of RAM.
