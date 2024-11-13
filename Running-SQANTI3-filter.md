@@ -99,7 +99,7 @@ When no JSON file is provided to the rules filter, this is the set of filtering 
 * If a transcript is **not a FSM**, it is kept only if all of the criteria below are met: 
     * (1) 3' end is not an intrapriming artifact.
     * (2) does not have a junction that is labeled as RT-Switching.
-    * (3) all junctions are either canonical or has short read coverage above `-c` threshold.
+    * (3) all junctions are either canonical or have short read coverage above the `-c` threshold.
 
 This filter is supplied in the `utilities/filter/filter_default.json` file:
 
@@ -134,7 +134,7 @@ As of SQANTI3 version 5.0, it is possible to supply a user-defined filter includ
 
 #### Defining rules and requisites
 
-Specifically, for each structural category, the user should build an array of objects (or rules). A **rule** is made of one or more **requisites**, all of which must be fulfilled for an entry to be considered a true **Isoform** (they will be evaluated as AND in terms of logical operators). If different rules (i.e. sets of requisites) are defined for the same structural category, they will be treated independently for one another. In that case, to pass the filter, transcripts will need to pass at least one of these independent rules (they will be evaluated as OR in terms of logical operators). 
+Specifically, for each structural category, the user should build an array of objects (or rules). A **rule** is made of one or more **requisites**, all of which must be fulfilled for an entry to be considered a true **Isoform** (they will be evaluated as AND in terms of logical operators). If different rules (i.e. sets of requisites) are defined for the same structural category, they will be treated independently of one another. In that case, to pass the filter, transcripts will need to pass at least one of these independent rules (they will be evaluated as OR in terms of logical operators). 
 
 Of note, it is also possible to set rules for the rest of structural categories, i.e. those rules will be applied to any structural category for which there isn't a rule established. In that case, users will need to define the rule using the category name `rest`.
 
@@ -356,10 +356,10 @@ If not provided, the SQANTI ML filter will use the following as
 
 - **TP:** all **Reference Match (RM)** isoforms in the transcriptome (multi-exon only). 
 RM are an FSM subcategory in which the TSS and TTS of the isoform are within +/-50bp
-of the TSS/TTS of the reference associated transcript (see category description page
+of the TSS/TTS of the reference associated transcript (see the category description page
 for details). If there are less than 250 RM isoforms, all FSMs will be taken as TP.
 - **TN:** all **Novel Not in Catalog (NNC)** isoforms that have at least one non-canonical
-junction (multi-exo only). If there are less than 250 isoforms in this group (normally
+junction (multi-exon only). If there are less than 250 isoforms in this group (normally
 because there are not enough non-canonical junctions in the transcriptome), all NNC 
 isoforms will be taken as TN.
 
@@ -371,7 +371,7 @@ given this random sampling step, **TP and TN lists will be written out as part o
 
 Users may change the `--max_class_size [-z]` parameter to set a maximum
 number of isoforms to include in the TP and TN sets. By default, TP and TN lists
-will be **downsized to 3000 transcripts** if they are larger that this, 
+will be **downsized to 3000 transcripts** if they are larger than this, 
 no matter if they were user-defined or generated internally.
 
 
@@ -401,7 +401,7 @@ in base R.
 the specified output folder. If the filter is re-run on the same directory, SQANTI
 will detect that a model already exists, skipping the training step and
 **applying the extant model** to perform the Isoform/Artifact classification on the input data. 
-This is useful on occassions where a user wants to apply an already-generated 
+This is useful on occasions where a user wants to apply an already-generated 
 model to a different transcriptome; however, if you wish to train a new model, you will need to *delete/move/rename the previous model object*.
 
 
@@ -415,8 +415,8 @@ random forest **probability** to correctly classify a transcript into either
 group. These probabilities are included in the `POS_MLprob` and `NEG_MLprob` 
 columns of the output `_MLresult_classification.txt` file. Intuitively:
 
-- `POS_MLprob` is the probability to classify the transcript as an Isoform.
-- `NEG_MLprob` is the probability to classify the transcript as an Artifact, and
+- `POS_MLprob` is the probability of classifying the transcript as an Isoform.
+- `NEG_MLprob` is the probability of classifying the transcript as an Artifact, and
 is equivalent to `1 - POS_MLprob`.
 
 The SQANTI ML filter will assign the Artifact and Isoform labels based on a 
@@ -426,9 +426,9 @@ it is on the Artifact condition, that is: by default, **transcripts will be cons
 isoforms when `POS_MLprob` is larger than 0.7**. 
 
 This results in some artifacts having `POS_MLprob > 0.5` (which can be 
-counter-intuitive). Of course, in this scenario the filter will exclude more 
+counter-intuitive). Of course, in this scenario, the filter will exclude more 
 transcripts than when using the usual `POS_MLprob > NEG_MLprob` approach. 
-However, users may reproduce this leninent filter by lowering the threshold to 0.5.
+However, users may reproduce this lenient filter by lowering the threshold to 0.5.
 
 
 
@@ -451,9 +451,9 @@ from the classification table prior to running the SQANTI ML filter:
 Moreover, the following columns are excluded when TP and TN sets are built by
 the ML filter, instead of supplied by the user:
 - Redundant junction information (`all_canonical`) to prevent overfitting due to NNC non-canonical
-or NNC transcripts being used as TN set.
+or NNC transcripts being used as a TN set.
 - Redundant distance to TSS/TTS information (all `dist_*` columns in the classification
-file) to prevent bias towards reference-similar isoforms when RM are used as TP set.
+file) to prevent bias towards reference-similar isoforms when RM are used as a TP set.
 
 
 <a name="colrem"/>
@@ -518,7 +518,7 @@ scenarios:
 - All transcripts in the long read-defined transcriptome are classified as
 mono-exon. The ML filter can only be applied to multi-exon transcripts.
 - One (or both) of the user-defined TP and TN sets have less than 40 isoforms.
-- One of the default TP and TN categories have less than 40 isoforms. 
+- One of the default TP and TN categories has less than 40 isoforms. 
 This applies when no user-defined TP and TN sets are provided.
 
 However, even in scenarios where no ML-based filtering can be applied, the
@@ -620,7 +620,7 @@ the `-f` option is provided.
 
 ### Inclusion list and filtering of SQANTI QC output files
 
-Finally, `inclusion-list.txt` is single-column file including the IDs of the transcripts 
+Finally, `inclusion-list.txt` is a single-column file including the IDs of the transcripts 
 classified as true isoforms (i.e. flagged as `Isoform` in the `filter_result` column).
 This list will be used to provide filtered versions of supplied SQANTI QC output files. 
 Use the `--isoAnnotGFF3`, `--isoforms`, `--gtf`, `--faa` and `--sam` arguments to provide 
