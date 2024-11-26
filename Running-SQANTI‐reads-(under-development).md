@@ -81,7 +81,7 @@ The SQANTI-reads script accepts the following arguments:
 usage: sqanti_reads.py [-h] [--genome GENOME] --annotation ANNOTATION -de INDESIGN [-i INPUT_DIR] [-f INFACTOR]
                        [-p PREFIX] [-d DIR] [--min_ref_len MIN_REF_LEN] [--force_id_ignore]
                        [--aligner_choice {minimap2,uLTRA}] [-t CPUS] [-n CHUNKS] [-s SITES] [-ge ANNOTEXP]
-                       [-je JXNEXP] [-pc PERCCOV] [-pj PERCMAXJXN] [-fl FACTORLVL] [--all_tables] [--pca_tables]
+                       [-je JXNEXP] [-pc PERCCOV] [-pj PERCMAXJXN] [-fl FACTORLVL] [--all_tables] [--report {pdf,html,both}] [--pca_tables]
                        [--verbose] [-v]
 
 Structural and Quality Annotation of Novel Transcript Isoforms
@@ -127,6 +127,8 @@ optional arguments:
   --all_tables          Export all output tables. Default tables are gene counts, ujc counts, length_summary, cv
                         and and underannotated gene tables
   --pca_tables          Export table for making PCA plots
+  --report {pdf,html,both}
+                        Default: pdf
   --verbose             If verbose is run, it will print all steps, by default it is FALSE
   -v, --version         Display program version number.
 ```
