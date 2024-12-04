@@ -173,6 +173,14 @@ The design file will be modified to include all initial columns (e.g. sampleID, 
 - sqantiReads_plots.pdf: Pdf file with one output plot visualizing QC metrics per page.
 - sqantiReads_annotation_plots.pdf: Pdf file with one output plot visualizing underannotation metrics per page.
 
+# Running example SQANTI-reads
+
+There is an example dataset with three small samples on the SQANTI3/example/sqanti_reads_test/ directory. If you run it from the main SQANTI3 directory, you can run it in simple mode with the following command:
+
+```
+python sqanti_reads.py --design ./example/sqanti_reads_test/sqR_design_file.csv -i ./example/sqanti_reads_test/ -p SQ_R --annotation ./example/gencode.v38.basic_chr22.gtf --genome ./example/GRCh38.p13_chr22.fasta --dir ./example/sqanti_reads_test/ --report both
+```
+
 ## Citing SQANTI-reads
 If you are using SQANTI-reads, please cite:  
 Keil N, Monzó C, McIntyre L, Conesa A (2024). SQANTI-reads: a tool for the quality assessment of long read data in multi-sample lrRNA-seq experiments. BioRxiv. DOI: 10.1101/2024.08.23.609463
