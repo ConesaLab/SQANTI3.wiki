@@ -36,10 +36,10 @@ python sqanti3_qc.py ENCFF003QZT.gff --annotation hg38.ensGene.gtf --genome hg38
 python sqanti_reads.py --design design.csv --annotation hg38.ensGene.gtf
 ```
   
-### SQANTI-reads (minimum) _single_ mode.  
-In the _single_ mode, SQANTI-reads takes as (minimum) input a design CSV file with a column **sampleID** that includes the names of the samples (as we want them to be represented in the output), and a column **file_acc** with the name of the FASTQ or GTF/GFF files. It also requires the reference genome fasta, and reference annotation gtf.
+### SQANTI-reads (minimum) _simple_ mode.  
+In the _simple_ mode, SQANTI-reads takes as (minimum) input a design CSV file with a column **sampleID** that includes the names of the samples (as we want them to be represented in the output), and a column **file_acc** with the name of the FASTQ or GTF/GFF files. It also requires the reference genome fasta, and reference annotation gtf.
 
-When running in _single_ mode, it will call SQANTI3-QC pipeline sequentially for each sample to:  
+When running in _simple_ mode, it will call SQANTI3-QC pipeline sequentially for each sample to:  
 - If FASTQ files were inputted, call SQANTI3-QC and first map using minimap2 (by default, but can be changed to uLTRA), and second transform to GTF for isoform classification.  
 - If GTF files were inputted, it will call SQANTI3-QC directly for isoform classification.  
   
