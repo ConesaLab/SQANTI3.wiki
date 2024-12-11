@@ -157,18 +157,22 @@ chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred
 
 <a name="docker"/>
 
-## Using SQANTI3 docker container (Experimental)
+## Using SQANTI3 docker container
 
-On the Dockerfile branch of the repository, there is a dockerfile (which currently is being tested) to create a Docker image of SQANTI3 v5.2.2, not yet publicly available. The steps needed to use it are:
+A docker container is available from version 5.2.2 onwards in dockerhub
+
+> docker pull anaconesalab/sqanti3
+
+On the other hand, the dockerfile is available in the master branch of the git repository which you can use to create a Docker image of SQANTI3, not yet publicly available. The steps needed to use it are:
 
 * **Build the image**
 
 In the same folder as your dockerfile (preferably, but not necessarily, with only the dockerfile), run
 ```
-docker build -t SQANTI3:5.2.2 -f Dockerfile .
+docker build -t SQANTI3 -f Dockerfile .
 ```
 
-* Execute the container: all three modules of SQANTI3 v5.2.2 are hosted inside the container and can be executed:
+* Execute the container: all three modules of SQANTI3 are hosted inside the container and can be executed:
 ```
 docker run -it SQANTI3:5.2.2 sqanti3_qc.py -h 
 docker run -it SQANTI3:5.2.2 sqanti3_filter.py -h 
@@ -178,7 +182,7 @@ docker run -it SQANTI3:5.2.2 sqanti3_rescue.py -h
 In order to make docker be aware of your files, input files and output folder must be binded to a path in your filesystem, as otherwise, docker won't be able to read them. The path /data2 inside the container is free to be mapped to your project folder, and it's the default working directory inside the container.
 
 ```
-docker run -it -v <my-project-path>:/data2 SQANTI3:5.2.2 sqanti4_qc.py <sqanti_qc_args>
+docker run -it -v <my-project-path>:/data2 SQANTI3 sqanti3_qc.py <sqanti_qc_args>
 ```
 
 ### Docker miniFAQ
@@ -189,9 +193,10 @@ Building the image on Mac systems may require adding the "--platform linux/amd64
 
 * **Can I use a singularity image instead of docker?** 
 
-Once the docker image is built, you can turn it into a singularity image:
+Once the docker image is built, you can turn it into a singularity image either from dockerhub or from the installed local version:
 ```
-singularity build sqanti3-5.2.2.sif docker-daemon://sqanti3:5.2.2
+singularity build sqanti3.sif docker://anaconesalab/sqanti3
+singularity build sqanti3.sif docker-daemon://sqanti3
 ```
 
 * **How can I make Docker generated output to be owned by my user and not root?**
@@ -199,6 +204,6 @@ singularity build sqanti3-5.2.2.sif docker-daemon://sqanti3:5.2.2
 This is the default behaviour of docker. The most straightforward way to solve it is by telling docker to execute the container with a especific user with -u parameter
 
 ```
-docker run -it -u $(id -u):$(id -g) sqanti3:5.2.2 <sqanti3_qc.py/sqanti3_filter.py/sqanti3_rescue.py>
+docker run -it -u $(id -u):$(id -g) sqanti3 <sqanti3_qc.py/sqanti3_filter.py/sqanti3_rescue.py>
 ```
 This command will execute the container with your current user, and thus, the resulting files will be owned by your user and group
