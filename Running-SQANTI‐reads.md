@@ -82,7 +82,7 @@ usage: sqanti_reads.py [-h] [--genome GENOME] --annotation ANNOTATION -de INDESI
                        [-p PREFIX] [-d DIR] [--min_ref_len MIN_REF_LEN] [--force_id_ignore]
                        [--aligner_choice {minimap2,uLTRA}] [-t CPUS] [-n CHUNKS] [-s SITES] [-ge ANNOTEXP]
                        [-je JXNEXP] [-pc PERCCOV] [-pj PERCMAXJXN] [-fl FACTORLVL] [--all_tables] [--report {pdf,html,both}] [--pca_tables]
-                       [--verbose] [-v]
+                       [--skip_hash] [--verbose] [-v]
 
 Structural and Quality Annotation of Novel Transcript Isoforms
 
@@ -126,7 +126,8 @@ optional arguments:
                         Factor level to evaluate for underannotation
   --all_tables          Export all output tables. Default tables are gene counts, ujc counts, length_summary, cv
                         and and underannotated gene tables
-  --pca_tables          Export table for making PCA plots
+  --pca_tables          Export table for making PCA plots  
+  --skip_hash           Skip the hashing step
   --report {pdf,html,both}
                         Default: pdf
   --verbose             If verbose is run, it will print all steps, by default it is FALSE
