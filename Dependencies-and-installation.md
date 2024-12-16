@@ -198,12 +198,13 @@ Once the docker image is built, you can turn it into a singularity image either 
 singularity build sqanti3.sif docker://anaconesalab/sqanti3
 singularity build sqanti3.sif docker-daemon://sqanti3
 ```
+However you build the singularity image, you can use "singularity run sqanti3.sif <command>" exactly as you would with the docker container. Note that using "singularity exec" will not load the conda environment by default
 
 * **How can I make Docker generated output to be owned by my user and not root?**
 
 This is the default behaviour of docker. The most straightforward way to solve it is by telling docker to execute the container with a especific user with -u parameter
 
 ```
-docker run -it -u $(id -u):$(id -g) sqanti3 <sqanti3_qc.py/sqanti3_filter.py/sqanti3_rescue.py>
+docker run -it -u $(id -u):$(id -g) sqanti3 <sqanti3_qc.py/sqanti3_filter.py/sqanti3_rescue.py> 
 ```
 This command will execute the container with your current user, and thus, the resulting files will be owned by your user and group
