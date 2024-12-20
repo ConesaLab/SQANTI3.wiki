@@ -87,14 +87,14 @@ If you have not installed Anaconda, the generic installer for Linux OS can be fo
 
 ### 1. Downloading SQANTI3
 
-Next, download the [latest stable SQANTI3 release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.2.2). 
-As of July 31st 2024, the **current version is v5.2.2**.
+Next, download the [latest stable SQANTI3 release](https://github.com/ConesaLab/SQANTI3/releases/tag/v5.3.0). 
+As of December 4th, 2024, the **current version is v5.3.0**.
 
 For general users, we recommend downloading the SQANTI3 repository as follows:
 
 ```
-wget https://github.com/ConesaLab/SQANTI3/archive/refs/tags/v5.2.2.tar.gz
-tar -xf v5.2.2.tar.gz
+wget https://github.com/ConesaLab/SQANTI3/releases/download/v5.3.0/SQANTI3-v5.3.0.zip
+tar -xf SQANTI3-v5.3.0.zip
 ```
 
 If you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
@@ -116,7 +116,6 @@ environment including all required packages. All you need to do is run the `SQAN
 you can find in the main SQANTI folder: 
 
 ```
-cd SQANTI3-5.2.2
 conda env create -f SQANTI3.conda_env.yml
 conda activate SQANTI3.env
 ```
@@ -174,9 +173,9 @@ docker build -t SQANTI3 -f Dockerfile .
 
 * Execute the container: all three modules of SQANTI3 are hosted inside the container and can be executed:
 ```
-docker run -it SQANTI3:5.2.2 sqanti3_qc.py -h 
-docker run -it SQANTI3:5.2.2 sqanti3_filter.py -h 
-docker run -it SQANTI3:5.2.2 sqanti3_rescue.py -h 
+docker run -it SQANTI3 sqanti3_qc.py -h 
+docker run -it SQANTI3 sqanti3_filter.py -h 
+docker run -it SQANTI3 sqanti3_rescue.py -h 
 ```
 
 In order to make docker be aware of your files, input files and output folder must be binded to a path in your filesystem, as otherwise, docker won't be able to read them. The path /data2 inside the container is free to be mapped to your project folder, and it's the default working directory inside the container.
