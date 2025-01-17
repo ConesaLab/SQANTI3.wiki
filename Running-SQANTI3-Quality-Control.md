@@ -203,7 +203,7 @@ This are the minimal files that you will need to run SQANTI3 QC:
     - The chromosome/scaffolds names must be same in the reference annotation and the reference genome.
 
 **WARNINGS:** 
-- Before running SQANTI3, it is strongly recommended to **collapse redundant transcript sequences** using [cDNA_Cupcake](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake-ToFU:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse) or [TAMA](https://github.com/GenomeRIK/tama/wiki). To learn more about this, we suggest taking a look at our [recommended long read processing workflow](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3#workflow).
+- Before running SQANTI3, it is strongly recommended to **collapse redundant transcript sequences** using [isoseq collapse](https://isoseq.how/classification/isoseq-collapse.html) or [TAMA](https://github.com/GenomeRIK/tama/wiki). To learn more about this, we suggest taking a look at our [recommended long read processing workflow](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3#workflow).
 
 - Note that, by default, SQANTI3 expects PacBio-formatted IDs (i.e. PB.XX.XX). Users whose data was not processed using IsoSeq3 should add the `--force_id_ignore` flag to override this behavior.
 
@@ -240,7 +240,7 @@ python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf e
 ```
 
 
-It is *highly recommended* to run SQANTI3 using a GTF file with the Long-Read defined isoforms instead of input FASTA/FASTQ file with their sequences. If you ran [Cupcake collapse](https://github.com/Magdoll/cDNA_Cupcake/wiki/Cupcake:-supporting-scripts-for-Iso-Seq-after-clustering-step#collapse), the obtained `*collapsed.gff` file is actually in GFF2 format (equivalent to GTF), so you can use it as is. If you provide the sequences, a mapping step will be needed and the decisions took by the mapping algorithm will affect the final results. 
+It is *highly recommended* to run SQANTI3 using a GTF file with the Long-Read defined isoforms instead of input FASTA/FASTQ file with their sequences. If you ran [isoseq collapse](https://isoseq.how/classification/isoseq-collapse.html), the obtained `*collapsed.gff` file is actually in GFF2 format (equivalent to GTF), so you can use it as is. If you provide the sequences, a mapping step will be needed and the decisions took by the mapping algorithm will affect the final results. 
 
 
 <a name="SR"/>
