@@ -96,18 +96,21 @@ To gain insight into these two steps, we encourage reading the original [SQANTI 
 
 ## SQANTI3 structure
 
-At the moment, the SQANTI3 tool is based on **two executable python scripts** situated in the main SQANTI3 folder:
+At the moment, the SQANTI3 tool is directly called using the wrapper `sqanti3`. This main wrapper orchestrates the execution of the **three primary modules**. Each module is designed to perform a specific function within the SQANTI3 workflow, implemented as separate Python scripts:
 
 - `sqanti3_qc.py` for quality control.
 - `sqanti3_filter.py` for transcriptome filtering/curation.
 - `sqanti3_rescue.py` to replace artifacts by their closest matching reference transcript.
 
-These scripts use data from other folders under the SQANTI3 directory structure. We hereby describe the 
-files in each of the subfolders.
+To maintain a clean and organized codebase, the detailed implementation for each core module and the auxiliary tools used in the workflow are housed within the `src` (source) directory. _As of the [latest release](https://github.com/ConesaLab/SQANTI3/releases/latest), only sqanti3_qc.py has been fully modularized._
 
-<a name="utilities"/>
+<a name="source directory"/>
 
-### Utilities folder
+### Source directory folder
+
+The `src` directory contains all the minor modules that each one of the sqanti blocks and the parser use to function properly. Each script has functions or classes according to their function within SQANTI3: classification, utils, parsers, QC classes, etc.
+
+#### Utilities folder
 
 The `utilities` folder contains all the auxiliary scripts and functions required to run `sqanti3_qc.py` and `sqanti3_filter.py`.
 Under the main directory, you will find:
@@ -119,21 +122,21 @@ Used during QC.
 - `rt_switching.py`: function to check splice junctions for potential RT switching.
 - `short_reads.py`: used to process raw short-read data when supplied to `sqanti3_qc.py`.
 
-#### Filter
+##### Filter
 
 The `filter` subfolder contains two R scripts, each for one of the [filters available in SQANTI3](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter) (i.e. rules and machine learning-based). 
 In addition, a JSON file containing the default set of rules for the rules filter (which are equivalent to running the old RulesFilter in SQANTI2 and SQANTI3 for versions < 5.0).
 
-#### Rescue 
+##### Rescue 
 
 The `rescue` subfolder contains a series of R scripts implementing the different [rescue steps](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue). These are run internally by the rescue wrapper (`sqanti3_rescue.py`) to perform the rescue.
 
-#### Reports
+##### Reports
 
 - The `report_qc` folder contains the main R script and auxiliary plotting functions/scripts used to generate the **SQANTI3 QC report**.
 - The `report_filter` folder contains the main R script and auxiliary plotting functions used to generate the **SQANTI3 filter report**.
 
-#### GMST
+##### GMST
 
 GeneMarkST tool. Used internally during QC for ORF prediction.
 
@@ -156,3 +159,6 @@ This small dataset can be used to test SQANTI3 and/or to follow the
 
 In addition, we provide the outputs generated after running QC and filters (both machine learning and rules) on the example dataset under the corresponding `*_output` subfolders.
 
+### Test folder
+
+Newly implemented, and in development, test suite for SQANTI3. This test suite is being developed as SQANTI3 is being modularized, with the aim to keep SQANTI3 as stable as possible in future releases. If you find any issue with the test suite, add it as an issue and it will be updated as soon as possible.
