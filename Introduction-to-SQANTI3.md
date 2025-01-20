@@ -105,14 +105,14 @@ At the moment, the SQANTI3 tool is directly called using the wrapper `sqanti3`. 
 
 To maintain a clean and organized codebase, the detailed implementation for each core module and the auxiliary tools used in the workflow are housed within the `src` (source) directory. _As of the [latest release](https://github.com/ConesaLab/SQANTI3/releases/latest), only sqanti3_qc.py has been fully modularized._
 
-<a name="source folder"/>
+<a name="source"/>
 
-### Source directory folder
+### Source folder
 
-The `src` directory contains all the minor modules that each one of the sqanti blocks and the parser use to function properly. Each script has functions or classes according to their function within SQANTI3: classification, utils, parsers, QC classes, etc.
+The `src` directory contains all the minor modules that each one of the sqanti blocks and the parser use to function properly. Each script has functions or classes according to their function within SQANTI3: classification, utilities, parsers, QC classes, etc.
 
 
-<a name="utilities folder"/>
+<a name="utilities"/>
 #### Utilities folder
 
 The `utilities` folder contains all the auxiliary scripts and functions required to run `sqanti3_qc.py` and `sqanti3_filter.py`.
