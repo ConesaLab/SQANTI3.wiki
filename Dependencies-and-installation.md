@@ -93,8 +93,8 @@ As of January 27th 2025, the **current version is v5.3.4**.
 For general users, we recommend downloading the SQANTI3 repository as follows:
 
 ```
-wget https://github.com/ConesaLab/SQANTI3/releases/download/v5.3.4/SQANTI3-v5.3.4.zip
-tar -xf SQANTI3-v5.3.4.zip
+wget https://github.com/ConesaLab/SQANTI3/releases/download/v5.3.4/SQANTI3_v5.3.4.zip
+tar -xf SQANTI3_v5.3.4.zip
 ```
 
 If you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
