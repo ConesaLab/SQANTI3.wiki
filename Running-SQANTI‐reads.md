@@ -33,7 +33,7 @@ Directories with SQANTI3-QC output are named as {file_acc} (e.g. ./ENCFF003QZT/)
 Example run starting after running spliced_bam2gff:
 ```
 python sqanti3_qc.py ENCFF003QZT.gff --annotation hg38.ensGene.gtf --genome hg38.fa --skipORF --min_ref_len 0 --aligner_choice minimap2 -t 8 -d ./ENCFF003QZT -o wtc11_PBcDNA
-python sqanti_reads.py --design design.csv --annotation hg38.ensGene.gtf
+python sqanti3_reads.py --design design.csv --annotation hg38.ensGene.gtf
 ```
   
 ### SQANTI-reads (minimum) _simple_ mode.  
