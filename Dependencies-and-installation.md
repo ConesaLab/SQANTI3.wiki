@@ -99,7 +99,7 @@ tar -xf SQANTI3_v5.3.6.zip
 
 If you have intentions of contributing to the development of SQANTI3, please clone the developer version. 
 This option will set up a git repository within your SQANTI folder and is **NOT** recommended for general users.
-Contributers outside the main development team are welcome submit a **pull-request** after performing the changes in their forked repositories.
+Contributors outside the main development team are welcome submit a **pull-request** after performing the changes in their forked repositories.
 
 ```
  git clone https://github.com/ConesaLab/SQANTI3.git
@@ -178,7 +178,7 @@ docker run -it SQANTI3 sqanti3_filter.py -h
 docker run -it SQANTI3 sqanti3_rescue.py -h 
 ```
 
-In order to make docker be aware of your files, input files and output folder must be binded to a path in your filesystem, as otherwise, docker won't be able to read them. The path /data2 inside the container is free to be mapped to your project folder, and it's the default working directory inside the container.
+In order to make docker be aware of your files, input files and output folder must be bound to a path in your filesystem, as otherwise, docker won't be able to read them. The path /data2 inside the container is free to be mapped to your project folder, and it's the default working directory inside the container.
 
 ```
 docker run -it -v <my-project-path>:/data2 SQANTI3 sqanti3_qc.py <sqanti_qc_args>
@@ -201,7 +201,7 @@ However you build the singularity image, you can use "singularity run sqanti3.si
 
 * **How can I make Docker generated output to be owned by my user and not root?**
 
-This is the default behaviour of docker. The most straightforward way to solve it is by telling docker to execute the container with a especific user with -u parameter
+This is the default behaviour of docker. The most straightforward way to solve it is by telling docker to execute the container with a specific user with -u parameter
 
 ```
 docker run -it -u $(id -u):$(id -g) sqanti3 <sqanti3_qc.py/sqanti3_filter.py/sqanti3_rescue.py> 
