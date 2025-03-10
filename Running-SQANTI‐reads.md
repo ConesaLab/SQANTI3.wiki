@@ -21,7 +21,7 @@ An example design file is:
 | wtc11_ONTdRNA | ENCFF104BNW |
 | wtc11_cDNA | ENCFF105WIJ |
 
-To run SQANTI-reads in _fast_ mode, you must first, run SQANTI3-QC on all your samples individually (great opportunity for you to parallelize this using your system's slurm, gnu parallel or your favourite parallelization method). Using the parameter ```--input_dir```, you can give sqanti_reads.py the path to the parent directory where all the SQANTI3-QC output directories are stored.
+To run SQANTI-reads in _fast_ mode, you must first, run SQANTI3-QC on all your samples individually (great opportunity for you to parallelize this using your system's slurm, gnu parallel or your favourite parallelization method). Using the parameter ```--input_dir```, you can give sqanti3_reads.py the path to the parent directory where all the SQANTI3-QC output directories are stored.
 
 We recommend using _fast_ mode, this ensures you can easily parallelize your work and have more control over mapping parameters. The usual reads pre-processing pipelines for ONT and PacBio to run SQANTI-reads include:  
 - For ONT: Running pychopper to strand the reads, remove primers and polyA tails.  
@@ -57,7 +57,7 @@ Where design.csv is:
 
 Example run:
 ```
-python sqanti_reads.py --design design.csv --annotation hg38.ensGene.gtf --genome hg38.fa
+python sqanti3_reads.py --design design.csv --annotation hg38.ensGene.gtf --genome hg38.fa
 ```
 
 Fastq files are named {file_acc}\*.fastq (e.g. ENCFF003QZT_PB.fastq) and are stored in the current directory.
@@ -78,7 +78,7 @@ Before running SQANTI-reads, you will need to:
 The SQANTI-reads script accepts the following arguments:
 
 ```
-usage: sqanti_reads.py [-h] [--genome GENOME] --annotation ANNOTATION -de INDESIGN [-i INPUT_DIR] [-f INFACTOR]
+usage: sqanti3_reads.py [-h] [--genome GENOME] --annotation ANNOTATION -de INDESIGN [-i INPUT_DIR] [-f INFACTOR]
                        [-p PREFIX] [-d DIR] [--min_ref_len MIN_REF_LEN] [--force_id_ignore]
                        [--aligner_choice {minimap2,uLTRA}] [-t CPUS] [-n CHUNKS] [-s SITES] [-ge ANNOTEXP]
                        [-je JXNEXP] [-pc PERCCOV] [-pj PERCMAXJXN] [-fl FACTORLVL] [--all_tables] [--report {pdf,html,both}] [--pca_tables]
@@ -179,7 +179,7 @@ The design file will be modified to include all initial columns (e.g. sampleID, 
 There is an example dataset with three small samples on the SQANTI3/example/sqanti_reads_test/ directory. If you run it from the main SQANTI3 directory, you can run it in simple mode with the following command:
 
 ```
-python sqanti_reads.py --design ./example/sqanti_reads_test/sqR_design_file.csv -i ./example/sqanti_reads_test/ -p SQ_R --annotation ./example/gencode.v38.basic_chr22.gtf --genome ./example/GRCh38.p13_chr22.fasta --dir ./example/sqanti_reads_test/ --report both
+python sqanti3_reads.py --design ./example/sqanti_reads_test/sqR_design_file.csv -i ./example/sqanti_reads_test/ -p SQ_R --annotation ./example/gencode.v38.basic_chr22.gtf --genome ./example/GRCh38.p13_chr22.fasta --dir ./example/sqanti_reads_test/ --report both
 ```
 
 ## Citing SQANTI-reads
