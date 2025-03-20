@@ -176,9 +176,87 @@ options:
                         against the genome
 
   --isoform_hits        Report all FSM/ISM isoform hits in a separate file
+autofirma ubuntusage: sqanti3_qc.py [-h] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] [--fasta] [--genename] [--short_reads SHORT_READS] [--SR_bam SR_BAM] [--novel_gene_prefix NOVEL_GENE_PREFIX]
+                     [--aligner_choice {minimap2,deSALT,gmap,uLTRA}] [-x GMAP_INDEX] [-s SITES] [--skipORF] [--orf_input ORF_INPUT] [--CAGE_peak CAGE_PEAK] [--polyA_motif_list POLYA_MOTIF_LIST] [--polyA_peak POLYA_PEAK]
+                     [--phyloP_bed PHYLOP_BED] [-o OUTPUT] [-d DIR] [--saturation] [--report {html,pdf,both,skip}] [--isoform_hits] [--ratio_TSS_metric {max,mean,median,3quartile}] [-t CPUS] [-n CHUNKS] [--is_fusion]
+                     [-e EXPRESSION] [-c COVERAGE] [-w WINDOW] [-fl FL_COUNT] [-v] [--isoAnnotLite] [--gff3 GFF3]
+                     isoforms annotation genome
 
+Structural and Quality Annotation of Novel Transcript Isoforms
+
+options:
+  -h, --help            show this help message and exit
+
+Required arguments:
+  isoforms              Isoforms (FASTA/FASTQ) or GTF format. It is recommended to provide them in GTF format, but if it is needed to map the sequences to the genome use a FASTA/FASTQ file with the --fasta option.
+  annotation            Reference annotation file (GTF format)
+  genome                Reference genome (Fasta format)
+
+Customization and filtering:
+  --min_ref_len MIN_REF_LEN
+                        Minimum reference transcript length (default: 0 bp)
+  --force_id_ignore     Allow the usage of transcript IDs non related with PacBio's nomenclature (PB.X.Y)
+  --fasta               Use when running SQANTI by using as input a FASTA/FASTQ with the sequences of isoforms
+  --genename            Use gene_name tag from GTF to define genes. Default: gene_id used to define genes
+  --short_reads SHORT_READS
+                        File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq. If expression or coverage files are not provided, Kallisto (just for pair-end data) and STAR,
+                        respectively, will be run to calculate them.
+  --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped against the genome
+  --novel_gene_prefix NOVEL_GENE_PREFIX
+                        Prefix for novel isoforms (default: None)
+
+Aligner and mapping options:
+  --aligner_choice {minimap2,deSALT,gmap,uLTRA}
+                        Select your aligner of choice: minimap2, deSALT, gmap, uLTRA (default: minimap2)
+  -x GMAP_INDEX, --gmap_index GMAP_INDEX
+                        Path and prefix of the reference index created by gmap_build. Mandatory if using GMAP unless -g option is specified.
+  -s SITES, --sites SITES
+                        Set of splice sites to be considered as canonical, in a comma separated list. (default: ATAC,GCAG,GTAG)
+
+ORF prediction:
+  --skipORF             Skip ORF prediction (to save time)
+  --orf_input ORF_INPUT
+                        Input fasta to run ORF on. By default, ORF is run on genome-corrected fasta - this overrides it. If input is fusion (--is_fusion), this must be provided for ORF prediction.
+
+Functional annotation:
+  --CAGE_peak CAGE_PEAK
+                        FANTOM5 Cage Peak (BED format, optional)
+  --polyA_motif_list POLYA_MOTIF_LIST
+                        Ranked list of polyA motifs (text, optional)
+  --polyA_peak POLYA_PEAK
+                        PolyA Peak (BED format, optional)
+  --phyloP_bed PHYLOP_BED
+                        PhyloP BED for conservation score (BED, optional)
+
+Output options:
+  -o OUTPUT, --output OUTPUT
+                        Prefix for output files
+  -d DIR, --dir DIR     Directory for output files. (Default: Directory where the script was run.)
+  --saturation          Include saturation curves into report
+  --report {html,pdf,both,skip}
+                        Select report format: html, pdf, both, skip (default: html)
+  --isoform_hits        Report all FSM/ISM isoform hits in a separate file
   --ratio_TSS_metric {max,mean,median,3quartile}
-                        Define which statistic metric should be reported in the ratio_TSS column
+                        Define which statistic metric should be reported in the ratio_TSS column (default: max)
+
+Performance options:
+  -t CPUS, --cpus CPUS  Number of threads used during alignment by aligners. (default: 10)
+  -n CHUNKS, --chunks CHUNKS
+                        Number of chunks to split SQANTI3 analysis in for speed up (default: 1).
+
+Optional arguments:
+  --is_fusion           Input are fusion isoforms, must supply GTF as input
+  -e EXPRESSION, --expression EXPRESSION
+                        Expression matrix (supported: Kallisto tsv)
+  -c COVERAGE, --coverage COVERAGE
+                        Junction coverage files (provide a single file, comma-delmited filenames, or a file pattern, ex: "mydir/*.junctions").
+  -w WINDOW, --window WINDOW
+                        Size of the window in the genomic DNA screened for Adenine content downstream of TTS (default: 20)
+  -fl FL_COUNT, --fl_count FL_COUNT
+                        Full-length PacBio abundance file
+  -v, --version         Display program version number.
+  --isoAnnotLite        Run isoAnnot Lite to output a tappAS-compatible gff3 file
+  --gff3 GFF3           Precomputed tappAS species specific GFF3 file. It will serve as reference to transfer functional attributes
 ```
 
 <a name="running"/>
