@@ -296,54 +296,69 @@ be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQAN
 These are the parameters and arguments accepted by `sqanti3_filter.py ML`:
 
 ```
-usage: sqanti3_filter.py ml [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] 
-                            [--gtf GTF] [--sam SAM] [--faa FAA] [-o OUTPUT] [-d DIR] 
-                            [-e] [-v] [--skip_report] [-t PERCENT_TRAINING] [-p TP]
-                            [-n TN] [-j THRESHOLD] [-f FORCE_FSM_IN] 
-                            [--intermediate_files INTERMEDIATE_FILES] [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE] [-i INTRAPRIMING]
-                            sqanti_class
+usage: sqanti3_filter.py ml [-h] --sqanti_class SQANTI_CLASS [--isoAnnotGFF3 ISOANNOTGFF3]
+                            [--filter_isoforms FILTER_ISOFORMS] [--filter_gtf FILTER_GTF]
+                            [--filter_sam FILTER_SAM] [--filter_faa FILTER_FAA] [-o OUTPUT] [-d DIR]
+                            [--skip_report] [-e] [-v] [-c CPUS] [-l {ERROR,WARNING,INFO,DEBUG}]
+                            [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f] [--intermediate_files]
+                            [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE] [-i INTRAPRIMING]
 
 ML filter selected
 
-positional arguments:
-  sqanti_class          SQANTI3 QC classification file.
-
 options:
   -h, --help            show this help message and exit
+
+Required arguments:
+  --sqanti_class SQANTI_CLASS
+                        SQANTI3 QC classification file.
+
+Input options:
   --isoAnnotGFF3 ISOANNOTGFF3
                         isoAnnotLite GFF3 file to be filtered
-  --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
-  --gtf GTF             GTF file to be filtered
-  --sam SAM             SAM alignment of the input fasta/fastq
-  --faa FAA             ORF prediction faa file to be filtered by SQANTI3
+  --filter_isoforms FILTER_ISOFORMS
+                        fasta/fastq isoform file to be filtered
+  --filter_gtf FILTER_GTF
+                        GTF file to be filtered
+  --filter_sam FILTER_SAM
+                        SAM alignment of the input fasta/fastq
+  --filter_faa FILTER_FAA
+                        ORF prediction faa file to be filtered by SQANTI3
+
+Output options:
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
-  -e, --filter_mono_exonic
-                        When TRUE, all mono-exonic transcripts are automatically filtered (default: False)
-  -v, --version         Display program version number.
+  -d DIR, --dir DIR     Directory for output files. Default: ./sqanti3_results
   --skip_report         Skip creation of a report about the filtering
+
+Filtering options:
+  -e, --filter_mono_exonic
+                        All mono-exonic transcripts are automatically filtered
+
+Extra options:
+  -v, --version         Display program version number.
+  -c CPUS, --cpus CPUS  Number of CPUs to use. Default: 4
+  -l {ERROR,WARNING,INFO,DEBUG}, --log_level {ERROR,WARNING,INFO,DEBUG}
+                        Set the logging level.
+                        Default: INFO
+
+Machine Learning specific options:
   -t PERCENT_TRAINING, --percent_training PERCENT_TRAINING
-                        Proportion of the data that goes to training (parameter p of the function createDataPartition). Default: 0.8
-  -p TP, --TP TP        Path to file containing the list of the TP transcripts, one ID by line, no header (optional). If not supplied, it 
-                        will be generated from input data.
-  -n TN, --TN TN        Path to file containing the list of the TN transcripts, one ID by line, no header (optional). If not supplied, it 
-                        will be generated from input data.
+                        Proportion of the data that goes to training (parameter p of the function createDataPartition).                     
+                        Default: 0.8
+  -p TP, --TP TP        Path to file containing the list of the TP transcripts, one ID by line, no header (optional). If not supplied, it will be generated from input data.
+  -n TN, --TN TN        Path to file containing the list of the TN transcripts, one ID by line, no header (optional). If not supplied, it will be generated from input data.
   -j THRESHOLD, --threshold THRESHOLD
-                        Machine Learning probability threshold to classify transcripts as positive isoforms. Default: 0.7.
-  -f FORCE_FSM_IN, --force_fsm_in FORCE_FSM_IN
-                        When TRUE, forces retaining FMS transcripts regardless of ML filter result (FSM are threfore automatically classified 
-                        as isoforms). Default: FALSE.
-  --intermediate_files INTERMEDIATE_FILES
-                        When TRUE, outputs ML filter intermediate files. Default: FALSE.
+                        Machine Learning probability threshold to classify transcripts as positive isoforms.         
+                        Default: 0.7
+  -f, --force_fsm_in    Forces retaining FMS transcripts regardless of ML filter result (FSM are threfore automatically classified as isoforms).
+  --intermediate_files  Outputs ML filter intermediate files.
   -r REMOVE_COLUMNS, --remove_columns REMOVE_COLUMNS
-                        Path to single-column file (no header) containing the names of the columns in SQ3's classification.txt file that are 
-                        to be excluded during random forest training (optional).
+                        Path to single-column file (no header) containing the names of the columns in SQ3's classification.txt file that are to be excluded during random forest training (optional).
   -z MAX_CLASS_SIZE, --max_class_size MAX_CLASS_SIZE
-                        Maximum number of isoforms to include in True Positive and True Negative sets (default: 3000). TP and TN sets will be 
-                        downsized to this value if they are larger.
+                        Maximum number of isoforms to include in True Positive and True Negative sets. TP and TN sets will be downsized to this value if they are larger.
+                        Default: 3000
   -i INTRAPRIMING, --intrapriming INTRAPRIMING
-                        Adenine percentage at genomic 3' end to flag an isoform as intra-priming (default: 60)
+                        Adenine percentage at genomic 3' end to flag an isoform as intra-priming. Default: 60
 ```
 
 We next provide a detailed description of each of the ML filter parameters in order
