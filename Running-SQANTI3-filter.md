@@ -52,45 +52,61 @@ Using the optional arguments, the script can be set up to filter several file fo
 These are the arguments accepted by `sqanti3_filter.py rules`:
 
 ```
-usage: sqanti3_filter.py rules [-h] [--isoAnnotGFF3 ISOANNOTGFF3] [--isoforms ISOFORMS] [--gtf GTF] [--sam SAM] [--faa FAA] 
-                               [-o OUTPUT] [-d DIR]
-                               [-v] [--skip_report] [-j JSON_FILTER]
-                               sqanti_class
+usage: sqanti3_filter.py rules [-h] --sqanti_class SQANTI_CLASS [--isoAnnotGFF3 ISOANNOTGFF3]
+                               [--filter_isoforms FILTER_ISOFORMS] [--filter_gtf FILTER_GTF]
+                               [--filter_sam FILTER_SAM] [--filter_faa FILTER_FAA] [-o OUTPUT] [-d DIR]
+                               [--skip_report] [-e] [-v] [-c CPUS] [-l {ERROR,WARNING,INFO,DEBUG}]
+                               [-j JSON_FILTER]
 
-positional arguments:
-  sqanti_class          SQANTI3 QC classification file.
+Rules filter selected
 
-optional arguments:
+options:
   -h, --help            show this help message and exit
 
+Required arguments:
+  --sqanti_class SQANTI_CLASS
+                        SQANTI3 QC classification file.
+
+Input options:
   --isoAnnotGFF3 ISOANNOTGFF3
                         isoAnnotLite GFF3 file to be filtered
-  --isoforms ISOFORMS   fasta/fastq isoform file to be filtered
-  --gtf GTF             GTF file to be filtered
-  --sam SAM             SAM alignment of the input fasta/fastq
-  --faa FAA             ORF prediction faa file to be filtered by SQANTI3
+  --filter_isoforms FILTER_ISOFORMS
+                        fasta/fastq isoform file to be filtered
+  --filter_gtf FILTER_GTF
+                        GTF file to be filtered
+  --filter_sam FILTER_SAM
+                        SAM alignment of the input fasta/fastq
+  --filter_faa FILTER_FAA
+                        ORF prediction faa file to be filtered by SQANTI3
 
+Output options:
   -o OUTPUT, --output OUTPUT
                         Prefix for output files.
+  -d DIR, --dir DIR     Directory for output files. Default: ./sqanti3_results
+  --skip_report         Skip creation of a report about the filtering
 
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
+Filtering options:
+  -e, --filter_mono_exonic
+                        All mono-exonic transcripts are automatically filtered
 
+Extra options:
   -v, --version         Display program version number.
+  -c CPUS, --cpus CPUS  Number of CPUs to use. Default: 4
+  -l {ERROR,WARNING,INFO,DEBUG}, --log_level {ERROR,WARNING,INFO,DEBUG}
+                        Set the logging level.
+                        Default: INFO
 
-  --skip_report SKIP_REPORT
-                        When supplied, the filter will not generate a report.
-
+Rules specific options:
   -j JSON_FILTER, --json_filter JSON_FILTER
-                        JSON file where filtering rules are expressed. Rules must be set taking into account that
-                        attributes described in the filter will be present in those isoforms that should be kept.
-                        Default: utilities/filter/filter_default.json
+                        JSON file where filtering rules are expressed. Rules must be set taking into account that attributes described in the filter will be present in those isoforms that should be kept.
+                        Default: /home/pabloati/Programs/sqanti3/src/utilities/filter/filter_default.json
 ```
 
 <a name="default_filter"/>
 
 ### Default filter
 
-Following the same criteria as in previous versions of SQANTI3, we hereby provide a default set of rules for the filter. These are equivalent to running the old `sqanti3_RulesFilter.py` script. However, we strongly advise users to closely inspect the properties of their transcriptome and define their own filter based on the results obtained during QC. 
+Following the same criteria as in previous versions of SQANTI3, we hereby provide a default set of rules for the filter. These are equivalent to running the old `sqanti3_RulesFilter.py` script. However, we strongly advise users to closely inspect the properties of their transcriptome and define their own filter based on the results obtained during QC. Keep in mind as well that any isoform that has a missing value in any of the conditions of a rule will be considered an artifact. This means that `NA` the likes will be treated as fails. 
 
 When no JSON file is provided to the rules filter, this is the set of filtering rules used by default:
 
