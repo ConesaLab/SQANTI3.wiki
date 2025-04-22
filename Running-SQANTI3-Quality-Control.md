@@ -42,7 +42,7 @@ ______________________________________________________________________
 <a name="ready"/>
 
 ## Getting ready
-
+</a>
 Before running SQANTI3, you will need to:
 
 **Activate the SQANTI3 conda environment:**
@@ -55,168 +55,83 @@ Before running SQANTI3, you will need to:
 <a name="args"/>
 
 ## Arguments and parameters in SQANTI3 QC
-
+</a>
 The SQANTI3 quality control script accepts the following arguments:
 
-```
-usage: sqanti3_qc.py [-h] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] 
-                     [--aligner_choice {minimap2,deSALT,gmap,uLTRA}] 
-                     [--CAGE_peak CAGE_PEAK] [--polyA_motif_list POLYA_MOTIF_LIST]
-                     [--polyA_peak POLYA_PEAK] [--phyloP_bed PHYLOP_BED] 
-                     [--skipORF] [--is_fusion] [--orf_input ORF_INPUT] 
-                     [--fasta] [-e EXPRESSION] [-x GMAP_INDEX] 
-                     [-t CPUS] [-n CHUNKS] [-o OUTPUT] [-d DIR]
-                     [-c COVERAGE] [-s SITES] [-w WINDOW] [--genename] 
-                     [-fl FL_COUNT] [-v] [--saturation] 
-                     [--report {html,pdf,both,skip}] 
-                     [--isoAnnotLite] [--gff3 GFF3]
-                     [--short_reads SHORT_READS] [--SR_bam SR_BAM] 
-                     [--isoform_hits] 
+```bash
+usage: sqanti3_qc.py [-h] --isoforms ISOFORMS --refGTF REFGTF --refFasta
+                     REFFASTA [--min_ref_len MIN_REF_LEN] [--force_id_ignore]
+                     [--fasta] [--genename] [--short_reads SHORT_READS]
+                     [--SR_bam SR_BAM] [--novel_gene_prefix NOVEL_GENE_PREFIX]
+                     [--aligner_choice {minimap2,deSALT,gmap,uLTRA}]
+                     [-x GMAP_INDEX] [-s SITES] [--skipORF]
+                     [--orf_input ORF_INPUT] [--CAGE_peak CAGE_PEAK]
+                     [--polyA_motif_list POLYA_MOTIF_LIST]
+                     [--polyA_peak POLYA_PEAK] [--phyloP_bed PHYLOP_BED]
+                     [-o OUTPUT] [-d DIR] [--saturation]
+                     [--report {html,pdf,both,skip}] [--isoform_hits]
                      [--ratio_TSS_metric {max,mean,median,3quartile}]
-                     isoforms annotation genome
+                     [-t CPUS] [-n CHUNKS] [-l {ERROR,WARNING,INFO,DEBUG}]
+                     [--is_fusion] [-e EXPRESSION] [-c COVERAGE] [-w WINDOW]
+                     [-fl FL_COUNT] [-v] [--isoAnnotLite] [--gff3 GFF3]
+```
 
-Structural and Quality Annotation of Novel Transcript Isoforms
+<details>
+  <summary>Arguments explanation</summary>
 
-positional arguments:
-  isoforms              Isoforms (FASTA/FASTQ) or GTF format. It is recommended to 
-                        provide them in GTF format, but if it is needed to map the sequences 
-                        to the genome use a FASTA/FASTQ file with the
-                        --fasta option.
-
-  annotation            Reference annotation file (GTF format)
-
-  genome                Reference genome (Fasta format)
-
-options:
-  -h, --help            show this help message and exit
-  --min_ref_len MIN_REF_LEN
-                        Minimum reference transcript length (default: 0 bp)
-                        If supplied, all isoforms matching reference < min_ref_len 
-                        are recorded to *_omitted_due_to_min_ref_len.txt file
-
-  --force_id_ignore     Allow the usage of transcript IDs non related with 
-                        PacBio's nomenclature (PB.X.Y)
-
-  --aligner_choice {minimap2,deSALT,gmap,uLTRA}
-
-  --CAGE_peak CAGE_PEAK
-                        FANTOM5 Cage Peak (BED format, optional)
-
-  --polyA_motif_list POLYA_MOTIF_LIST
-                        Ranked list of polyA motifs (text, optional)
-
-  --polyA_peak POLYA_PEAK
-                        PolyA Peak (BED format, optional)
-
-  --phyloP_bed PHYLOP_BED
-                        PhyloP BED for conservation score (BED, optional)
-
-  --skipORF             Skip ORF prediction (to save time)
-
-  --is_fusion           Input are fusion isoforms, must supply GTF as input
-
-  --orf_input ORF_INPUT
-                        Input fasta to run ORF on. By default, ORF is run on genome-corrected 
-                        fasta - this overrides it. If input is fusion (--is_fusion), this must be provided for ORF prediction.
-
-  --fasta               Use when running SQANTI by using as input a FASTA/FASTQ with the sequences of isoforms
-
-  -e EXPRESSION, --expression EXPRESSION
-                        Expression matrix (supported: Kallisto tsv)
-
-  -x GMAP_INDEX, --gmap_index GMAP_INDEX
-                        Path and prefix of the reference index created by gmap_build. Mandatory 
-                        if using GMAP unless -g option is specified.
-
-  -t CPUS, --cpus CPUS  Number of threads used during alignment by aligners. (default: 10)
-
-  -n CHUNKS, --chunks CHUNKS
-                        Number of chunks to split SQANTI3 analysis in for speed up (default: 1).
-
-  -o OUTPUT, --output OUTPUT
-                        Prefix for output files.
-
-  -d DIR, --dir DIR     Directory for output files. Default: Directory where the script was run.
-
-  -c COVERAGE, --coverage COVERAGE
-                        Junction coverage files (provide a single file, comma-delmited filenames, 
-                        or a file pattern, ex: "mydir/*.junctions").
-
-  -s SITES, --sites SITES
-                        Set of splice sites to be considered as canonical (comma-separated list of splice 
-                        sites). Default: GTAG,GCAG,ATAC.
-
-  -w WINDOW, --window WINDOW
-                        Size of the window in the genomic DNA screened for Adenine content downstream of TTS
-
-  --genename            Use gene_name tag from GTF to define genes. Default: gene_id used to define genes
-
-  -fl FL_COUNT, --fl_count FL_COUNT
-                        Full-length PacBio abundance file
-
-  -v, --version         Display program version number.
-
-  --saturation          Include saturation curves into report
-
-  --report {html,pdf,both,skip}
-                        select report format --html --pdf --both --skip
-
-  --isoAnnotLite        Run isoAnnot Lite to output a tappAS-compatible gff3 file
-
-  --gff3 GFF3           Precomputed tappAS species specific GFF3 file. It will serve as reference 
-                        to transfer functional attributes
-
-  --short_reads SHORT_READS
-                        File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from 
-                        Short-Read RNA-Seq. If expression or 
-                        coverage files are not provided, Kallisto (just for pair-end
-                        data) and STAR, respectively, will be run to calculate them.
-
-  --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped 
-                        against the genome
-
-  --isoform_hits        Report all FSM/ISM isoform hits in a separate file
-autofirma ubuntusage: sqanti3_qc.py [-h] [--min_ref_len MIN_REF_LEN] [--force_id_ignore] [--fasta] [--genename] [--short_reads SHORT_READS] [--SR_bam SR_BAM] [--novel_gene_prefix NOVEL_GENE_PREFIX]
-                     [--aligner_choice {minimap2,deSALT,gmap,uLTRA}] [-x GMAP_INDEX] [-s SITES] [--skipORF] [--orf_input ORF_INPUT] [--CAGE_peak CAGE_PEAK] [--polyA_motif_list POLYA_MOTIF_LIST] [--polyA_peak POLYA_PEAK]
-                     [--phyloP_bed PHYLOP_BED] [-o OUTPUT] [-d DIR] [--saturation] [--report {html,pdf,both,skip}] [--isoform_hits] [--ratio_TSS_metric {max,mean,median,3quartile}] [-t CPUS] [-n CHUNKS] [--is_fusion]
-                     [-e EXPRESSION] [-c COVERAGE] [-w WINDOW] [-fl FL_COUNT] [-v] [--isoAnnotLite] [--gff3 GFF3]
-                     isoforms annotation genome
-
+```bash
 Structural and Quality Annotation of Novel Transcript Isoforms
 
 options:
   -h, --help            show this help message and exit
 
 Required arguments:
-  isoforms              Isoforms (FASTA/FASTQ) or GTF format. It is recommended to provide them in GTF format, but if it is needed to map the sequences to the genome use a FASTA/FASTQ file with the --fasta option.
-  annotation            Reference annotation file (GTF format)
-  genome                Reference genome (Fasta format)
+  --isoforms ISOFORMS   Isoforms (FASTA/FASTQ) or GTF format. It is
+                        recommended to provide them in GTF format, but if it
+                        is needed to map the sequences to the genome use a
+                        FASTA/FASTQ file with the --fasta option.
+  --refGTF REFGTF       Reference annotation file (GTF format)
+  --refFasta REFFASTA   Reference genome (Fasta format)
 
 Customization and filtering:
   --min_ref_len MIN_REF_LEN
                         Minimum reference transcript length (default: 0 bp)
-  --force_id_ignore     Allow the usage of transcript IDs non related with PacBio's nomenclature (PB.X.Y)
-  --fasta               Use when running SQANTI by using as input a FASTA/FASTQ with the sequences of isoforms
-  --genename            Use gene_name tag from GTF to define genes. Default: gene_id used to define genes
+  --force_id_ignore     Allow the usage of transcript IDs non related with
+                        PacBio's nomenclature (PB.X.Y)
+  --fasta               Use when running SQANTI by using as input a
+                        FASTA/FASTQ with the sequences of isoforms
+  --genename            Use gene_name tag from GTF to define genes. Default:
+                        gene_id used to define genes
   --short_reads SHORT_READS
-                        File Of File Names (fofn, space separated) with paths to FASTA or FASTQ from Short-Read RNA-Seq. If expression or coverage files are not provided, Kallisto (just for pair-end data) and STAR,
+                        File Of File Names (fofn, space separated) with paths
+                        to FASTA or FASTQ from Short-Read RNA-Seq. If
+                        expression or coverage files are not provided,
+                        Kallisto (just for pair-end data) and STAR,
                         respectively, will be run to calculate them.
-  --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of Short Reads RNA-Seq mapped against the genome
+  --SR_bam SR_BAM       Directory or fofn file with the sorted bam files of
+                        Short Reads RNA-Seq mapped against the genome
   --novel_gene_prefix NOVEL_GENE_PREFIX
                         Prefix for novel isoforms (default: None)
 
 Aligner and mapping options:
   --aligner_choice {minimap2,deSALT,gmap,uLTRA}
-                        Select your aligner of choice: minimap2, deSALT, gmap, uLTRA (default: minimap2)
+                        Select your aligner of choice: minimap2, deSALT, gmap,
+                        uLTRA (default: minimap2)
   -x GMAP_INDEX, --gmap_index GMAP_INDEX
-                        Path and prefix of the reference index created by gmap_build. Mandatory if using GMAP unless -g option is specified.
+                        Path and prefix of the reference index created by
+                        gmap_build. Mandatory if using GMAP unless -g option
+                        is specified.
   -s SITES, --sites SITES
-                        Set of splice sites to be considered as canonical, in a comma separated list. (default: ATAC,GCAG,GTAG)
+                        Set of splice sites to be considered as canonical, in
+                        a comma separated list. (default: ATAC,GCAG,GTAG)
 
 ORF prediction:
   --skipORF             Skip ORF prediction (to save time)
   --orf_input ORF_INPUT
-                        Input fasta to run ORF on. By default, ORF is run on genome-corrected fasta - this overrides it. If input is fusion (--is_fusion), this must be provided for ORF prediction.
+                        Input fasta to run ORF on. By default, ORF is run on
+                        genome-corrected fasta - this overrides it. If input
+                        is fusion (--is_fusion), this must be provided for ORF
+                        prediction.
 
 Functional annotation:
   --CAGE_peak CAGE_PEAK
@@ -231,42 +146,56 @@ Functional annotation:
 Output options:
   -o OUTPUT, --output OUTPUT
                         Prefix for output files
-  -d DIR, --dir DIR     Directory for output files. (Default: Directory where the script was run.)
+  -d DIR, --dir DIR     Directory for output files. (Default: Directory where
+                        the script was run.)
   --saturation          Include saturation curves into report
   --report {html,pdf,both,skip}
-                        Select report format: html, pdf, both, skip (default: html)
+                        Select report format: html, pdf, both, skip (default:
+                        html)
   --isoform_hits        Report all FSM/ISM isoform hits in a separate file
   --ratio_TSS_metric {max,mean,median,3quartile}
-                        Define which statistic metric should be reported in the ratio_TSS column (default: max)
+                        Define which statistic metric should be reported in
+                        the ratio_TSS column (default: max)
 
 Performance options:
-  -t CPUS, --cpus CPUS  Number of threads used during alignment by aligners. (default: 10)
+  -t CPUS, --cpus CPUS  Number of threads used during alignment by aligners.
+                        (default: 10)
   -n CHUNKS, --chunks CHUNKS
-                        Number of chunks to split SQANTI3 analysis in for speed up (default: 1).
+                        Number of chunks to split SQANTI3 analysis in for
+                        speed up (default: 1).
+  -l {ERROR,WARNING,INFO,DEBUG}, --log_level {ERROR,WARNING,INFO,DEBUG}
+                        Set the logging level INFO
 
 Optional arguments:
   --is_fusion           Input are fusion isoforms, must supply GTF as input
   -e EXPRESSION, --expression EXPRESSION
                         Expression matrix (supported: Kallisto tsv)
   -c COVERAGE, --coverage COVERAGE
-                        Junction coverage files (provide a single file, comma-delmited filenames, or a file pattern, ex: "mydir/*.junctions").
+                        Junction coverage files (provide a single file, comma-
+                        delmited filenames, or a file pattern, ex:
+                        "mydir/*.junctions").
   -w WINDOW, --window WINDOW
-                        Size of the window in the genomic DNA screened for Adenine content downstream of TTS (default: 20)
+                        Size of the window in the genomic DNA screened for
+                        Adenine content downstream of TTS (default: 20)
   -fl FL_COUNT, --fl_count FL_COUNT
                         Full-length PacBio abundance file
   -v, --version         Display program version number.
-  --isoAnnotLite        Run isoAnnot Lite to output a tappAS-compatible gff3 file
-  --gff3 GFF3           Precomputed tappAS species specific GFF3 file. It will serve as reference to transfer functional attributes
+  --isoAnnotLite        Run isoAnnot Lite to output a tappAS-compatible gff3
+                        file
+  --gff3 GFF3           Precomputed tappAS species specific GFF3 file. It will
+                        serve as reference to transfer functional attributes
+
 ```
+</details><br>
 
 <a name="running"/>
 
 ## Running SQANTI3 QC
-
+</a>
 <a name="minimal"/>
 
 ### Minimal input (mandatory)
-
+</a>
 This are the minimal files that you will need to run SQANTI3 QC:
 
 *   **Long read-defined transcriptome**. It can be obtained after processing data from any of the available Third Generation Sequencing techonologies like Iso-Seq (PacBio) or Oxford Nanopore (ONT). SQANTI3 is compatible with the output of any long read-based transcriptome building pipeline, such as IsoSeq3, TALON, or FLAIR. SQANTI3 accepts it in several formats such as FASTA, FASTQ and GTF:
@@ -280,7 +209,7 @@ This are the minimal files that you will need to run SQANTI3 QC:
     - The transcriptome annotation GTF must match the provided reference genome. 
     - The chromosome/scaffolds names must be same in the reference annotation and the reference genome.
 
-**WARNINGS:** 
+**⚠️WARNINGS:** 
 - Before running SQANTI3, it is strongly recommended to **collapse redundant transcript sequences** using [isoseq collapse](https://isoseq.how/classification/isoseq-collapse.html) or [TAMA](https://github.com/GenomeRIK/tama/wiki). To learn more about this, we suggest taking a look at our [recommended long read processing workflow](https://github.com/ConesaLab/SQANTI3/wiki/Introduction-to-SQANTI3#workflow).
 
 - Note that, by default, SQANTI3 expects PacBio-formatted IDs (i.e. PB.XX.XX). Users whose data was not processed using IsoSeq3 should add the `--force_id_ignore` flag to override this behavior.
@@ -289,7 +218,7 @@ This are the minimal files that you will need to run SQANTI3 QC:
 <a name="optional"/>
 
 ### Additional inputs (optional)
-
+</a>
 * **Short read data**: SQANTI3 QC uses short-read data to validate several aspects of long read defined transcripts, i.e. to compute gene/isoform expression, junction coverage and TSS ratio. To learn more about the different ways in which short reads can be supplied to SQANTI3 QC, see <a href="#SR">Provding short reads</a> section.
 
 * **CAGE Peak data:** In SQANTI2, a [CAGE peak database for the hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) was provided, originally retrieved from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). To ease usage, some versions of this annotation for several species have been uploaded to the `data/ref_TSS_annotation` folder, and we will try to keep them updated for new genome releases.
@@ -309,8 +238,10 @@ If you have short read data, you can run STAR to get the junction file (usually 
 
 By way of example, the following command was used to run SQANTI3 with the `example` data. The input files are a subdivision of the [Universal Human Reference (UHR) IsoSeq data](https://github.com/PacificBiosciences/DevNet/wiki/Sequel-II-System-Data-Release:-Universal-Human-Reference-(UHR)-Iso-Seq) that corresponds just to those polished and collapsed sequences located at chromosome 22. 
 
-```
-python sqanti3_qc.py example/UHR_chr22.gtf example/gencode.v38.basic_chr22.gtf example/GRCh38.p13_chr22.fasta    \
+```bash
+python sqanti3_qc.py --isoforms example/UHR_chr22.gtf \
+                     --refGTF example/gencode.v38.basic_chr22.gtf \
+                     --refFasta example/GRCh38.p13_chr22.fasta \
                      --CAGE_peak data/ref_TSS_annotation/human.refTSS_v3.1.hg38.bed    \
                      --polyA_motif_list data/polyA_motifs/mouse_and_human.polyA_motif.txt    \
                      -o UHR_chr22 -d example/SQANTI3_output -fl example/UHR_abundance.tsv    \
@@ -324,7 +255,7 @@ It is *highly recommended* to run SQANTI3 using a GTF file with the Long-Read de
 <a name="SR"/>
 
 ## Providing short reads
-
+</a>
 Short read data can be supplied to SQANTI3 in several ways:
 
 * **Raw short-read data:** for users who may want SQANTI3 to compute all short read-based attributes internally without the need to perform any additional pre-processing, short read FASTA/FASTQ files can be provided using the dedicated argument (see <a href="#fasta">Raw short read data</a> section below).
@@ -341,9 +272,10 @@ Alternatively, users may supply pre-processed short read data in one or more of 
 <a name="fasta"/>
 
 ### Raw short read data (FASTA/FASTQ files)
-
+</a>
 Matching RNA-Seq data (i.e. obtained from the same samples as your long-read data) can be supplied to SQANTI3 in the form of FASTA/FASTQ files via the `--short_reads` argument. The expected file format is a **File Of File Names** (.fofn), which is a text file that contains the paths of the Short-Read RNA-Seq data with one line per replicate and separated by one space in the case of paired-end data. It should look like this:
-```
+
+```text
 /path/to/replicate1.R1.fastq /path/to/replicate1.R2.fastq
 /path/to/replicate2.R1.fastq /path/to/replicate2.R2.fastq
 ```
@@ -351,13 +283,14 @@ Matching RNA-Seq data (i.e. obtained from the same samples as your long-read dat
 
 Please note that, if you are going to use the `--short_reads` option, you should provide enough memory and computational resources for mapping and quantifying.
 
-**Warning**: Kallisto will only be run if paired-end data is provided. If you wish to run Kallisto on single-end data, you may do it before running SQANTI3 and supply the isoform expression matrix as indicated below.
+⚠️**Warning**: Kallisto will only be run if paired-end data is provided. If you wish to run Kallisto on single-end data, you may do it before running SQANTI3 and supply the isoform expression matrix as indicated below.
 
 
 
-<a name="exp"/>
+<a name="exp"/> 
 
 ### Short read isoform expression
+</a>
 
 Users can supply their pre-computed isoform expression via the `--expression` argument. Depending on whether this information is provided as one or multiple files, two formats are supported: 
 - If you input **one expression file per sample**, you can provide several expression data files as a chain of comma-separated paths or by providing a directory where ONLY expression data is present. Accepted formats include the output of Kallisto and RSEM (see below).
@@ -398,7 +331,7 @@ PB.100.2        PB.100  226     81.11   20.18   2.26    9.47    100.00  16.84   
 <a name="cov"/>
 
 ### Splice junction coverage by short reads
-
+</a>
 If you have short read data, you can run STAR to get the **junction file** (usually called `SJ.out.tab`) and supply it to SQANTI3 via the `-c` argument. It is possible to use a different mapper, however, SQANTI3 requires that the format of the junction is similar to that of STAR's `SJ.out.tab` file (see below). 
 
 As described in the [STAR manual](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf):
@@ -426,14 +359,14 @@ If you have several samples, we recommend providing them as separated `*SJ.out.t
 <a name="bam"/>
 
 ### Short read mapping results (BAM files)
-
+</a>
 If you used the `-c` argument to provide coverage information, but you want to calculate `ratio_TSS` values for each isoform, SQANTI3 QC will still require you to supply short read mapping information. Therefore, we recommend users to supply the BAM files obtained as a result of mapping short reads to the genome via the `--SR_bam` option. Otherwise, you may supply short reads as raw data to SQANTI3 and have all pre-processing steps done internally, however, keep in mind that this will take longer as well as require more memory/computational resources.
 
 
 <a name="cage"/>
 
 ## Incorporating CAGE peak data (`--CAGE_peak`)
-
+</a>
 To perform quality control of the **Transcription Start Site (TSS)**, users may provide CAGE peak data. This is particularly relevant given that 5' RNA degradation can generate variability in the TSS that can be mistaken for a novel TSS.
 
 CAGE peak data must be provided as a BED file, where:
@@ -453,14 +386,14 @@ SQANTI3 QC will use this data to validate the transcript's TSS. First, it will e
 <a name="polya"/>
 
 ## Incorporating polyA information
-
+</a>
 To perform quality control of the **Transcription Termination Site (TTS)**, users may provide polyA motif or polyA site/peak information. SQANTI3 QC will use this data to create several descriptors regarding the presence of the TTS within polyA sites/motifs, as well as the distance to them, if detected.
 
 
 <a name="polyamotif"/>
 
 ### PolyA motif data (`--polyA_motif_list`)
-
+</a>
 The polyA motif list should be supplied in the form of a text file. The most common polyA motifs for human and mouse are supplied in the SQANTI3 `data` folder (see [here](https://github.com/ConesaLab/SQANTI3/blob/master/data/polyA_motifs/mouse_and_human.polyA_motif.txt)).
 
 The list of polyA motifs with the `--polyA_motif_list` parameter in `sqanti3_qc.py`.
@@ -471,7 +404,7 @@ If a polyA motif is identified at the 3' end of the transcript, the `polyA_motif
 <a name="polyasite"/>
 
 ### PolyA site data (`--polyA_peak`)
-
+</a>
 Complementary to polyA motif information, polyA site data can be supplied. It must be supplied as a BED file, where:
 
 - Column 1 contains the **chromosome** (chr1, chr2...).
@@ -493,7 +426,7 @@ Using this information, SQANTI3 will write out the distance to the closest polyA
 <a name="flcount"/>
 
 ## Supplying single or multi-sample full-length (FL) counts (`--fl_count`)
-
+</a> 
 `sqanti3_qc.py` supports single or multi-sample FL counts from PacBio Iso-Seq pipeline. There are three acceptable formats.
 
 ### Single Sample FL Count
@@ -567,7 +500,7 @@ Two additional columns, `FL_TPM.<sample>` and `FL_TPM.<sample>_log10` will be ad
 <a name="tssratio"/>
 
 ## Selecting the metric used to aggregate TSS ratio across samples
-
+</a>
 As of v5.2, SQANTI3 includes the `--ratio_TSS_metric` argument, which can be used to tweak the results in the `TSS_ratio` column of the
 classification.txt file. Briefly, SQANTI3 calculates the TSS ratio metric for all supplied short-read samples and replicates, and then summarizes the results to provide a single TSS ratio value.
 
@@ -583,20 +516,20 @@ When aiming to discover novel and/or rare TSS, this metric will ensure that unde
 <a name="gff3"/>
 
 ## IsoAnnotLite and SQANTI3: using an existing tappAS annotation file (`--gff3`)
-
+</a>
 When the `--isoAnnotLite` flag is supplied to SQANTI3 QC, the tool will run [IsoAnnotLite](https://isoannot.tappas.org/isoannot-lite/) internally. IsoAnnotLite is a Python script designed to use the SQANTI3 QC output to generate the input for [tappAS](https://app.tappas.org/), i.e. tappAS-compatible  GFF3 file (see "Annotation features file format" section in the [tappAS overview](https://app.tappas.org/overview/)).
 
 If you want IsoAnnotLite to perform **positional transfer of functional features**, you will also need to provide a pre-annotated tappAS GFF3 file via the `--gff3` argument. By doing this, functional feature information will be added to your long read-defined transcriptome, unlocking tappAS functional and feature-level analyses. You can find all functional annotation files available for tappAS [here](http://app.tappas.org/resources/downloads/gffs/). 
 
 Note that, if **no pre-annotated tappAS GFF3 file is provided** (e.g. because there is no file available for your species), IsoAnnotLite will only perform structural information transfer, but a tappAS-like GFF3 file containing this structural information will still be generated. Therefore, in this case, users will still be able to load their data into tappAS for isoform-level expression analyses.
 
-**Warning:** we are aware that some of the tappAS GFF3 files correspond to old transcriptome releases of reference databases (ENSEMBL, RefSeq, etc.). We are currently working on updating these annotations to later transcriptome versions. 
+**⚠️Warning:** we are aware that some of the tappAS GFF3 files correspond to old transcriptome releases of reference databases (ENSEMBL, RefSeq, etc.). We are currently working on updating these annotations to later transcriptome versions. 
 
 
 <a name="parallelization"/>
 
 ## Parallelization
-
+</a>
 There are two options related to parallelization:
 
 - The `-t` (`--cpus`) parameter designates the number of CPUs used by the aligners for long and short reads. If your have supplied your transcriptome a GTF file and you do not provide short-read FASTA/FASTQ files, the `-t` option has no effect.
