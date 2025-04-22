@@ -137,7 +137,7 @@ The output `_classification.txt` has the following fields:
 6. `structural_category`: one of the categories ["full-splice_match", "incomplete-splice_match", "novel_in_catalog", "novel_not_in_catalog", "genic", "antisense", "fusion", "intergenic", "genic_intron"]
 7. `associated_gene`: the reference gene name.
 8. `associated_transcript`: the reference transcript name.
-9. `ref_length`: reference transcript length.
+9. `ref_length`: matched reference transcript length. For transcripts in the `novel_in_catalog` and `novel_not_in_catalog` categories, the best matching reference transcript is chosen based on the highest number of shared splice junctions and the smallest difference in exon count.
 10. `ref_exons`: reference transcript number of exons.
 11. `diff_to_TSS`: distance of query isoform 5' start to reference transcript start end. Negative value means query starts downstream of the reference TSS, so the transcript is shorter than reference transcript.
 12. `diff_to_TTS`: distance of query isoform 3' end to reference annotated end site. Negative value means query ends upstream of TTS, so the transcript is shorter than reference transcript.
