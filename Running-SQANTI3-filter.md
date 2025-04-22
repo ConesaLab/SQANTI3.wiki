@@ -32,7 +32,7 @@ __________________________________________
 <a name="rules"/>
 
 ## Rules filter: removing artifacts using the SQANTI3 output and user-defined rules
-
+</a>
 SQANTI3 filter has been reshaped to allow users to supply their own set of rules. These will be used to accept or discard an isoform based on the attributes obtained through [SQANTI3 QC](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-Quality-Control). To define those rules, the user will need to create a **JSON file** specifying which SQ3 attributes and thresholds are to be used for filtering and, therefore, the properties of the transcripts that are to be included in the final transcriptome. 
 
 <img src = "https://github.com/aarzalluz/figures_public/blob/master/SQANTI3/SQ3_rules-filter.png" width = "626" height = "977">
@@ -40,7 +40,7 @@ SQANTI3 filter has been reshaped to allow users to supply their own set of rules
 <a name="running_rules"/>
 
 ### Running the rules filter
-
+</a>
 The rules filter only needs a SQANTI3 classification file to work. To run it, just execute `sqanti3_filter.py` providing the `rules` argument followed by the path to the SQANTI3 `*_classification.txt` file:
 
 ```
@@ -52,12 +52,13 @@ Using the optional arguments, the script can be set up to filter several file fo
 These are the arguments accepted by `sqanti3_filter.py rules`:
 
 ```
-usage: sqanti3_filter.py rules [-h] --sqanti_class SQANTI_CLASS [--isoAnnotGFF3 ISOANNOTGFF3]
-                               [--filter_isoforms FILTER_ISOFORMS] [--filter_gtf FILTER_GTF]
-                               [--filter_sam FILTER_SAM] [--filter_faa FILTER_FAA] [-o OUTPUT] [-d DIR]
-                               [--skip_report] [-e] [-v] [-c CPUS] [-l {ERROR,WARNING,INFO,DEBUG}]
-                               [-j JSON_FILTER]
+usage: sqanti3_filter.py rules [-h] --sqanti_class SQANTI_CLASS [--isoAnnotGFF3 ISOANNOTGFF3] [--filter_isoforms FILTER_ISOFORMS] [--filter_gtf FILTER_GTF] [--filter_sam FILTER_SAM]
+                               [--filter_faa FILTER_FAA] [-o OUTPUT] [-d DIR] [--skip_report] [-e] [-v] [-c CPUS] [-l {ERROR,WARNING,INFO,DEBUG}] [-j JSON_FILTER]
+```
 
+<details><summary> Arguments description</summary>
+
+```
 Rules filter selected
 
 options:
@@ -101,10 +102,12 @@ Rules specific options:
                         JSON file where filtering rules are expressed. Rules must be set taking into account that attributes described in the filter will be present in those isoforms that should be kept.
                         Default: /home/pabloati/Programs/sqanti3/src/utilities/filter/filter_default.json
 ```
+</details><br>
 
 <a name="default_filter"/>
 
 ### Default filter
+</a>
 
 Following the same criteria as in previous versions of SQANTI3, we hereby provide a default set of rules for the filter. These are equivalent to running the old `sqanti3_RulesFilter.py` script. However, we strongly advise users to closely inspect the properties of their transcriptome and define their own filter based on the results obtained during QC. Keep in mind as well that any isoform that has a missing value in any of the conditions of a rule will be considered an artifact. This means that `NA` the likes will be treated as fails. 
 
@@ -145,7 +148,7 @@ This filter is supplied in the `utilities/filter/filter_default.json` file:
 <a name="build_json"/> 
 
 ### Making your own filter
-
+</a>
 As of SQANTI3 version 5.0, it is possible to supply a user-defined filter including as many rules as desired. To do it, the user needs to create a JSON file defining which characteristics make an isoform reliable. 
 
 #### Defining rules and requisites
@@ -243,7 +246,7 @@ The JSON file for that precise filter will look like this:
 <a name="rulesout"/>
 
 ## Rules filter output
-
+</a>
 The main SQANTI rules filter output files are:
 
 * `*_RulesFilter_result_classification.txt`: New classification file with an extra column called "filter_result" that will classify all the entries as *Isoform* or *Artifact*.
@@ -257,7 +260,7 @@ The main SQANTI rules filter output files are:
 <a name="ml"/>
 
 ## Machine learning filter: removing artifacts using a random forest classifier
-
+</a>
 SQANTI3 incorporates an automated filter based on a **random forest classifier**, 
 which is designed to discriminate potential artifacts from true isoforms
 without the need for user-defined rules or manually-set thresholds. 
@@ -280,7 +283,7 @@ the filter to find the best way to run it for their particular dataset. ⚠️
 <a name="runml"/>
 
 ### Running the machine learning filter
-
+</a>
 Similarly to the rules filter, the machine learning filter (ML filter) can be 
 run using the `sqanti3_filter.py` script by providing the `ML` argument followed by
 the path to the SQANTI `*_classification.txt` file (output by `sqanti3_qc.py`):
@@ -295,14 +298,18 @@ be found [here](https://github.com/ConesaLab/SQANTI3/wiki/Tutorial:-running-SQAN
 
 These are the parameters and arguments accepted by `sqanti3_filter.py ML`:
 
-```
+```bash
 usage: sqanti3_filter.py ml [-h] --sqanti_class SQANTI_CLASS [--isoAnnotGFF3 ISOANNOTGFF3]
                             [--filter_isoforms FILTER_ISOFORMS] [--filter_gtf FILTER_GTF]
                             [--filter_sam FILTER_SAM] [--filter_faa FILTER_FAA] [-o OUTPUT] [-d DIR]
                             [--skip_report] [-e] [-v] [-c CPUS] [-l {ERROR,WARNING,INFO,DEBUG}]
                             [-t PERCENT_TRAINING] [-p TP] [-n TN] [-j THRESHOLD] [-f] [--intermediate_files]
                             [-r REMOVE_COLUMNS] [-z MAX_CLASS_SIZE] [-i INTRAPRIMING]
+```
 
+<details><summary> Arguments description</summary>
+
+```bash
 ML filter selected
 
 options:
@@ -360,6 +367,7 @@ Machine Learning specific options:
   -i INTRAPRIMING, --intrapriming INTRAPRIMING
                         Adenine percentage at genomic 3' end to flag an isoform as intra-priming. Default: 60
 ```
+</details><br>
 
 We next provide a detailed description of each of the ML filter parameters in order
 to help users understand how to best apply it to their own data.
@@ -368,7 +376,7 @@ to help users understand how to best apply it to their own data.
 <a name="sets"/>
 
 ### True Positive (TP) and True Negative (TN) sets
-
+</a>
 As stated above, the random forest classifier model needs to be trained on a subset
 of isoforms from the transcriptome. This will include a set of **True Positive isoforms**
 -that is, isoforms that are reliable enough for the classifier to learn the properties 
@@ -409,7 +417,7 @@ no matter if they were user-defined or generated internally.
 <a name="partition"/>
 
 ### Partitioning of the training data (model training/testing)
-
+</a>
 TP and TN isoform sets need to be split into *training* and *test* data to correctly
 generate the random forest model. Using the `--percent_training` or `-t` parameter,
 users can specify the proportion of the data that is used for training. By default,
@@ -440,7 +448,7 @@ model to a different transcriptome; however, if you wish to train a new model, y
 <a name="prob"/>
 
 ### Probability threshold to define Isoforms/Artifacts
-
+</a>
 Ultimately, flagging transcripts as Isoforms or Artifacts is based on the 
 random forest **probability** to correctly classify a transcript into either
 group. These probabilities are included in the `POS_MLprob` and `NEG_MLprob` 
@@ -466,7 +474,7 @@ However, users may reproduce this lenient filter by lowering the threshold to 0.
 <a name="cols"/>
 
 ### Classification file columns excluded from the ML filter
-
+</a>
 Due to their lack of importance for artifact definition (or to prevent them from
 having unwanted effects on the filtering), the following columns are removed 
 from the classification table prior to running the SQANTI ML filter:
@@ -490,7 +498,7 @@ file) to prevent bias towards reference-similar isoforms when RM are used as a T
 <a name="colrem"/>
 
 ### Excluding additional data columns from the filter
-
+</a>
 The SQANTI ML filter incorporates the option to exclude columns from the 
 *_classification.txt* file from model training to prevent filtering based on 
 them. These should be provided as a single-column file including the column names
@@ -510,7 +518,7 @@ before making a final decision on which are the artifacts in your transcriptome.
 <a name="intraprim"/>
 
 ### Intra-priming filter
-
+</a>
 The ML filter script in SQANTI3 includes a simple **threshold-based filter** to prevent
 potential **intra-priming artifacts** from remaining in the transcriptome, which is
 not specifically considered by the ML filter. Still, note that the `perc_A_downstream_TTS`
@@ -528,7 +536,7 @@ intra-priming artifacts. By default, transcripts containing more than 60% A's at
 <a name="retain"/>
 
 ### Forcing the removal/retention of specific isoform groups
-
+</a>
 1. **Full-splice match (FSM) transcripts** can be excluded from the ML filter and
 therefore retained by providing the `--force_fsm_in` or `-f` argument. By default,
 FSM will be run through the filter along with the isoforms from the rest of the 
@@ -542,7 +550,7 @@ be evaluated by the ML filter (only by the intra-priming filter).
 <a name="except"/>
 
 ### Exceptions to running the SQANTI3 ML filter
-
+</a>
 The random forest classifier **cannot/will not** be run in any of the following
 scenarios:
 
@@ -559,6 +567,7 @@ However, even in scenarios where no ML-based filtering can be applied, the
 <a name="mlout"/>
 
 ## SQANTI ML filter output
+</a>
 
 The SQANTI ML filter output files are written to the path specified using the
 `--dir` or `-d` argument, also appending the prefix provided via the `--output` 
@@ -573,7 +582,7 @@ The following output files are generated after running the filter:
 <a name="input"/>
 
 ### Input-related files
-
+</a>
 - `params.txt`: two-column file including the name of the argument and the
 value that was used to run the filter.
 - `TP_list.txt` and `TN_list.txt`: a single-column text file including the 
@@ -586,7 +595,7 @@ The supplied prefix will be appended to the filenames above.
 <a name="model"/>
 
 ### Model-related files
-
+</a>
 - `randomforest.RData`: R object containing the trained random forest model.
 - `classifier_variagble-importance_table.txt`: two-column text file including the
 names of the variables that were used for classification and a numeric value indicating
@@ -601,7 +610,7 @@ argument is supplied. Note that this file is **NOT intented for downstream anayl
 <a name="test"/>
 
 ### Test set files
-
+</a>
 All include the `testSet_` prefix:
 
 - `stats.txt`: all statistics for the model testing.
@@ -615,7 +624,7 @@ specificity and AUROC.
 <a name="reportml"/>
 
 ### Filter report
-
+</a>
 The ML filter automatically returns a PDF report. This includes filter summary tables and plots as well as 
 one diagnostic plot per variable used by the random forest classifier. This allows an evaluation of the behaviour of 
 transcripts flagged as isoforms and artifacts in the light of each of the variables that were considered 
@@ -627,7 +636,7 @@ Supplying the `--skip_report` flag will deactivate the report.
 <a name="classifml"/>
 
 ### Classification file
-
+</a>
 The `MLresult_classification.txt` constitutes a modified classification file 
 including the results of the ML and intra-priming filters. The following
 columns are added:
@@ -650,7 +659,7 @@ the `-f` option is provided.
 <a name="inclusionml"/>
 
 ### Inclusion list and filtering of SQANTI QC output files
-
+</a>
 Finally, `inclusion-list.txt` is a single-column file including the IDs of the transcripts 
 classified as true isoforms (i.e. flagged as `Isoform` in the `filter_result` column).
 This list will be used to provide filtered versions of supplied SQANTI QC output files. 
