@@ -44,7 +44,7 @@ SQANTI3 filter has been reshaped to allow users to supply their own set of rules
 The rules filter only needs a SQANTI3 classification file to work. To run it, just execute `sqanti3_filter.py` providing the `rules` argument followed by the path to the SQANTI3 `*_classification.txt` file:
 
 ```
-python sqanti3_filter.py rules path/to/classification.txt 
+python sqanti3_filter.py rules --sqanti_class path/to/classification.txt 
 ``` 
 
 Using the optional arguments, the script can be set up to filter several file formats (such as **FASTA**, **GTF** and **BAM**) and remove the isoforms that were catalogued as artifacts based on these user-defined rules. This option is designed to make it easy for users filter the files from the [SQANTI3 QC output](https://github.com/ConesaLab/SQANTI3/wiki/Understanding-the-output-of-SQANTI3-QC), enabling quick transcriptome curation.
