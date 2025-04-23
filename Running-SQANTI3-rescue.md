@@ -34,7 +34,7 @@ The SQANTI3 rescue algorithm is designed to be run **after transcriptome filteri
 provided by discarded isoforms (i.e. artifacts) to recover transcripts in the associated reference transcriptome. 
 The idea behind this strategy is to avoid losing transcripts/genes that are detected as expressed by long read sequencing, but whose start/end/junctions could not be confidently validated using orthogonal data, resulting in the removal of those genes/transcripts from the transriptome. More details about this can be found in the [Motivation](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#motivation) section below.
 
-In particular, during the rescue, SQANTI3 will try to confidently assign each discarded artifact to the best matching reference transcript. As a result, SQANTI3 rescue will generate an **expanded transcriptome GTF** including a set of reference transcripts as well as the long read-defined isoforms that passed the filter.
+In particular, during the rescue, SQANTI3 will try to confidently assign each discarded artifact to the best matching reference transcript. As a result, SQANTI3 rescue will generate an **expanded transcriptome GTF** including a set of reference transcripts as well as the long read-defined isoforms that passed the filter. Optionally, requantification can be performed to reassign expression values to the rescued isoforms.
 
 
 <a name="motivation"/>
@@ -131,6 +131,18 @@ After performing this last filter of the rescue target list, SQ3 rescue outputs 
 
 <a name="running"/>
 
+#### 5. Requantification
+
+The requantification is applied to each transcript following one of the four scenarios:
+
+1) A transcript was not impacted by either filtering or the rescue step; the expression level of such a transcript is intact. 
+
+2) A transcript was flagged by the filter as an artifact and was not rescued; the expression level is ignored.
+
+3) A transcript was initially discarded and later rescued by the reference transcript; the initial expression level is transferred to the reference transcript. 
+
+4) One of the qualifying transcripts did not pass the redundancy test and was not included in the final rescue isoforms list, meaning that the transcript is already represented by a transcript model that was not affected by the filtering step. The expression levels from artifacts are summed up with the expression levels of the unaffected transcript.
+
 ## Running SQ3 rescue
 
 Similarly to the [SQANTI3 filter](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-filter), the SQANTI3 rescue is designed as a 
@@ -166,6 +178,8 @@ Regardless of the rescue mode that is selected, SQ3 has the following **common a
 
 - **Reference transcriptome classification file** generated after running SQANTI3 QC on the reference transcriptome, which must be done previously to running the rescue and using the same orthogonal data as for long read-defined transcriptome QC. This file must be supplied via the `--refClassif` (or `-k`) argument and will be used to evaluate reference rescue target support ([see details above](https://github.com/ConesaLab/SQANTI3/wiki/Running-SQANTI3-rescue#4-application-of-sq3-filter-to-the-reference-transcriptome)).
 
+- **Counts** file containing expression values of transcript models before SQANTI3 filtering and rescue. This file is required if the `--requant` (`-q`) module is used. It must include two columns: the first for the isoform ID and the second for the corresponding expression value. Column headers can vary. Provide this file using the `--counts` (or `-c`) argument; it will be used to re-evaluate the expression values of the filtered and rescued transcript models.
+
 
 
 Additionally, the following **parameters** can be set to modify the behavior of the rescue algorithm:
@@ -193,7 +207,7 @@ All in all, these are the arguments accepted by `sqanti3_rescue.py rules`:
 
 ```bash
 usage: sqanti3_rescue.py rules [-h] --filter_class FILTER_CLASS --refGTF REFGTF --refFasta REFFASTA [--rescue_isoforms RESCUE_ISOFORMS] [--rescue_gtf RESCUE_GTF] [-k REFCLASSIF] [-e {all,fsm,none}]
-                               [--mode {automatic,full}] [-o OUTPUT] [-d DIR] [-c CPUS] [-v] [-l {ERROR,WARNING,INFO,DEBUG}] [-j JSON_FILTER]
+                               [--mode {automatic,full}] [-o OUTPUT] [-d DIR] [-c CPUS] [-v] [-l {ERROR,WARNING,INFO,DEBUG}] [-j JSON_FILTER] [-q] [-c EXPRESSION_VALUES]
 ```
 
 <details>
@@ -219,6 +233,11 @@ Input options:
   -k REFCLASSIF, --refClassif REFCLASSIF
                         Full path to the classification file obtained when running SQANTI3 QC on the reference transcriptome.                        
                         Mandatory when running the rescue on full mode
+  -q, --requant
+                        Run requantification to reassign expression values to the rescued transcripts.
+  -c, --counts
+                        Full path to the file containing transcript expression values before SQANTI3 filtering and rescue.
+
 
 Customization options:
   -e {all,fsm,none}, --rescue_mono_exonic {all,fsm,none}
