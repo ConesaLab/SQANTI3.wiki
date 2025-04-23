@@ -35,7 +35,7 @@ You can add the wrapper script to your PATH in two ways:
 
 ## **Configuration File**
 
-The configuration file is written in YAML (⚠️ must use the `.yaml` extension). It contains all arguments and parameters required by the SQANTI3 modules and flags to select which modules (qc, filter, rescue) to run. For the filter and rescue modules, you can specify whether to use rules-based or machine learning approaches[3][7].
+The configuration file is written in YAML (⚠️ must use the `.yaml` extension). It contains all arguments and parameters required by the SQANTI3 modules and flags to select which modules (qc, filter, rescue) to run. For the filter and rescue modules, you can specify whether to use rules-based or machine learning approaches.
 
 **Structure:**
 - *Common options*: Shared across all modules (e.g., reference genome, maximum threads).
