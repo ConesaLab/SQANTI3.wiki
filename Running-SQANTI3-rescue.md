@@ -28,6 +28,7 @@
 
 ## Introduction
 </a>
+
 As of SQANTI3 v5.1, a new module has been added to the SQANTI3 workflow for transcriptome characterization and quality control: **SQANTI3 rescue**. 
 
 The SQANTI3 rescue algorithm is designed to be run **after transcriptome filtering** and uses the long read-based evidence 

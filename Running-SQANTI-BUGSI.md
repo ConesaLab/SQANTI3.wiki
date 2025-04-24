@@ -1,5 +1,5 @@
-<a name="invocation"></a>
-## Invocation within SQANTI3
+
+## Invocation within SQANTI3 <a name="invocation"></a>
 
 - You pass `--bugsi human` (or `mouse`) on the SQANTI3 command line.
 - In `src/qc_pipeline.py`, SQANTI3 sees `args.bugsi` and calls:
