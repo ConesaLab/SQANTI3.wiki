@@ -118,7 +118,7 @@ you can find in the main SQANTI folder:
 
 ```
 conda env create -f SQANTI3.conda_env.yml
-conda activate SQANTI3.env
+conda activate sqanti3
 ```
 
 This script contains all the information required to install the SQANTI3 dependencies. 
@@ -129,7 +129,7 @@ By default, the name of the environment will be **SQANTI3.env**.
 Once you have activated the virtual environment, you should see your prompt changing to something like this:
 
 ```
-(SQANTI3.env)$
+(sqanti3)$
 ```
 
 **Environment management after SQANTI3 updates**
@@ -142,16 +142,16 @@ However, if you experience errors running SQANTI3 after downloading a new versio
 ### 3. Installing gtfToGenePred
   
 For **Linux** users, the right version of gtfToGenePred is already in the `utilities` folder. However, if you are running 
-SQANTI3 on **MacOS**, you must remove the `utilities/gtfToGenePred` file and download the Mac version [here](https://hgdownload.soe.ucsc.edu/admin/exe/macOSX.x86_64/).  
+SQANTI3 on **MacOS**, you must remove the `src/utilities/gtfToGenePred` file and download the Mac version [here](https://hgdownload.soe.ucsc.edu/admin/exe/macOSX.x86_64/).  
 
 If you are not working on a Linux system, SQANTI requires manual installation of [gtfToGenePred](https://bioconda.github.io/recipes/ucsc-gtftogenepred/README.html).
 This tool seems to have some issues with Python 3.7 (or openssl) when installed via conda.
 At this point, the easiest solution is to download it from the [UCSC website](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/) 
-and add it to the `SQANTI3/utilities` folder you will need to make the file executable) or to your `PATH` variable. 
+and add it to the `SQANTI3/src/utilities` folder you will need to make the file executable) or to your `PATH` variable. 
 
 ```
 wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred -P <path_to>/SQANTI3/utilities/
-chmod +x <path_to>/SQANTI3/utilities/gtfToGenePred 
+chmod +x <path_to>/SQANTI3/src/utilities/gtfToGenePred 
 ```
 
 
