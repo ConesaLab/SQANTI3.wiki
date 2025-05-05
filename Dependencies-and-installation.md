@@ -93,7 +93,7 @@ As of April 23rd 2025, the **current version is v5.4**.
 For general users, we recommend downloading the SQANTI3 repository as follows:
 
 ```
-wget https://github.com/ConesaLab/SQANTI3/releases/download/5.4/SQANTI3_v5.4.zip
+wget https://github.com/ConesaLab/SQANTI3/releases/download/v5.4/SQANTI3_v5.4.zip
 mkdir sqanti3
 unzip SQANTI3_v5.4.zip -d sqanti3
 ```
@@ -124,7 +124,7 @@ conda activate sqanti3
 This script contains all the information required to install the SQANTI3 dependencies. 
 As the environment creation progresses, you will need to type `y` when prompted to proceed with the installation. 
 Note that you may change the name of the environment using the `-n` argument to the `conda env create` command. 
-By default, the name of the environment will be **SQANTI3.env**.
+By default, the name of the environment will be **sqanti3**.
 
 Once you have activated the virtual environment, you should see your prompt changing to something like this:
 
