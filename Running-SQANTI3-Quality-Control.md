@@ -523,7 +523,7 @@ If you want IsoAnnotLite to perform **positional transfer of functional features
 
 Note that, if **no pre-annotated tappAS GFF3 file is provided** (e.g. because there is no file available for your species), IsoAnnotLite will only perform structural information transfer, but a tappAS-like GFF3 file containing this structural information will still be generated. Therefore, in this case, users will still be able to load their data into tappAS for isoform-level expression analyses.
 
-**:Warning:** If you run SQANTI3 with the flag `--IsoAnnotLite`, you will have to add the entry `gene_name`to your reference annotation. This values can be the sames as in "gene_id", it is just so IsoAnnotLite can map the genes to the gff3.
+**⚠️Warning** If you run SQANTI3 with the flag `--IsoAnnotLite`, you will have to add the entry `gene_name`to your reference annotation. This values can be the sames as in "gene_id", it is just so IsoAnnotLite can map the genes to the gff3.
 
 **⚠️Warning:** we are aware that some of the tappAS GFF3 files correspond to old transcriptome releases of reference databases (ENSEMBL, RefSeq, etc.). We are currently working on updating these annotations to later transcriptome versions. 
 
