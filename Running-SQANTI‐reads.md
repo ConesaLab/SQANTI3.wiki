@@ -179,7 +179,7 @@ The design file will be modified to include all initial columns (e.g. sampleID, 
 There is an example dataset with three small samples on the SQANTI3/example/sqanti_reads_test/ directory. If you run it from the main SQANTI3 directory, you can run it in simple mode with the following command:
 
 ```
-python sqanti3_reads.py --design ./example/sqanti_reads_test/sqR_design_file.csv -i ./example/sqanti_reads_test/ -p SQ_R --annotation ./data/reference/gencode.v38.basic_chr22.gtf --genome ./data/reference/example/GRCh38.p13_chr22.fasta --dir ./example/sqanti_reads_test/ --report both
+python sqanti3_reads.py --design ./example/sqanti_reads_test/sqR_design_file.csv -i ./example/sqanti_reads_test/ -p SQ_R --annotation ./data/reference/gencode.v38.basic_chr22.gtf --genome ./data/reference/GRCh38.p13_chr22.fasta --dir ./example/sqanti_reads_test/ --report both
 ```
 
 ## Citing SQANTI-reads
