@@ -51,7 +51,7 @@ of alternative isoform expression.
 
 <a name="workflow"/>
 
-### Before running SQANTI3: recommended long read processing workflow
+### Running SQANTI3: recommended long read processing workflow
 
 Here is our recommended workflow, including the best way to generate the SQANTI3 inputs and how to proceed after QC and filtering:
 
@@ -65,9 +65,10 @@ isoform models. We recommend collapsing these using tools such as [cDNA_Cupcake]
 4. **Quality control and filtering**: we strongly encourage users to do as careful an inspection of their long read-defined
 transcriptomes as possible, including filtering their transcriptome to remove potential false positive isoforms, which are abundant
 in long read-generated transcriptomes.
-5. **Quantification** of the filtered transcriptome using short/long reads and your preferred tool. We do not recommend using the
+5. **Re-quantification** of the filtered transcriptome using short/long reads and your preferred tool. We do not recommend using the
 expression estimates input into SQANTI3 for downstream analysis: these are used for quality control purposes only. Once all artifacts
-are removed from the transcriptome, the reads can be used to obtain a more accurate quantification.
+are removed from the transcriptome, the reads can be used to obtain a more accurate quantification. 🧰 This feature will come shortly to SQANTI3
+
 
 
 
