@@ -64,7 +64,7 @@ isoform models. We recommend collapsing these using tools such as [cDNA_Cupcake]
 [TAMACollapse](https://github.com/GenomeRIK/tama/wiki/Tama-Collapse) to reduce the number of isoforms and create unique isoform models prior to running SQANTI3.
 4. **Quality control and filtering**: we strongly encourage users to do as careful an inspection of their long read-defined
 transcriptomes as possible, including filtering their transcriptome to remove potential false positive isoforms, which are abundant
-in long read-generated transcriptomes.
+in long read-generated transcriptomes. 👍🏼 For this step SQANTI3 was developed
 5. **Re-quantification** of the filtered transcriptome using short/long reads and your preferred tool. We do not recommend using the
 expression estimates input into SQANTI3 for downstream analysis: these are used for quality control purposes only. Once all artifacts
 are removed from the transcriptome, the reads can be used to obtain a more accurate quantification. 🧰 This feature will come shortly to SQANTI3
