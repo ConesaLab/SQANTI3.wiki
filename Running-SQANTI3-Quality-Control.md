@@ -219,6 +219,7 @@ This are the minimal files that you will need to run SQANTI3 QC:
 
 ### Additional inputs (optional)
 </a>
+
 * **Short read data**: SQANTI3 QC uses short-read data to validate several aspects of long read defined transcripts, i.e. to compute gene/isoform expression, junction coverage and TSS ratio. To learn more about the different ways in which short reads can be supplied to SQANTI3 QC, see <a href="#SR">Provding short reads</a> section.
 
 * **CAGE Peak data:** In SQANTI2, a [CAGE peak database for the hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) was provided, originally retrieved from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). To ease usage, some versions of this annotation for several species have been uploaded to the `data/ref_TSS_annotation` folder, and we will try to keep them updated for new genome releases.
