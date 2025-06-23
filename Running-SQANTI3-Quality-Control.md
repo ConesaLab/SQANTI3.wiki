@@ -220,7 +220,7 @@ This are the minimal files that you will need to run SQANTI3 QC:
 ### Additional inputs (optional)
 </a>
 
-* **Short read data**: SQANTI3 QC uses short-read data to validate several aspects of long read defined transcripts, i.e. to compute gene/isoform expression, junction coverage and TSS ratio. To learn more about the different ways in which short reads can be supplied to SQANTI3 QC, see <a href="#SR">Provding short reads</a> section.
+* **Short read data**: SQANTI3 QC uses short-read data to validate several aspects of long read defined transcripts, i.e. to compute gene/isoform expression, junction coverage and TSS ratio. To learn more about the different ways in which short reads can be supplied to SQANTI3 QC, see <a href="#SR">Providing short reads</a> section.
 
 * **CAGE Peak data:** In SQANTI2, a [CAGE peak database for the hg38 genome](https://github.com/Magdoll/images_public/blob/master/SQANTI2_support_data/hg38.cage_peak_phase1and2combined_coord.bed.gz) was provided, originally retrieved from [FANTOM5](http://fantom.gsc.riken.jp/5/datafiles/latest/extra/CAGE_peaks/). Now, we recommend to use data from [refTSS](http://reftss.clst.riken.jp/reftss/Main_Page). To ease usage, some versions of this annotation for several species have been uploaded to the `data/ref_TSS_annotation` folder, and we will try to keep them updated for new genome releases.
 
@@ -333,6 +333,7 @@ PB.100.2        PB.100  226     81.11   20.18   2.26    9.47    100.00  16.84   
 
 ### Splice junction coverage by short reads
 </a>
+
 If you have short read data, you can run STAR to get the **junction file** (usually called `SJ.out.tab`) and supply it to SQANTI3 via the `-c` argument. It is possible to use a different mapper, however, SQANTI3 requires that the format of the junction is similar to that of STAR's `SJ.out.tab` file (see below). 
 
 As described in the [STAR manual](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf):
@@ -361,6 +362,7 @@ If you have several samples, we recommend providing them as separated `*SJ.out.t
 
 ### Short read mapping results (BAM files)
 </a>
+
 If you used the `-c` argument to provide coverage information, but you want to calculate `ratio_TSS` values for each isoform, SQANTI3 QC will still require you to supply short read mapping information. Therefore, we recommend users to supply the BAM files obtained as a result of mapping short reads to the genome via the `--SR_bam` option. Otherwise, you may supply short reads as raw data to SQANTI3 and have all pre-processing steps done internally, however, keep in mind that this will take longer as well as require more memory/computational resources.
 
 
@@ -368,6 +370,7 @@ If you used the `-c` argument to provide coverage information, but you want to c
 
 ## Incorporating CAGE peak data (`--CAGE_peak`)
 </a>
+
 To perform quality control of the **Transcription Start Site (TSS)**, users may provide CAGE peak data. This is particularly relevant given that 5' RNA degradation can generate variability in the TSS that can be mistaken for a novel TSS.
 
 CAGE peak data must be provided as a BED file, where:
@@ -388,6 +391,7 @@ SQANTI3 QC will use this data to validate the transcript's TSS. First, it will e
 
 ## Incorporating polyA information
 </a>
+
 To perform quality control of the **Transcription Termination Site (TTS)**, users may provide polyA motif or polyA site/peak information. SQANTI3 QC will use this data to create several descriptors regarding the presence of the TTS within polyA sites/motifs, as well as the distance to them, if detected.
 
 
@@ -395,6 +399,7 @@ To perform quality control of the **Transcription Termination Site (TTS)**, user
 
 ### PolyA motif data (`--polyA_motif_list`)
 </a>
+
 The polyA motif list should be supplied in the form of a text file. The most common polyA motifs for human and mouse are supplied in the SQANTI3 `data` folder (see [here](https://github.com/ConesaLab/SQANTI3/blob/master/data/polyA_motifs/mouse_and_human.polyA_motif.txt)).
 
 The list of polyA motifs with the `--polyA_motif_list` parameter in `sqanti3_qc.py`.
@@ -406,6 +411,7 @@ If a polyA motif is identified at the 3' end of the transcript, the `polyA_motif
 
 ### PolyA site data (`--polyA_peak`)
 </a>
+
 Complementary to polyA motif information, polyA site data can be supplied. It must be supplied as a BED file, where:
 
 - Column 1 contains the **chromosome** (chr1, chr2...).
@@ -428,6 +434,7 @@ Using this information, SQANTI3 will write out the distance to the closest polyA
 
 ## Supplying single or multi-sample full-length (FL) counts (`--fl_count`)
 </a> 
+
 `sqanti3_qc.py` supports single or multi-sample FL counts from PacBio Iso-Seq pipeline. There are three acceptable formats.
 
 ### Single Sample FL Count
@@ -518,6 +525,7 @@ When aiming to discover novel and/or rare TSS, this metric will ensure that unde
 
 ## IsoAnnotLite and SQANTI3: using an existing tappAS annotation file (`--gff3`)
 </a>
+
 When the `--isoAnnotLite` flag is supplied to SQANTI3 QC, the tool will run [IsoAnnotLite](https://isoannot.tappas.org/isoannot-lite/) internally. IsoAnnotLite is a Python script designed to use the SQANTI3 QC output to generate the input for [tappAS](https://app.tappas.org/), i.e. tappAS-compatible  GFF3 file (see "Annotation features file format" section in the [tappAS overview](https://app.tappas.org/overview/)).
 
 If you want IsoAnnotLite to perform **positional transfer of functional features**, you will also need to provide a pre-annotated tappAS GFF3 file via the `--gff3` argument. By doing this, functional feature information will be added to your long read-defined transcriptome, unlocking tappAS functional and feature-level analyses. You can find all functional annotation files available for tappAS [here](http://app.tappas.org/resources/downloads/gffs/). 
