@@ -92,7 +92,7 @@ Classification categories used in the report:
 Per‑gene plots:
 - Sample transcripts are colored by SQANTI3 structural category (e.g., FSM, ISM, NIC, NNC).
 
-For definitions of SQANTI3 categories, see: `SQANTI3-isoform-classification:-categories-and-subcategories.md`.
+For definitions of SQANTI3 categories, see: https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories
 
 ---
 
@@ -100,6 +100,12 @@ For definitions of SQANTI3 categories, see: `SQANTI3-isoform-classification:-cat
 Support for additional species requires code changes to recognize a new `--tusco` value and to define the corresponding genome assembly for Gviz plotting.
 
 - Practical workaround: rename your custom TSV to `tusco_human.tsv`, then run with `--tusco human` (plots will use `hg38` conventions).
+
+---
+
+## Scope and Limitations
+- TUSCO evaluates detection and correctness within a curated set of single‑isoform genes; it does not substitute for comprehensive transcriptome‑wide evaluation.
+- Metrics are panel‑relative and reflect the behavior on well‑behaved genes; interpret alongside broader QC and task‑specific assessments.
 
 ---
 

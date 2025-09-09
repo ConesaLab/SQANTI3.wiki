@@ -11,6 +11,11 @@ Note: The curated TUSCO gene list is derived from the TSV panel (`src/utilities/
 - Alters single‑isoform, multi‑exon TUSCO genes to hide one real internal junction and replace it with a plausible synthetic junction (canonical GT–AG; reasonable intron length; still multi‑exon).
 - Tools that depend on the given annotation tend to degrade; reference‑agnostic discovery plus robust filtering (e.g., Iso‑Seq + SQANTI3 ML) better controls false positives.
 
+Design constraints (for controlled difficulty and fairness):
+- Modify only internal splice junctions; preserve TSS/TTS and multi‑exon structure.
+- Use canonical motifs (GT–AG) and intron lengths within empirical bounds for the species/tissue.
+- Leave all non‑TUSCO genes unchanged to localize the perturbation.
+
 ---
 
 ## How It Works
@@ -52,6 +57,10 @@ Sanity checks:
 - Modify only TUSCO single‑isoform genes and only internal junctions.
 - Ensure synthetic junctions are canonical and yield valid multi‑exon transcripts.
 - Log which junction was modified per gene for reproducibility.
+
+Provenance and determinism:
+- Record the commit of the simulator and configuration used.
+- Fix the RNG seed (e.g., `--seed 42`) and preserve the simulator log.
 
 ### 3) Run reconstruction with the TUSCO‑novel reference
 - StringTie2:
@@ -96,6 +105,9 @@ Outputs are identical to the standard TUSCO report. See [TUSCO Quick Start](TUSC
   - May show lower sensitivity/precision for exact TSS/TTS due to read length and end adjustments.
 - Compare native vs TUSCO‑novel: the gap indicates reliance on annotation vs data.
 
+Report context:
+- TUSCO‑novel uses the same TSV panel and metrics as TUSCO. Interpreting Sn, nrPre, rPre, 1−FDR, PDR, and 1/red follows the same guidance as in the Quick Start.
+
 ---
 
 ## Practical Tips
@@ -104,8 +116,18 @@ Outputs are identical to the standard TUSCO report. See [TUSCO Quick Start](TUSC
 - Verify synthetic junctions against the genome (canonical motifs, reasonable intron sizes).
 - Keep pipeline parameters identical between native and TUSCO‑novel runs for fair comparison.
 
+Limitations:
+- The stress test focuses on splice‑junction novelty; it does not simulate alternative TSS/TTS or structural variants.
+- Results can depend on the choice of TUSCO panel (species/tissue) and the simulator constraints; report both explicitly.
+
 ---
 
 ## See Also
 - [TUSCO Quick Start](TUSCO-quick-start)
 - [SQANTI3 Quality Control](Running-SQANTI3-Quality-Control)
+
+## Reproducibility Checklist
+- SQANTI3 version/commit and command lines for both native and TUSCO‑novel runs.
+- Provenance of the TUSCO panel TSV (filename, species, checksum).
+- Simulator commit, configuration, RNG seed, and logs.
+- All generated logs (including `tusco_report.log`) and HTML reports archived.
