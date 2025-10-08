@@ -7,7 +7,6 @@
     * <a href="#install0">Installing and updating Anaconda</a>
     * <a href="#install1">Downloading SQANTI3</a>
     * <a href="#install2">Creating the conda environment</a>
-    * <a href="#install3">Installing gtfToGenePred</a>
 
 * <a href="#docker">Using SQANTI3 docker container</a>
 
@@ -136,24 +135,6 @@ Once you have activated the virtual environment, you should see your prompt chan
 
 If you had already installed SQANTI3 and have updated to a new version, creating a fresh environment may be required in **major and minor releases** (i.e. version bumps from 5.**1**.x to 5.**2**.x), but not in the case of **patches** (i.e. version bumps from 5.**1**.x to 5.**1**.y).
 However, if you experience errors running SQANTI3 after downloading a new version, we advise creating the conda environment again to discard dependency version issues.
-
-<a name="install3"/>
-
-### 3. Installing gtfToGenePred
-  
-For **Linux** users, the right version of gtfToGenePred is already in the `utilities` folder. However, if you are running 
-SQANTI3 on **MacOS**, you must remove the `src/utilities/gtfToGenePred` file and download the Mac version [here](https://hgdownload.soe.ucsc.edu/admin/exe/macOSX.x86_64/).  
-
-If you are not working on a Linux system, SQANTI requires manual installation of [gtfToGenePred](https://bioconda.github.io/recipes/ucsc-gtftogenepred/README.html).
-This tool seems to have some issues with Python 3.7 (or openssl) when installed via conda.
-At this point, the easiest solution is to download it from the [UCSC website](http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/) 
-and add it to the `SQANTI3/src/utilities` folder you will need to make the file executable) or to your `PATH` variable. 
-
-```
-wget http://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred -P <path_to>/SQANTI3/utilities/
-chmod +x <path_to>/SQANTI3/src/utilities/gtfToGenePred 
-```
-
 
 <a name="docker"/>
 
