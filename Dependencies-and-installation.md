@@ -23,7 +23,7 @@ Non-comprehensive list of the main dependencies for SQANTI3:
 
 * Perl
 * Minimap2 
-* Python (3.7)
+* Python 
 * R (>= 3.4.0)
 * kallisto
 * samtools
