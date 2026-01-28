@@ -8,6 +8,8 @@ See the dedicated site for [installation instructions](https://github.com/Conesa
 
 | [See all SQANTI3 releases](https://github.com/ConesaLab/SQANTI3/tags)
 
+
+
 ## SQANTI3 v5.2 [LATEST, 04/10/2023]
 
 #### Major changes:
