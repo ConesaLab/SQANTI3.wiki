@@ -1,5 +1,3 @@
-# TUSCO Quick Start Guide (SQANTI3 QC)
-
 ## Overview
 
 **TUSCO** (Transcriptome Universal Single-isoform COntrol) is a curated internal reference set of genes lacking alternative isoforms, designed to benchmark long-read transcriptome sequencing quality without external spike-in controls.
