@@ -79,10 +79,12 @@ python sqanti3_reads.py \
 ---
 
 ## Arguments Summary
+```
 sqanti3_reads.py [-h] --refFasta REFFASTA --refGTF REFGTF --design INDESIGN [-i INPUT_DIR] [-p PREFIX] [-d SQANTI_DIRS] [-o OUTPUT]
                         [--report {pdf,html,both}] [--all_tables] [--pca_tables] [--min_ref_len MIN_REF_LEN] [-ge ANNOTEXP] [-je JXNEXP]
                         [-pc PERCCOV] [-pj PERCMAXJXN] [--aligner_choice {minimap2,uLTRA}] [-s SITES] [--skip_hash] [-f INFACTOR]
                         [-fl FACTORLVL] [-t CPUS] [-n CHUNKS] [--force_id_ignore] [--verbose] [-v]
+```
 
 ### Required
 *   `--refFasta`: Reference genome file (FASTA).
