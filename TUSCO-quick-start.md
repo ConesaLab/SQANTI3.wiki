@@ -1,127 +1,182 @@
 # TUSCO Quick Start Guide (SQANTI3 QC)
 
 ## Overview
-TUSCO (Transcriptome Universal Single‑isoform Control) provides a compact, curated set of single‑isoform genes to benchmark transcriptome reconstruction. When enabled in SQANTI3 QC, it produces a self‑contained HTML report summarizing detection performance and per‑gene visualizations (Gviz‑based, IGV‑like tracks). This guide specifies inputs, execution, outputs, and interpretation to support rigorous and reproducible use.
+
+**TUSCO** (Transcriptome Universal Single-isoform COntrol) is a curated internal reference set of genes lacking alternative isoforms, designed to benchmark long-read transcriptome sequencing quality without external spike-in controls.
+
+Unlike BUSCO (which can misinterpret alternative splicing as gene duplications) or spike-ins like SIRVs/ERCCs (which oversimplify real-sample complexity and neglect RNA degradation artifacts), TUSCO uses endogenous single-isoform genes to evaluate:
+
+- **Precision**: Identifying transcripts that deviate from reference annotations
+- **Sensitivity**: Verifying detection completeness of known transcripts
+
+This module is integrated into SQANTI3 QC and generates an interactive HTML report with benchmarking metrics and IGV-style genome visualization plots.
 
 ---
 
-## Inputs and Prerequisites
-- Isoform annotations: provide a transcript GTF via `--isoforms` for optimal plotting.
-  - If starting from FASTA/FASTQ, SQANTI3 generates a corrected GTF internally, which is then used by TUSCO.
-- Reference resources: `--refGTF` (gene annotation) and `--refFasta` (genome assembly) are required.
-- Reporting: ensure `--report` is not skipped; TUSCO runs alongside the standard SQANTI3 QC report.
+## Example Dataset
+
+The [`data/tusco/`](https://github.com/ConesaLab/SQANTI3/tree/master/data/tusco) directory contains a minimal dataset for testing SQANTI3 TUSCO benchmarking (~8.8 MB total):
+
+| File | Size | Description |
+|------|------|-------------|
+| `tusco_genome.fa` | 4.7 MB | Genomic regions around 46 TUSCO genes |
+| `tusco_genome.fa.fai` | 2 KB | FASTA index |
+| `tusco_annotation.gtf` | 3.7 MB | GENCODE v49 annotation subset (8,688 features) |
+| `tusco_input.gtf` | 13 KB | Example input transcripts (112 entries, 40 genes) |
+
+---
+
+## Prerequisites
+
+### Create Conda Environment
+
+Navigate to the SQANTI3 directory and create the conda environment:
+
+```bash
+cd /path/to/SQANTI3
+conda env create -f SQANTI3.conda_env.yml
+```
+
+This installs ~70+ packages including Python 3.11, R 4.3+, bioinformatics tools (minimap2, samtools, bedtools), and R packages (ggplot2, plotly, Gviz, rmarkdown).
+
+**Tip:** For faster installation, use mamba instead of conda:
+```bash
+mamba env create -f SQANTI3.conda_env.yml
+```
+
+### Activate Environment
+
+```bash
+conda activate sqanti3
+```
 
 ---
 
 ## Basic Usage
+
+Run SQANTI3 with TUSCO benchmarking enabled:
+
 ```bash
 python sqanti3_qc.py \
-  --isoforms your_transcripts.gtf \
-  --refGTF reference.gtf \
-  --refFasta genome.fasta \
-  --tusco human|mouse \
-  --report html \
-  -o <prefix> -d <outdir>
+    --isoforms data/tusco/tusco_input.gtf \
+    --refGTF data/tusco/tusco_annotation.gtf \
+    --refFasta data/tusco/tusco_genome.fa \
+    --tusco human \
+    -d output/tusco_example \
+    --skipORF
 ```
 
-Key flag:
-- `--tusco`: selects the bundled species panel (`human` or `mouse`).
+**Parameters:**
+- `--isoforms`: Input transcript GTF file to benchmark
+- `--refGTF`: Reference annotation GTF
+- `--refFasta`: Reference genome FASTA
+- `--tusco human`: Enable TUSCO benchmarking (use `human` or `mouse`)
+- `-d`: Output directory
+- `--skipORF`: Skip ORF prediction (faster for testing)
 
 ---
 
 ## Outputs
-- `(<outdir>)/(<prefix>)_TUSCO_report.html` — self‑contained HTML benchmarking report.
-- `(<outdir>)/logs/tusco_report.log` — Rscript log for the TUSCO report generation.
-- `(<outdir>)/igv_plots/` — one PNG per TUSCO gene with Gviz tracks and SQANTI3 category coloring.
 
-> The TUSCO report is optional. If it fails, the main QC pipeline continues. Consult `tusco_report.log` for diagnostics.
+The TUSCO module generates the following output files:
+
+| File | Description |
+|------|-------------|
+| `<prefix>_TUSCO_report.html` | Interactive HTML benchmarking report with metrics and visualizations |
+| `<prefix>_TUSCO_results.tsv` | Transcript categorization (transcript_id, associated_gene, structural_category, subcategory, TUSCO_category) |
+| `igv_plots/` | Directory with IGV-style genome visualization PNG plots (one per gene) |
+| `logs/tusco_report.log` | Execution log for troubleshooting |
+
+Standard SQANTI3 outputs are also generated:
+- `<prefix>_classification.txt` - Full SQANTI3 classification results
+- `<prefix>_corrected.gtf` - Corrected GTF file
+- `<prefix>_junctions.txt` - Junction information
+
+To view the report, open `<prefix>_TUSCO_report.html` in a web browser.
 
 ---
 
 ## Bundled Reference Panels
-The repository ships with human and mouse TUSCO panels as TSV files:
 
-- Human: `src/utilities/report_qc/tusco_human.tsv`
-- Mouse: `src/utilities/report_qc/tusco_mouse.tsv`
+SQANTI3 includes pre-built TUSCO reference panels:
 
-Additional details:
-- Current gene counts: human = 50, mouse = 32.
-- Assembly mapping for plots: human → `hg38`; mouse → `mm10`.
+| Species | File | Genes | Location |
+|---------|------|-------|----------|
+| Human | `tusco_human.tsv` | 46 | `src/utilities/report_qc/` |
+| Mouse | `tusco_mouse.tsv` | 33 | `src/utilities/report_qc/` |
 
-Note:
-- Only the TSV file is required for TUSCO operation. Files are named `tusco_<species>.tsv`.
-
----
-
-## Tissue‑Specific Panels
-Curated tissue‑specific TUSCO references for human and mouse are available at https://tusco.uv.es.
-
-To use a tissue‑specific panel:
-1. Obtain the TSV for your tissue and species.
-2. Replace the bundled TSV in `src/utilities/report_qc/` for that species, keeping filenames unchanged:
-   - Human: `tusco_human.tsv`
-   - Mouse: `tusco_mouse.tsv`
-3. Run SQANTI3 QC with `--tusco human` or `--tusco mouse`.
+Each TSV file contains columns: Ensembl Gene ID, Ensembl Transcript ID, Gene Symbol, Entrez ID, RefSeq mRNA, RefSeq Protein.
 
 ---
 
 ## Report Contents and Interpretation
-TUSCO summarizes detection performance across its single‑isoform gene set and provides per‑gene visualizations. The report presents six primary metrics to maintain a “higher‑is‑better” orientation. Let TP/FP/FN be counts within the TUSCO set; nr denotes non‑redundant (gene‑level) counting; r denotes redundant (transcript‑level) counting.
 
-Metrics (canonical definitions):
+### Benchmarking Metrics
 
-| Metric | Symbol | Formula | Orientation |
-|---|---|---|---|
-| Sensitivity | Sn | TP / (TP + FN) | Higher is better |
-| Non‑redundant Precision | nrPre | TP_nr / (TP_nr + FP_nr) | Higher is better |
-| Redundant Precision | rPre | TP_r / (TP_r + FP_r) | Higher is better |
-| Positive Detection Rate | PDR | (TP + FP)_genes / (TP + FN)_genes | Higher is better |
-| 1 − False Discovery Rate | 1−FDR | 1 − FP / (TP + FP) | Higher is better |
-| Inverse Redundancy | 1/red | 1 / Redundancy | Higher is better |
+The TUSCO report calculates 7 benchmarking metrics:
 
-Notes:
-- The HTML dashboard labels follow the symbols above (Sn, nrPre, rPre, 1−FDR, PDR, 1/red). Redundancy itself can be inspected in detailed tables/plots; 1/red is shown to align directionality.
-- Exact implementation follows the SQANTI3 TUSCO report; the symbols/formulas above are provided for interpretation.
+| Metric | Description |
+|--------|-------------|
+| **Sensitivity** | Proportion of reference transcripts correctly detected (TP / (TP + FN)) |
+| **Non-redundant Precision** | Proportion of unique predicted transcripts that are correct (TP / (TP + FP)) |
+| **Redundant Precision** | Precision accounting for redundant predictions |
+| **Positive Detection Rate** | Rate of true positive detections among all predictions |
+| **False Discovery Rate** | Proportion of predictions that are false positives (FP / (TP + FP)) |
+| **False Detection Rate** | Rate of reference transcripts not detected (FN / (TP + FN)) |
+| **Redundancy** | Ratio of total predictions to unique predictions |
 
-Classification categories used in the report:
-- TP (True Positive): reference match or qualifying mono‑exon Full Splice Match (FSM).
-- PTP (Partial True Positive): FSM/Incomplete Splice Match (ISM) not counted as reference match (RM).
-- FP (False Positive): non‑canonical categories within the TUSCO set (e.g., NIC, NNC, genic, antisense, fusion, intergenic).
-- FN (False Negative): TUSCO genes with no detected transcript.
+### Classification Categories
 
-Per‑gene plots:
-- Sample transcripts are colored by SQANTI3 structural category (e.g., FSM, ISM, NIC, NNC).
+Transcripts are classified into four TUSCO categories:
 
-For definitions of SQANTI3 categories, see: https://github.com/ConesaLab/SQANTI3/wiki/SQANTI3-isoform-classification:-categories-and-subcategories
+| Category | Definition |
+|----------|------------|
+| **TP** (True Positive) | Exact structural match to a TUSCO reference transcript (FSM - Full Splice Match) |
+| **PTP** (Partial True Positive) | Partial match to reference (ISM - Incomplete Splice Match, or NIC/NNC with shared junctions) |
+| **FN** (False Negative) | TUSCO reference transcript not detected in the input |
+| **FP** (False Positive) | Predicted transcript that does not match any TUSCO reference |
 
 ---
 
-## Extending Beyond Human/Mouse
-Support for additional species requires code changes to recognize a new `--tusco` value and to define the corresponding genome assembly for Gviz plotting.
+## Troubleshooting
 
-- Practical workaround: rename your custom TSV to `tusco_human.tsv`, then run with `--tusco human` (plots will use `hg38` conventions).
+### Conda Solver Issues
+If conda fails to solve the environment:
+1. Use mamba instead of conda (faster solver)
+2. Remove specific version constraints if packages are unavailable for your platform
+
+### Apple Silicon (ARM64) Notes
+Some packages may have limited ARM64 support. The core TUSCO functionality works on Apple Silicon, but you may need to:
+- Install packages without strict version pins
+- Skip optional dependencies like `parasail` if they fail to build
+
+### Missing R Packages
+If R packages fail to load, verify they are installed in the conda environment:
+```bash
+Rscript -e "library(Gviz); library(ggplot2); library(plotly); library(rmarkdown)"
+```
+
+### Empty or Missing IGV Plots
+If IGV plots are not generated:
+- Check `logs/tusco_report.log` for errors
+- Ensure the reference genome FASTA matches the annotation coordinates
+- Verify Gviz R package is properly installed
 
 ---
 
-## Scope and Limitations
-- TUSCO evaluates detection and correctness within a curated set of single‑isoform genes; it does not substitute for comprehensive transcriptome‑wide evaluation.
-- Metrics are panel‑relative and reflect the behavior on well‑behaved genes; interpret alongside broader QC and task‑specific assessments.
+## Source Data
 
----
+- **Genome:** GRCh38.p14 (extracted regions)
+- **Annotation:** GENCODE v49
+- **Input:** WTC11 PacBio cDNA transcripts (subset)
 
-## Troubleshooting and Reproducibility
-- Missing or empty report: check `(<outdir>)/logs/tusco_report.log` for Rscript errors.
-- No or sparse plots: provide `--isoforms` as a GTF if possible; confirm `--refGTF`/`--refFasta` match the expected assemblies (human → `hg38`, mouse → `mm10`).
-- Panel mismatch: ensure the `.tsv` was correctly replaced when switching to a tissue‑specific set.
-- Environment: the report uses R with Gviz‑based plotting; ensure required R packages are available if you are running outside the standard setup.
-- Reproducibility checklist: record SQANTI3 commit/version, panel file checksums (`tusco_<species>.tsv`), command lines, and the `tusco_report.log`. Use fixed RNG seeds where applicable.
+### Coordinate System
+
+Files use region-based chromosome names (e.g., `chr1:1182237-1285041`) to match the extracted genomic regions.
 
 ---
 
 ## See Also
-- [TUSCO‑novel (Novel Isoform Stress Test)](TUSCO-novel) — methodology to stress‑test novel discovery; uses the same TSV panel and TUSCO metrics.
 
----
-
-## Citation
-If TUSCO is used in analyses or figures, please cite SQANTI3 and the TUSCO resource as appropriate. Include software versions/commits, panel provenance (species, date, and filename), and commands sufficient to reproduce the report.
+- [SQANTI3 Documentation](https://github.com/ConesaLab/SQANTI3)
+- [TUSCO Preprint](https://doi.org/10.1101/2025.08.23.671926) - Liu et al., bioRxiv 2025
