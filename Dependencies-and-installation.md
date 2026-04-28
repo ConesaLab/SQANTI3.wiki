@@ -185,7 +185,7 @@ However you build the singularity image, you can use "singularity run sqanti3.si
 
 Nextflow uses "exec" to run the indicated command, and, as noted before, that means no conda environment active. Known solutions for this problem are:
 
-- Adding PATH=/conda/miniconda3/envs/sqanti3/bin:/usr/local/bin:/usr/bin:/bin, which will add the conda path to the container when running it, so it will find the dependencies needed
+- Adding --env PATH=/conda/miniconda3/envs/sqanti3/bin:/usr/local/bin:/usr/bin:/bin to the singularity execution, which will add the conda path to the container when running it, so it will find the dependencies needed
 - Using conda run -n sqanti3 <command> to run the command inside the sqanti3 conda environment
 
 * **How can I make Docker generated output to be owned by my user and not root?**
