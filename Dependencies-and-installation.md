@@ -181,6 +181,13 @@ singularity build sqanti3.sif docker-daemon://sqanti3
 ```
 However you build the singularity image, you can use "singularity run sqanti3.sif <command>" exactly as you would with the docker container. Note that using "singularity exec" will not load the conda environment by default
 
+* **I'm using the generated singularity image in a Nextflow pipeline, and I'm getting dependency errors**
+
+Nextflow uses "exec" to run the indicated command, and, as noted before, that means no conda environment active. Known solutions for this problem are:
+
+- Adding PATH=/conda/miniconda3/envs/sqanti3/bin:/usr/local/bin:/usr/bin:/bin, which will add the conda path to the container when running it, so it will find the dependencies needed
+- Using conda run -n sqanti3 <command> to run the command inside the sqanti3 conda environment
+
 * **How can I make Docker generated output to be owned by my user and not root?**
 
 This is the default behaviour of docker. The most straightforward way to solve it is by telling docker to execute the container with a specific user with -u parameter
